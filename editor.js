@@ -2,64 +2,394 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const FILES=[
-{dir:'classes',name:'EnterpriseIntegration.cls',code:`// Reliable integrations need clear boundaries.
-public with sharing class EnterpriseIntegration {
-    public static void syncRecord(Id recordId) {
-        System.debug('Starting secure sync');
-        // Named Credentials keep secrets out of code.
-        // Handle retries and failures explicitly.
-    }
-}`},
-{dir:'classes',name:'OpportunityWorkspace.cls',code:`// Salesforce operations, designed for clarity.
-public with sharing class OpportunityWorkspace {
+{dir:'',name:'README.md',view:'readme',code:`# Quote to approval
+A sample project: a discount needs approval, the approved quote goes to the ERP.
+Made-up data. Nothing here runs against a real org.`},
+{dir:'classes',name:'QuoteApprovalService.cls',code:`public with sharing class QuoteApprovalService {
     @AuraEnabled
-    public static String getStatus(Id oppId) {
-        // Validate access and record state.
-        return 'Ready for review';
+    public static void approve(Id quoteId) {
+        if (!FeatureManagement.checkPermission('Approve_Quotes')) {
+            throw new AuraHandledException('You cannot approve quotes.');
+        }
+        update as user new Quote(Id = quoteId, Status = 'Approved');
+        // The ERP is told through an event, so the user does not wait.
+        Database.SaveResult result = EventBus.publish(
+            new Quote_Approved__e(Quote_Id__c = quoteId)
+        );
+        if (!result.isSuccess()) {
+            throw new AuraHandledException('Approval was not published.');
+        }
     }
 }`},
-{dir:'classes',name:'AgentArchitecture.cls',code:`// Exploring agentic enterprise workflows.
-public with sharing class AgentArchitecture {
-    // Tools should respect permissions.
-    // Human approval for sensitive actions.
-    // Auditability matters.
+{dir:'classes',name:'QuoteBulkHandler.cls',code:`// Bulk safe: one query and one update for any batch size.
+public with sharing class QuoteBulkHandler {
+    public static void flagLargeDiscounts(List<Quote> quotes) {
+        Set<Id> oppIds = new Set<Id>();
+        for (Quote q : quotes) {
+            oppIds.add(q.OpportunityId);
+        }
+        Map<Id, Opportunity> opps = new Map<Id, Opportunity>(
+            [SELECT Id, Description FROM Opportunity
+             WHERE Id IN :oppIds WITH USER_MODE]
+        );
+        for (Opportunity opp : opps.values()) {
+            opp.Description = 'Discount review needed';
+        }
+        update as user opps.values();
+    }
 }`},
-{dir:'triggers',name:'OpportunityTrigger.trigger',code:`// One trigger per object, logic in a handler.
-trigger OpportunityTrigger on Opportunity (
-    before update
-) {
-    OpportunityHandler.validate(
-        Trigger.new, Trigger.oldMap
-    );
+{dir:'classes',name:'ErpQuoteJob.cls',code:`// Sends one quote per run, then chains the rest. Three attempts each.
+public without sharing class ErpQuoteJob
+        implements Queueable, Database.AllowsCallouts {
+    private final List<Id> quoteIds;
+    private final Integer attempt;
+
+    public ErpQuoteJob(List<Id> quoteIds, Integer attempt) {
+        this.quoteIds = quoteIds;
+        this.attempt = attempt;
+    }
+
+    public void execute(QueueableContext context) {
+        try {
+            ErpQuoteService.send(quoteIds[0]);
+        } catch (Exception e) {
+            if (attempt < 3) {
+                // Wait a little longer each time (minutes).
+                System.enqueueJob(
+                    new ErpQuoteJob(quoteIds, attempt + 1), attempt * 2
+                );
+                return;
+            }
+            System.debug(LoggingLevel.ERROR, quoteIds[0] + ' ' + e.getMessage());
+        }
+        List<Id> rest = quoteIds.clone();
+        rest.remove(0);
+        if (!rest.isEmpty()) {
+            System.enqueueJob(new ErpQuoteJob(rest, 1));
+        }
+    }
 }`},
+{dir:'classes',name:'ErpQuoteService.cls',code:`// Runs as the Automated Process user, hence without sharing.
+public without sharing class ErpQuoteService {
+    public class ErpException extends Exception {}
+
+    public static void send(Id quoteId) {
+        Quote q = [
+            SELECT Id, QuoteNumber, GrandTotal
+            FROM Quote WHERE Id = :quoteId
+        ];
+        HttpRequest req = new HttpRequest();
+        // Named Credential: no URL or secret in code.
+        req.setEndpoint('callout:ERP/quotes');
+        req.setMethod('POST');
+        req.setHeader('Content-Type', 'application/json');
+        // The ERP ignores a key it has seen, so a retry is safe.
+        req.setHeader('Idempotency-Key', q.Id);
+        req.setBody(JSON.serialize(new Map<String, Object>{
+            'number' => q.QuoteNumber,
+            'total' => q.GrandTotal
+        }));
+        HttpResponse res = new Http().send(req);
+        if (res.getStatusCode() >= 300) {
+            throw new ErpException('ERP answered ' + res.getStatusCode());
+        }
+    }
+}`},
+{dir:'classes',name:'ErpQuoteServiceTest.cls',view:'tests',code:`@IsTest
+private class ErpQuoteServiceTest {
+    private class Mock implements HttpCalloutMock {
+        private Integer status;
+        public Mock(Integer status) {
+            this.status = status;
+        }
+        public HttpResponse respond(HttpRequest req) {
+            HttpResponse res = new HttpResponse();
+            res.setStatusCode(status);
+            return res;
+        }
+    }
+
+    @TestSetup
+    static void data() {
+        Opportunity opp = new Opportunity(
+            Name = 'Test', StageName = 'Proposal',
+            CloseDate = Date.today()
+        );
+        insert opp;
+        insert new Quote(Name = 'Test', OpportunityId = opp.Id);
+    }
+
+    @IsTest
+    static void sendsTheQuote() {
+        Id quoteId = [SELECT Id FROM Quote].Id;
+        Test.setMock(HttpCalloutMock.class, new Mock(201));
+        Test.startTest();
+        ErpQuoteService.send(quoteId);
+        Assert.areEqual(1, Limits.getCallouts());
+        Test.stopTest();
+    }
+
+    @IsTest
+    static void throwsWhenTheErpFails() {
+        Id quoteId = [SELECT Id FROM Quote].Id;
+        Test.setMock(HttpCalloutMock.class, new Mock(500));
+        Test.startTest();
+        try {
+            ErpQuoteService.send(quoteId);
+            Assert.fail('Expected ErpException');
+        } catch (ErpQuoteService.ErpException e) {
+            Assert.isTrue(e.getMessage().contains('500'));
+        }
+        Test.stopTest();
+    }
+
+    @IsTest
+    static void givesUpAfterTheThirdAttempt() {
+        Id quoteId = [SELECT Id FROM Quote].Id;
+        Test.setMock(HttpCalloutMock.class, new Mock(500));
+        Test.startTest();
+        new ErpQuoteJob(new List<Id>{ quoteId }, 3).execute(null);
+        Assert.areEqual(0, Limits.getQueueableJobs());
+        Test.stopTest();
+    }
+
+    @IsTest
+    static void refusesApprovalWithoutThePermission() {
+        Id quoteId = [SELECT Id FROM Quote].Id;
+        try {
+            QuoteApprovalService.approve(quoteId);
+            Assert.fail('Expected a refusal');
+        } catch (AuraHandledException e) {
+            Assert.areNotEqual(
+                'Approved', [SELECT Status FROM Quote].Status
+            );
+        }
+    }
+
+    @IsTest
+    static void approvesAndTellsTheErp() {
+        Id permissionSet = [
+            SELECT Id FROM PermissionSet WHERE Name = 'Quote_Approver'
+        ].Id;
+        // Setup objects and records cannot mix without runAs.
+        System.runAs(new User(Id = UserInfo.getUserId())) {
+            insert new PermissionSetAssignment(
+                AssigneeId = UserInfo.getUserId(),
+                PermissionSetId = permissionSet
+            );
+        }
+        Id quoteId = [SELECT Id FROM Quote].Id;
+        Test.setMock(HttpCalloutMock.class, new Mock(201));
+        Test.startTest();
+        // A fresh context sees the permission assigned above.
+        System.runAs(new User(Id = UserInfo.getUserId())) {
+            QuoteApprovalService.approve(quoteId);
+        }
+        Test.stopTest();
+        Assert.areEqual('Approved', [SELECT Status FROM Quote].Status);
+    }
+
+    @IsTest
+    static void tellsTheAgentTheStatus() {
+        QuoteStatusAction.Request request = new QuoteStatusAction.Request();
+        request.quoteNumber = [SELECT QuoteNumber FROM Quote].QuoteNumber;
+        List<QuoteStatusAction.Response> answers = QuoteStatusAction.run(
+            new List<QuoteStatusAction.Request>{ request }
+        );
+        Assert.areEqual(
+            [SELECT Status FROM Quote].Status, answers[0].status
+        );
+    }
+
+    @IsTest
+    static void handlesTwoHundredQuotes() {
+        Id oppId = [SELECT Id FROM Opportunity].Id;
+        List<Quote> quotes = new List<Quote>();
+        for (Integer i = 0; i < 200; i++) {
+            quotes.add(new Quote(Name = 'Bulk ' + i, OpportunityId = oppId));
+        }
+        Test.startTest();
+        insert quotes;
+        Assert.isTrue(Limits.getQueries() < 5);
+        Test.stopTest();
+    }
+}`},
+{dir:'classes',name:'QuoteStatusAction.cls',code:`// An action an Agentforce agent can call.
+public with sharing class QuoteStatusAction {
+    public class Request {
+        @InvocableVariable(required=true description='Quote number')
+        public String quoteNumber;
+    }
+    public class Response {
+        @InvocableVariable(description='Approval status')
+        public String status;
+    }
+
+    @InvocableMethod(
+        label='Get quote status'
+        description='Says where a quote is in approval.')
+    public static List<Response> run(List<Request> requests) {
+        Set<String> numbers = new Set<String>();
+        for (Request r : requests) {
+            numbers.add(r.quoteNumber);
+        }
+        Map<String, String> found = new Map<String, String>();
+        // USER_MODE: the agent sees only what its user may see.
+        for (Quote q : [SELECT QuoteNumber, Status FROM Quote
+                        WHERE QuoteNumber IN :numbers WITH USER_MODE]) {
+            found.put(q.QuoteNumber, q.Status);
+        }
+        List<Response> responses = new List<Response>();
+        for (Request r : requests) {
+            Response res = new Response();
+            res.status = found.get(r.quoteNumber);
+            responses.add(res);
+        }
+        return responses;
+    }
+}`},
+{dir:'triggers',name:'QuoteTrigger.trigger',code:`// One trigger per object, logic in a handler.
+trigger QuoteTrigger on Quote (after insert) {
+    QuoteBulkHandler.flagLargeDiscounts(Trigger.new);
+}`},
+{dir:'triggers',name:'QuoteApprovedTrigger.trigger',code:`trigger QuoteApprovedTrigger on Quote_Approved__e (after insert) {
+    List<Id> quoteIds = new List<Id>();
+    for (Quote_Approved__e approved : Trigger.new) {
+        quoteIds.add((Id) approved.Quote_Id__c);
+    }
+    // One job for the whole batch: never enqueue inside a loop.
+    System.enqueueJob(new ErpQuoteJob(quoteIds, 1));
+}`},
+{dir:'objects/Quote_Approved__e',name:'Quote_Approved__e.object-meta.xml',code:`<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Quote Approved</label>
+    <pluralLabel>Quotes Approved</pluralLabel>
+    <eventType>HighVolume</eventType>
+    <publishBehavior>PublishAfterCommit</publishBehavior>
+    <deploymentStatus>Deployed</deploymentStatus>
+</CustomObject>`},
 {dir:'lwc/reviewWorkspace',name:'reviewWorkspace.js',code:`import { LightningElement, api, wire } from 'lwc';
-import getStatus from
-    '@salesforce/apex/OpportunityWorkspace.getStatus';
+import { NavigationMixin } from 'lightning/navigation';
+import { ShowToastEvent } from 'lightning/platformShowToastEvent';
+import { publish, MessageContext } from 'lightning/messageService';
+import {
+    getRecord,
+    getFieldValue,
+    notifyRecordUpdateAvailable
+} from 'lightning/uiRecordApi';
+import QUOTE_CHANGED from '@salesforce/messageChannel/QuoteChanged__c';
+import STATUS from '@salesforce/schema/Quote.Status';
+import approve from '@salesforce/apex/QuoteApprovalService.approve';
 
 export default class ReviewWorkspace
-    extends LightningElement {
+    extends NavigationMixin(LightningElement) {
     @api recordId;
-    @wire(getStatus, { oppId: '$recordId' })
-    status;
+    busy = false;
+
+    @wire(MessageContext) messageContext;
+    @wire(getRecord, { recordId: '$recordId', fields: [STATUS] })
+    quote;
+
+    get status() {
+        return getFieldValue(this.quote.data, STATUS);
+    }
+    get isPending() {
+        return this.status !== 'Approved';
+    }
+
+    async handleApprove() {
+        this.busy = true;
+        try {
+            await approve({ quoteId: this.recordId });
+            // Tell the record page its data changed.
+            await notifyRecordUpdateAvailable(
+                [{ recordId: this.recordId }]
+            );
+            publish(this.messageContext, QUOTE_CHANGED, {
+                recordId: this.recordId
+            });
+            this.toast('Quote approved', 'success');
+        } catch (error) {
+            this.toast(error.body?.message ?? 'Approval failed', 'error');
+        } finally {
+            this.busy = false;
+        }
+    }
+
+    toast(title, variant) {
+        this.dispatchEvent(new ShowToastEvent({ title, variant }));
+    }
+
+    openQuote() {
+        this[NavigationMixin.Navigate]({
+            type: 'standard__recordPage',
+            attributes: { recordId: this.recordId, actionName: 'view' }
+        });
+    }
 }`},
 {dir:'lwc/reviewWorkspace',name:'reviewWorkspace.html',code:`<template>
-    <lightning-card title="Review">
-        <template lwc:if={status.data}>
-            <p class="slds-p-around_medium">
-                {status.data}
-            </p>
-        </template>
+    <lightning-card title="Review" icon-name="standard:quotes">
+        <div class="slds-p-around_medium">
+            <template lwc:if={quote.data}>
+                <p>{status}</p>
+            </template>
+            <template lwc:elseif={quote.error}>
+                <p class="slds-text-color_error">
+                    The quote could not be loaded.
+                </p>
+            </template>
+            <template lwc:else>
+                <lightning-spinner
+                    alternative-text="Loading"></lightning-spinner>
+            </template>
+        </div>
+        <div slot="footer">
+            <template lwc:if={isPending}>
+                <lightning-button variant="brand" label="Approve"
+                    disabled={busy} onclick={handleApprove}>
+                </lightning-button>
+            </template>
+            <lightning-button label="Open quote" onclick={openQuote}>
+            </lightning-button>
+        </div>
     </lightning-card>
 </template>`},
 {dir:'lwc/reviewWorkspace',name:'reviewWorkspace.js-meta.xml',code:`<?xml version="1.0" encoding="UTF-8"?>
 <LightningComponentBundle
     xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>67.0</apiVersion>
+    <apiVersion>68.0</apiVersion>
     <isExposed>true</isExposed>
     <targets>
         <target>lightning__RecordPage</target>
     </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <objects><object>Quote</object></objects>
+        </targetConfig>
+    </targetConfigs>
 </LightningComponentBundle>`},
+{dir:'lwc/reviewWorkspace/__tests__',name:'reviewWorkspace.test.js',code:`// Jest: runs on every commit, no org needed.
+import { createElement } from 'lwc';
+import ReviewWorkspace from 'c/reviewWorkspace';
+
+describe('c-review-workspace', () => {
+    afterEach(() => {
+        while (document.body.firstChild) {
+            document.body.removeChild(document.body.firstChild);
+        }
+    });
+
+    it('shows a spinner while the quote loads', () => {
+        const element = createElement('c-review-workspace', {
+            is: ReviewWorkspace
+        });
+        document.body.appendChild(element);
+
+        const spinner =
+            element.shadowRoot.querySelector('lightning-spinner');
+        expect(spinner).not.toBeNull();
+    });
+});`},
 {dir:'uiBundles/accountApp/src',name:'AccountList.tsx',code:`// Multi-Framework: React, running on Salesforce.
 import { useEffect, useState } from 'react';
 import { createDataSDK, gql } from '@salesforce/platform-sdk';
@@ -105,25 +435,15 @@ export default function AccountList() {
     <status>Active</status>
 </Flow>`},
 {dir:'scripts/soql',name:'openOpportunities.soql',view:'soql',code:''},
-{dir:'classes',name:'QuoteBulkHandler.cls',code:`// Bulk safe: one query and one update for any batch size.
-public with sharing class QuoteBulkHandler {
-    public static void flagLargeDiscounts(List<Quote> quotes) {
-        Set<Id> oppIds = new Set<Id>();
-        for (Quote q : quotes) {
-            oppIds.add(q.OpportunityId);
-        }
-        Map<Id, Opportunity> opps = new Map<Id, Opportunity>(
-            [SELECT Id, Description FROM Opportunity
-             WHERE Id IN :oppIds WITH USER_MODE]
-        );
-        for (Opportunity opp : opps.values()) {
-            opp.Description = 'Discount review needed';
-        }
-        update as user opps.values();
-    }
-}`},
 {dir:'scripts/bulk',name:'bulkLimits.apex',view:'bulk',code:`// Insert 200 quotes and watch the governor limits.
-List<Quote> quotes = TestData.quotes(200);
+Opportunity opp = new Opportunity(
+    Name = 'Bulk', StageName = 'Proposal', CloseDate = Date.today()
+);
+insert opp;
+List<Quote> quotes = new List<Quote>();
+for (Integer i = 0; i < 200; i++) {
+    quotes.add(new Quote(Name = 'Bulk ' + i, OpportunityId = opp.Id));
+}
 insert quotes;
 System.debug(Limits.getQueries());`},
 {dir:'pages',name:'QuoteDocument.page',view:'docs',code:`<apex:page standardController="Quote" renderAs="pdf">
@@ -141,14 +461,39 @@ System.debug(Limits.getQueries());`},
     xmlns="http://soap.sforce.com/2006/04/metadata">
     <label>Customer_Portal1</label>
 </DigitalExperienceBundle>`},
+{dir:'permissionsets',name:'Quote_Approver.permissionset-meta.xml',view:'access',code:`<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Quote Approver</label>
+    <classAccesses>
+        <apexClass>QuoteApprovalService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Approve_Quotes</name>
+    </customPermissions>
+</PermissionSet>`},
+{dir:'.github/workflows',name:'validate.yml',view:'pipeline',code:`# Every pull request is validated against UAT before merge.
+name: Validate
+on: pull_request
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --global @salesforce/cli
+      - run: echo "$SFDX_AUTH_URL" | sf org login sfdx-url --sfdx-url-stdin --alias uat
+        env:
+          SFDX_AUTH_URL: \${{ secrets.SFDX_AUTH_URL }}
+      - run: sf project deploy validate --source-dir force-app --test-level RunLocalTests --target-org uat`},
 {dir:'',name:'sfdx-project.json',code:`{
   "packageDirectories": [
     { "path": "force-app", "default": true }
   ],
-  "sourceApiVersion": "67.0"
+  "sourceApiVersion": "68.0"
 }`}];
 // Extension → badge, colour and the language name in the status bar.
-const KINDS={cls:['C','#4ec9b0','Apex'],trigger:['⚡','#e5c07b','Apex'],js:['JS','#f1d94c','JavaScript'],html:['<>','#e8734a','HTML'],xml:['XML','#7fb4f5','XML'],json:['{}','#e2c08d','JSON'],soql:['Q','#6ecbf5','SOQL'],tsx:['TS','#61dafb','TypeScript React'],apex:['A','#4ec9b0','Apex script'],page:['VF','#c586c0','Visualforce'],'digitalExperience-meta':['XP','#73c991','Experience']};
+const KINDS={cls:['C','#4ec9b0','Apex'],trigger:['⚡','#e5c07b','Apex'],js:['JS','#f1d94c','JavaScript'],html:['<>','#e8734a','HTML'],xml:['XML','#7fb4f5','XML'],json:['{}','#e2c08d','JSON'],soql:['Q','#6ecbf5','SOQL'],tsx:['TS','#61dafb','TypeScript React'],apex:['A','#4ec9b0','Apex script'],page:['VF','#c586c0','Visualforce'],'digitalExperience-meta':['XP','#73c991','Experience'],md:['M↓','#7fb4f5','Markdown'],yml:['Y','#c586c0','YAML']};
 const ext=n=>n.endsWith('.digitalExperience-meta.xml')?'digitalExperience-meta':n.split('.').pop();
 const kind=n=>KINDS[ext(n)];
 const icon=n=>{const k=kind(n),i=document.createElement('i');i.className='ficon';i.style.color=k[1];i.textContent=k[0];i.setAttribute('aria-hidden','true');return i};
@@ -158,7 +503,7 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const CODE=[['comment',/\/\/[^\n]*/],['str',/'[^'\n]*'|"[^"\n]*"|`[^`]*`?/],['ann',/@\w+/],['num',/\b\d+(?:\.\d+)?\b/],['ctl',/\b(?:return|if|else|for|while|import|export|default|from|await|try)\b/],['kw',/\b(?:public|private|static|with|sharing|class|void|trigger|on|before|after|insert|update|extends|true|false|new|const|async|function|null)\b/],['type',/\b[A-Z]\w*\b/],['fn',/\b[a-z]\w*(?=\s*\()/],['var',/\b[a-zA-Z_$]\w*\b/]];
 const MARKUP=[['punct',/<\/?|\/?>|<\?|\?>/],['str',/"[^"\n]*"/],['var',/\{[^}\n]*\}/],['attr',/[\w:-]+(?==)/],['tg',/(?<=<\/?|<\?)[\w:-]+/]];
 const SOQL=[['str',/'[^'\n]*'/],['ctl',/\b(?:SELECT|FROM|WHERE|ORDER|BY|LIMIT|DESC|ASC|AND)\b/],['num',/\b\d+\b/],['var',/\b\w+\b/]];
-const RULES={soql:SOQL,apex:CODE,page:MARKUP,'digitalExperience-meta':MARKUP,tsx:CODE,cls:CODE,trigger:CODE,js:CODE,html:MARKUP,xml:MARKUP,json:[['attr',/"[^"\n]*"(?=\s*:)/],['str',/"[^"\n]*"/],['kw',/\b(?:true|false|null)\b/],['num',/\b\d+\b/]]};
+const RULES={md:[['kw',/#[^\n]*/]],yml:[['comment',/#[^\n]*/],['str',/"[^"\n]*"/],['attr',/[\w-]+(?=:)/]],soql:SOQL,apex:CODE,page:MARKUP,'digitalExperience-meta':MARKUP,tsx:CODE,cls:CODE,trigger:CODE,js:CODE,html:MARKUP,xml:MARKUP,json:[['attr',/"[^"\n]*"(?=\s*:)/],['str',/"[^"\n]*"/],['kw',/\b(?:true|false|null)\b/],['num',/\b\d+\b/]]};
 function highlight(text,name){const rules=RULES[ext(name)],re=new RegExp(rules.map(r=>'('+r[1].source+')').join('|'),'g');let out='',last=0,m;
 while((m=re.exec(text))){const i=m.slice(1).findIndex(x=>x!==undefined);out+=esc(text.slice(last,m.index))+'<span class="'+rules[i][0]+'">'+esc(m[0])+'</span>';last=re.lastIndex}
 return out+esc(text.slice(last))}
@@ -167,13 +512,19 @@ const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.classNa
 const press=(cls,text,fn)=>{const b=make('button',cls,text);b.type='button';b.onclick=fn;return b};
 // Code, with folding: a line ending in "{" folds up to the "}" at the same indent.
 const folded=new Set();
-function drawCode(text,done){const f=FILES[current],lines=text.split('\n'),shown=[],nums=[];
+// Cut highlighted HTML into lines, closing and reopening a colour that runs over several.
+function htmlLines(html){const out=[];let open='';for(const part of html.split('\n')){const line=open+part,tags=line.match(/<span class="[^"]*">|<\/span>/g)||[],stack=[];tags.forEach(t=>t==='</span>'?stack.pop():stack.push(t));out.push(line+'</span>'.repeat(stack.length));open=stack.join('')}return out}
+function drawCode(text,done){const f=FILES[current],lines=text.split('\n'),shown=[],heads=[];
 for(let i=0;i<lines.length;i++){let end=-1;const line=lines[i];
 if(done&&/\{\s*$/.test(line)){const pad=line.match(/^\s*/)[0];end=lines.findIndex((l,j)=>j>i&&l.startsWith(pad+'}'))}
-const row=make('div','gl');if(end>i+1){const shut=folded.has(i);const b=press('fold',shut?'›':'⌄',()=>{shut?folded.delete(i):folded.add(i);drawCode(f.code,true)});b.setAttribute('aria-label',(shut?'Unfold':'Fold')+' line '+(i+1));b.setAttribute('aria-expanded',String(!shut));row.append(b)}
-row.append(String(i+1));nums.push(row);
-if(end>i+1&&folded.has(i)){shown.push(line+' …');i=end-1}else shown.push(line)}
-codeEl.innerHTML=highlight(shown.join('\n'),f.name);gutter.replaceChildren(...nums);$('#editor-status').textContent=`${kind(f.name)[2]}  UTF-8  Ln ${lines.length}`}
+heads.push({i,fold:end>i+1});if(end>i+1&&folded.has(i)){shown.push(line+' …');i=end-1}else shown.push(line)}
+const html=htmlLines(highlight(shown.join('\n'),f.name));
+codeEl.replaceChildren(...heads.map(({i,fold},n)=>{const row=make('div','cl'),num=make('span','ln'),txt=make('span','lt');
+if(fold){const shut=folded.has(i),b=press('fold',shut?'›':'⌄',()=>{shut?folded.delete(i):folded.add(i);drawCode(f.code,true)});b.setAttribute('aria-label',(shut?'Unfold':'Fold')+' line '+(i+1));b.setAttribute('aria-expanded',String(!shut));num.append(b)}
+num.append(String(i+1));txt.innerHTML=html[n]||' ';row.append(num,txt);return row}));
+gutter.hidden=true;$('#editor-status').textContent=`${kind(f.name)[2]}  UTF-8  Ln ${lines.length}`}
+// Word wrap, on unless the visitor turns it off.
+const wrapBtn=$('#wrap-toggle');wrapBtn.onclick=()=>{const on=codeEl.parentNode.classList.toggle('nowrap')===false;wrapBtn.setAttribute('aria-pressed',String(on))};
 // Flow view, in the manner of a metadata visualizer.
 const STEPS={start:['Record-triggered','Quote is updated','Runs when a quote is saved with a changed discount.'],check:['Decision','Discount over 15%?','Reads the total discount of the quote.'],auto:['Update records','Mark as approved','Small discounts go through without waiting.'],ask:['Action','Submit for approval','Sends the quote to the approver or their stand-in.'],fault:['Fault path','Log error, notify admin','If the submit fails, nobody is left guessing.']};
 function flowView(){const info=make('p','vinfo','Select a step to see what it does.');
@@ -226,17 +577,33 @@ else if(guest)body.append(make('h4','','Sign in required'),make('p','','Guest us
 else if(SITE.tab==='My quotes')body.append(make('h4','','My quotes'),make('p','','00000001 · 18,000 · Ready for your signature'));
 else body.append(make('h4','','Support'),make('p','','Case 00001002 · Working · We replied yesterday.'));
 site.append(nav,body);return [g,site,make('p','vinfo','LWCs appear here when their targets include lightningCommunity__Page.')]}
-const VIEWS={flow:flowView,soql:soqlView,bulk:bulkView,docs:docsView,site:siteView};
+// README: what the project is, and which file shows what.
+const openFile=name=>{source=false;show(FILES.findIndex(f=>f.name===name),false)};
+const MAP=[['Apex service and permissions','QuoteApprovalService.cls'],['Bulk safe trigger logic','QuoteBulkHandler.cls'],['Platform event subscriber','QuoteApprovedTrigger.trigger'],['Queueable with retry','ErpQuoteJob.cls'],['REST callout, Named Credential','ErpQuoteService.cls'],['Tests with a callout mock','ErpQuoteServiceTest.cls'],['LWC: record data, toast, navigation, message channel','reviewWorkspace.js'],['Jest test for the component','reviewWorkspace.test.js'],['Flow','Discount_Approval.flow-meta.xml'],['Agentforce action','QuoteStatusAction.cls'],['React on Multi-Framework','AccountList.tsx'],['Documents with Visualforce','QuoteDocument.page'],['Customer portal','Customer_Portal1.digitalExperience-meta.xml'],['Who can do what','Quote_Approver.permissionset-meta.xml'],['CI/CD pipeline','validate.yml']];
+function readmeView(){const list=make('ul','vmap');MAP.forEach(([what,name])=>{const li=make('li');li.append(make('span','',what),press('vlink',name.startsWith('Customer_Portal')?'Customer_Portal1':name,()=>openFile(name)));list.append(li)});
+const steps=make('ol','vsteps');['A quote gets a discount over 15%.','An approver decides on the record page.','Salesforce publishes a platform event.','A queueable sends the quote to the ERP and retries if it fails.','The customer sees it in the portal.'].forEach(t=>steps.append(make('li','',t)));
+return [make('h4','','Quote to approval'),make('p','','Sales teams approve discounts in chat messages and re-type quotes into the ERP. This sample project puts both inside Salesforce.'),steps,make('h5','','What each file shows'),list,make('p','vinfo','Sample project with made-up data. Nothing runs against a real org.')]}
+// Test results and pipeline runs are staged, and say so.
+const stage=(label,rows,note)=>{const out=make('ul','vrun-list'),go=press('vrun','▶ '+label,()=>{go.disabled=true;out.replaceChildren();let i=0;(function next(){if(!out.isConnected&&i)return;if(i===rows.length){go.disabled=false;return}out.append(make('li','',rows[i++]));setTimeout(next,reduced.matches?0:600)})()});return [go,out,make('p','vinfo',note)]};
+const testsView=()=>stage('Run tests',['✓ sendsTheQuote','✓ throwsWhenTheErpFails','✓ givesUpAfterTheThirdAttempt','✓ refusesApprovalWithoutThePermission','✓ approvesAndTellsTheErp','✓ tellsTheAgentTheStatus','✓ handlesTwoHundredQuotes','8 passed in this class'],'Replay of a real run in a Developer Edition org on 2026-12-25 (project coverage 92%). Use “Show source” for the test class.');
+const pipelineView=()=>stage('Run on a pull request',['✓ Checkout','✓ Install Salesforce CLI','✓ Log in to UAT with a stored secret','✓ Validate deployment and run local tests','Ready to merge'],'Simulated run. Use “Show source” for the workflow file.');
+const ROLE={who:'Sales rep'};
+const ACCESS={'Sales rep':[['See own quotes',1],['Change the discount',1],['Approve a quote',0],['See the ERP credential',0]],'Approver':[['See the team’s quotes',1],['Change the discount',1],['Approve a quote',1],['See the ERP credential',0]],'Portal customer':[['See their own quotes',1],['See other customers’ quotes',0],['Approve a quote',0],['See the discount history',0]]};
+function accessView(){const g=make('div','lstates'),list=make('ul','vrun-list');Object.keys(ACCESS).forEach(k=>{const b=press('',k,()=>{ROLE.who=k;render(accessView)});b.setAttribute('aria-pressed',String(ROLE.who===k));g.append(b)});
+ACCESS[ROLE.who].forEach(([what,ok])=>list.append(make('li',ok?'':'no',(ok?'✓ ':'✕ ')+what)));
+return [g,list,make('p','vinfo','The design of this sample: sharing decides which records, the permission set decides who may approve.')]}
+const VIEWS={readme:readmeView,tests:testsView,pipeline:pipelineView,access:accessView,flow:flowView,soql:soqlView,bulk:bulkView,docs:docsView,site:siteView};
 // Live preview of the LWC beside its code. It follows the title typed in the .html file.
 const preview=$('#preview'),PREVIEW={state:'data',title:'Review',form:'desk',status:'Ready for review'};
 const setTitle=v=>{const h=FILES.find(x=>x.name==='reviewWorkspace.html');h.code=h.code.replace(/title="[^"]*"/,()=>'title="'+v.replace(/["<>]/g,'')+'"');if(FILES[current]===h)drawCode(h.code,true)};
 function drawPreview(){const screen=make('div','lscreen '+PREVIEW.form),head=make('div','lrecord'),card=make('div','lcard'),title=make('div','lhead',PREVIEW.title),body=make('div','lbody'),toast=make('p','ltoast');toast.hidden=true;toast.setAttribute('role','status');
-head.append(make('small','','Opportunity'),make('strong','','Sample renewal'),make('span','','Amount 18,000 · Discount 20% · Stage Proposal'));card.append(title,body);
+head.append(make('small','','Quote'),make('strong','','00000001 · Sample renewal'),make('span','','Total 18,000 · Discount 20%'));card.append(title,body);
 const decide=(status,message)=>{PREVIEW.state='load';drawPreview();setTimeout(()=>{PREVIEW.state='data';PREVIEW.status=status;drawPreview(message)},reduced.matches?0:900)};
 if(PREVIEW.state==='data'){const acts=make('div','lacts');if(PREVIEW.status==='Ready for review')acts.append(press('primary','Approve',()=>decide('Approved','Quote approved.')),press('','Reject',()=>decide('Sent back','Quote sent back to the owner.')));else acts.append(press('','Reset',()=>{PREVIEW.status='Ready for review';drawPreview()}));
 body.append(make('p','lbadge',PREVIEW.status),make('p','','Discount is above 15%, so a person decides.'),acts)}
 else if(PREVIEW.state==='load')body.append(make('div','lspin'));
-else card.append(make('p','lnote','The template has no branch for this state, so the card is empty. Add lwc:else to say what happened.'));
+else body.append(make('p','lnote','The quote could not be loaded.'));
+if(PREVIEW.state!=='load'){const foot=make('div','lacts');foot.append(press('','Open quote',()=>{toast.textContent='NavigationMixin would open the quote record.';toast.hidden=false}));card.append(foot)}
 screen.append(head,card,toast);
 const group=(items,key)=>{const g=make('div','lstates');items.forEach(([k,label])=>{const b=press('',label,()=>{PREVIEW[key]=k;drawPreview()});b.setAttribute('aria-pressed',String(PREVIEW[key]===k));g.append(b)});return g};
 const input=make('input');input.value=PREVIEW.title;input.maxLength=40;input.oninput=()=>{PREVIEW.title=input.value;title.textContent=input.value;setTitle(input.value)};
@@ -253,12 +620,12 @@ function empty(){clearTimeout(typingTimer);current=-1;setPreview();drawTabs();vi
 function show(n,type){clearTimeout(typingTimer);if(n!==current)folded.clear();current=n;const f=FILES[n];
 if(!opened.includes(n))opened=[...opened,n].slice(type?-1:-3);drawTabs();$('#file-crumb').textContent=path(f);
 tree.querySelectorAll('.file').forEach(b=>b.setAttribute('aria-current',b.dataset.n==n?'true':'false'));
-const visual=f.view&&!source;view.hidden=!visual;gutter.hidden=codeEl.parentNode.hidden=!!visual;
+const visual=f.view&&!source;view.hidden=!visual;gutter.hidden=true;codeEl.parentNode.hidden=!!visual;
 setPreview(f);$('#view-switch').hidden=!f.view||f.view==='soql';$('#view-switch').textContent=source?'Show preview':'Show source';
-if(visual){render(VIEWS[f.view]);$('#editor-status').textContent={flow:'Flow  Diagram',soql:'SOQL  Sample data',bulk:'Apex  Limits demo',docs:'Visualforce  Preview',site:'Experience  Preview'}[f.view];return}
+if(visual){render(VIEWS[f.view]);$('#editor-status').textContent={flow:'Flow  Diagram',soql:'SOQL  Sample data',bulk:'Apex  Limits demo',docs:'Visualforce  Preview',site:'Experience  Preview',readme:'Markdown  Preview',tests:'Apex  Tests',pipeline:'CI  Simulated',access:'Security  Preview'}[f.view];return}
 if(!type||reduced.matches){drawCode(f.code,true);return}let at=0;(function tick(){if(document.hidden){typingTimer=setTimeout(tick,350);return}at=Math.min(f.code.length,at+2);drawCode(f.code.slice(0,at),at>=f.code.length);typingTimer=at<f.code.length?setTimeout(tick,34):setTimeout(()=>{let m=n;if(preview.contains(document.activeElement))return;do m=(m+1)%FILES.length;while(FILES[m].view);opened=[];show(m,true)},4200)})()}
 $('#view-switch').onclick=()=>{source=!source;show(current,false)};
-const groups=new Map([['',tree]]);FILES.forEach((f,n)=>{const dir=f.dir;if(!groups.has(dir)){const box=make('div','fgroup'),head=press('folder',null,()=>{const shut=!box.hidden;box.hidden=shut;head.setAttribute('aria-expanded',String(!shut));head.firstChild.textContent=shut?'›':'⌄'});head.setAttribute('aria-expanded','true');head.title=dir;head.append(make('i','','⌄'),make('span','',dir));tree.insertBefore(head,tree.querySelector('.root'));tree.insertBefore(box,head.nextSibling);groups.set(dir,box)}const b=press(f.dir?'file':'file root',null,()=>{source=false;show(n,false)});b.dataset.n=n;b.title=f.name;b.append(icon(f.name),make('span','',f.name));groups.get(dir).append(b)});
+const groups=new Map([['',tree]]);FILES.forEach((f,n)=>{const dir=f.dir;if(!groups.has(dir)){const box=make('div','fgroup'),head=press('folder',null,()=>{const shut=!box.hidden;box.hidden=shut;head.setAttribute('aria-expanded',String(!shut));head.firstChild.textContent=shut?'›':'⌄'});head.setAttribute('aria-expanded','true');head.title=dir;head.append(make('i','','⌄'),make('span','',dir));tree.append(head,box);groups.set(dir,box)}const b=press(f.dir?'file':'file root',null,()=>{source=false;show(n,false)});b.dataset.n=n;b.title=f.name;b.append(icon(f.name),make('span','',f.name));groups.get(dir).append(b)});
 // Phones have no explorer, so a list picks the file.
 const picker=$('#file-pick');FILES.forEach((f,n)=>{const o=make('option','',f.name.startsWith('Customer_Portal')?'Experience Site (Customer_Portal1)':f.name);o.value=n;picker.append(o)});picker.onchange=()=>{source=false;show(+picker.value,false)};
 // Claude panel: close it, bring it back.

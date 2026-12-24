@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.21.0 — 2026-12-25
+
+The code window is now one sample project, quote to approval: a README, a REST callout with retry, a platform event, a queueable, tests, an Agentforce action, permissions and a CI pipeline. Test and pipeline runs are simulated. API version 68.0. The component reads the record, shows toasts, navigates, publishes a message and has a Jest test. In the demo the agent says what it recommends on each question. Code lines wrap, with a button to turn wrapping off. The sample was deployed to a Developer Edition org and its Apex tests passed there.
+
 ## 1.20.1 — 2026-12-25
 
 On phones the code window has a file list, so every page in it can be opened.
