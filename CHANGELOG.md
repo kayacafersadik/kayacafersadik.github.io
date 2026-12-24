@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.27.0 — 2026-12-25
+
+- The sample project logs a quote that could not be sent after three attempts and notifies the approvers. Numbers on the site are from the new deployment.
+
 ## 1.26.0 — 2026-12-25
 
 - Test and pipeline runs in the code window show progress rings: how many of how many, and the result.

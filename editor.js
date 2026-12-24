@@ -83,13 +83,74 @@ public without sharing class ErpQuoteJob
                 );
                 return;
             }
-            System.debug(LoggingLevel.ERROR, quoteIds[0] + ' ' + e.getMessage());
+            ErpFailureLog.report(quoteIds[0], e.getMessage(), attempt);
         }
         List<Id> rest = quoteIds.clone();
         rest.remove(0);
         if (!rest.isEmpty()) {
             System.enqueueJob(new ErpQuoteJob(rest, 1));
         }
+    }
+}`},
+{dir:'classes',name:'ErpFailureLog.cls',code:`/**
+ * @description Saves a log record and notifies the approvers when a quote
+ *              could not be sent. Runs in system mode because the job runs as
+ *              the Automated Process user.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
+public without sharing class ErpFailureLog {
+    @TestVisible private static Set<String> notified = new Set<String>();
+
+    /**
+     * @param quoteId  the quote that was not sent
+     * @param message  what went wrong on the last attempt
+     * @param attempts how many times it was tried
+     */
+    public static void report(Id quoteId, String message, Integer attempts) {
+        Database.SaveResult saved = Database.insert(
+            new Error_Log__c(
+                Quote__c = quoteId,
+                Message__c = message?.abbreviate(255),
+                Attempts__c = attempts
+            ),
+            false, AccessLevel.SYSTEM_MODE
+        );
+        if (!saved.isSuccess()) {
+            System.debug(LoggingLevel.ERROR, saved.getErrors()[0].getMessage());
+        }
+        // A failed alert must not stop the quotes still waiting.
+        try {
+            alertApprovers(quoteId, attempts);
+        } catch (Exception e) {
+            System.debug(LoggingLevel.ERROR, e.getMessage());
+        }
+    }
+
+    private static void alertApprovers(Id quoteId, Integer attempts) {
+        Set<String> approvers = new Set<String>();
+        for (PermissionSetAssignment assignment : [
+            SELECT AssigneeId FROM PermissionSetAssignment
+            WHERE PermissionSet.Name = 'Quote_Approver'
+                AND Assignee.IsActive = TRUE
+            WITH SYSTEM_MODE
+        ]) {
+            approvers.add(assignment.AssigneeId);
+        }
+        if (approvers.isEmpty()) {
+            return;
+        }
+        Messaging.CustomNotification alert = new Messaging.CustomNotification();
+        alert.setNotificationTypeId([
+            SELECT Id FROM CustomNotificationType
+            WHERE DeveloperName = 'ERP_Send_Failed'
+            WITH SYSTEM_MODE
+        ].Id);
+        alert.setTitle('Quote not sent to the ERP');
+        alert.setBody('All ' + attempts + ' attempts failed. See the error log.');
+        alert.setTargetId(quoteId);
+        alert.send(approvers);
+        notified.addAll(approvers);
     }
 }`},
 {dir:'classes',name:'ErpQuoteService.cls',code:`/**
@@ -131,13 +192,19 @@ public without sharing class ErpQuoteService {
 @IsTest
 private class ErpQuoteServiceTest {
     private class Mock implements HttpCalloutMock {
-        private Integer status;
+        private List<Integer> statuses;
         public Mock(Integer status) {
-            this.status = status;
+            this.statuses = new List<Integer>{ status };
+        }
+        // One status per call; the last one repeats.
+        public Mock(List<Integer> statuses) {
+            this.statuses = statuses;
         }
         public HttpResponse respond(HttpRequest req) {
             HttpResponse res = new HttpResponse();
-            res.setStatusCode(status);
+            res.setStatusCode(
+                statuses.size() > 1 ? statuses.remove(0) : statuses[0]
+            );
             return res;
         }
     }
@@ -178,12 +245,43 @@ private class ErpQuoteServiceTest {
 
     @IsTest
     static void givesUpAfterTheThirdAttempt() {
+        Id permissionSet = [
+            SELECT Id FROM PermissionSet WHERE Name = 'Quote_Approver'
+        ].Id;
+        System.runAs(new User(Id = UserInfo.getUserId())) {
+            insert new PermissionSetAssignment(
+                AssigneeId = UserInfo.getUserId(),
+                PermissionSetId = permissionSet
+            );
+        }
         Id quoteId = [SELECT Id FROM Quote].Id;
         Test.setMock(HttpCalloutMock.class, new Mock(500));
         Test.startTest();
         new ErpQuoteJob(new List<Id>{ quoteId }, 3).execute(null);
         Assert.areEqual(0, Limits.getQueueableJobs());
         Test.stopTest();
+        Error_Log__c log = [
+            SELECT Quote__c, Message__c, Attempts__c
+            FROM Error_Log__c WITH SYSTEM_MODE
+        ];
+        Assert.areEqual(quoteId, log.Quote__c);
+        Assert.areEqual('ERP answered 500', log.Message__c);
+        Assert.areEqual(3, log.Attempts__c);
+        Assert.isTrue(ErpFailureLog.notified.contains(UserInfo.getUserId()));
+    }
+
+    @IsTest
+    static void doesNotLogWhileARetryIsLeft() {
+        Id quoteId = [SELECT Id FROM Quote].Id;
+        Test.setMock(
+            HttpCalloutMock.class, new Mock(new List<Integer>{ 500, 201 })
+        );
+        Test.startTest();
+        new ErpQuoteJob(new List<Id>{ quoteId }, 1).execute(null);
+        Test.stopTest();
+        Assert.areEqual(
+            0, [SELECT COUNT() FROM Error_Log__c WITH SYSTEM_MODE]
+        );
     }
 
     @IsTest
@@ -574,6 +672,21 @@ trigger QuoteApprovedTrigger on Quote_Approved__e (after insert) {
     <publishBehavior>PublishAfterCommit</publishBehavior>
     <deploymentStatus>Deployed</deploymentStatus>
 </CustomObject>`},
+{dir:'objects/Error_Log__c',name:'Error_Log__c.object-meta.xml',code:`<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Error Log</label>
+    <pluralLabel>Error Logs</pluralLabel>
+    <description>The Error Log object records quotes that could not be sent to the ERP. It captures the Quote, the last error Message and the number of Attempts. Commonly used to find and resend failed quotes.</description>
+    <nameField>
+        <label>Log Number</label>
+        <type>AutoNumber</type>
+        <displayFormat>LOG-{0000}</displayFormat>
+        <startingNumber>1</startingNumber>
+    </nameField>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+</CustomObject>`},
 {dir:'lwc/reviewWorkspace',name:'reviewWorkspace.js',code:`/**
  * @description Record page component: approve a quote and email its PDF.
  * @author      Cafer Sadık Kaya
@@ -834,6 +947,30 @@ System.debug(Limits.getQueries());`},
         <enabled>true</enabled>
         <name>Approve_Quotes</name>
     </customPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Error_Log__c.Attempts__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Error_Log__c.Message__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Error_Log__c.Quote__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <objectPermissions>
+        <allowCreate>false</allowCreate>
+        <allowDelete>false</allowDelete>
+        <allowEdit>false</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>Error_Log__c</object>
+        <viewAllRecords>true</viewAllRecords>
+    </objectPermissions>
 </PermissionSet>`},
 {dir:'.github/workflows',name:'validate.yml',view:'pipeline',code:`# Validates the source and runs the Apex tests in a Developer Edition org.
 name: Validate
@@ -949,10 +1086,10 @@ else body.append(make('h4','','Support'),make('p','','Case 00001002 · Working �
 site.append(nav,body);return [g,site,make('p','vinfo','LWCs appear here when their targets include lightningCommunity__Page.')]}
 // README: what the project is, and which file shows what.
 const openFile=name=>{source=false;show(FILES.findIndex(f=>f.name===name),false)};
-const MAP=[['Apex service and permissions','QuoteApprovalService.cls'],['Bulk safe trigger logic','QuoteBulkHandler.cls'],['Platform event subscriber','QuoteApprovedTrigger.trigger'],['Queueable with retry','ErpQuoteJob.cls'],['REST callout, Named Credential','ErpQuoteService.cls'],['Tests with a callout mock','ErpQuoteServiceTest.cls'],['LWC: record data, toast, navigation, message channel','reviewWorkspace.js'],['Jest test for the component','reviewWorkspace.test.js'],['Flow','Discount_Approval.flow-meta.xml'],['Agentforce action','QuoteStatusAction.cls'],['React on Multi-Framework','AccountList.tsx'],['Documents with Visualforce','QuoteDocument.page'],['Customer portal','Customer_Portal1.digitalExperience-meta.xml'],['Who can do what','Quote_Approver.permissionset-meta.xml'],['CI/CD pipeline','validate.yml']];
+const MAP=[['Apex service and permissions','QuoteApprovalService.cls'],['Bulk safe trigger logic','QuoteBulkHandler.cls'],['Platform event subscriber','QuoteApprovedTrigger.trigger'],['Queueable with retry','ErpQuoteJob.cls'],['Error log and alert','ErpFailureLog.cls'],['REST callout, Named Credential','ErpQuoteService.cls'],['Tests with a callout mock','ErpQuoteServiceTest.cls'],['LWC: record data, toast, navigation, message channel','reviewWorkspace.js'],['Jest test for the component','reviewWorkspace.test.js'],['Flow','Discount_Approval.flow-meta.xml'],['Agentforce action','QuoteStatusAction.cls'],['React on Multi-Framework','AccountList.tsx'],['Documents with Visualforce','QuoteDocument.page'],['Customer portal','Customer_Portal1.digitalExperience-meta.xml'],['Who can do what','Quote_Approver.permissionset-meta.xml'],['CI/CD pipeline','validate.yml']];
 function readmeView(){const list=make('ul','vmap');MAP.forEach(([what,name])=>{const li=make('li');li.append(make('span','',what),press('vlink',name.startsWith('Customer_Portal')?'Customer_Portal1':name,()=>openFile(name)));list.append(li)});
-const tiles=make('div','dtiles');[['22','components deployed'],['13','Apex tests pass'],['89%','code coverage']].forEach(([n,t])=>{const d=make('div');d.append(make('b','',n),make('span','',t));tiles.append(d)});
-const flow=make('ol','dflow');[['Salesforce','A quote gets a discount over 15%','The trigger flags the opportunity for review.','QuoteBulkHandler.cls'],['Approver','Approves on the record page','Only a user with the custom permission can.','reviewWorkspace.js'],['Platform event','Quote_Approved__e is published','The screen does not wait for the ERP.','QuoteApprovedTrigger.trigger'],['Queueable','Sends the quote to the ERP','A failed call is retried, three attempts in all.','ErpQuoteJob.cls'],['ERP (simulated)','Receives it through a Named Credential','No password is kept in the code.','ErpQuoteService.cls']].forEach(([tag,title,text,file],i)=>{const li=make('li','d'+i);li.append(make('small','',tag),make('strong','',title),make('span','',text),press('vlink',file,()=>openFile(file)));flow.append(li)});
+const tiles=make('div','dtiles');[['28','components deployed'],['14','Apex tests pass'],['92%','code coverage']].forEach(([n,t])=>{const d=make('div');d.append(make('b','',n),make('span','',t));tiles.append(d)});
+const flow=make('ol','dflow');[['Salesforce','A quote gets a discount over 15%','The trigger flags the opportunity for review.','QuoteBulkHandler.cls'],['Approver','Approves on the record page','Only a user with the custom permission can.','reviewWorkspace.js'],['Platform event','Quote_Approved__e is published','The screen does not wait for the ERP.','QuoteApprovedTrigger.trigger'],['Queueable','Sends the quote to the ERP','Three attempts, then an error log and an alert.','ErpQuoteJob.cls'],['ERP (simulated)','Receives it through a Named Credential','No password is kept in the code.','ErpQuoteService.cls']].forEach(([tag,title,text,file],i)=>{const li=make('li','d'+i);li.append(make('small','',tag),make('strong','',title),make('span','',text),press('vlink',file,()=>openFile(file)));flow.append(li)});
 const side=make('p','','Also: an approved quote can be emailed to the customer as a PDF ('),link=press('vlink','QuotePdfService.cls',()=>openFile('QuotePdfService.cls'));side.append(link,').');
 return [make('h4','','Quote to approval'),make('p','','Sales teams approve discounts in chat messages and re-type quotes into the ERP. This sample project puts both inside Salesforce.'),tiles,make('h5','','How it works'),flow,side,make('h5','','What each file shows'),list,make('p','vinfo','Made-up data. Deployed and tested in a Developer Edition org; the ERP is only simulated. The Flow, React and Experience Site files are illustrations and are not in the GitHub repository.')]}
 // Test results and pipeline runs are staged, and say so.
@@ -960,8 +1097,8 @@ return [make('h4','','Quote to approval'),make('p','','Sales teams approve disco
 const ring=(title,total)=>{const box=make('div','ringbox'),dial=make('div','ring'),num=make('b'),state=make('em');dial.append(num);box.append(dial,make('span','',title),state);
 const set=(done,failed=0)=>{dial.style.setProperty('--p',done/total*100+'%');dial.classList.toggle('bad',failed>0);num.textContent=done+'/'+total;state.textContent=failed?failed+' failed':done===total?'Succeeded':done?'In progress':'Pending';state.className=failed?'bad':done===total?'ok':''};set(0);return {box,set,total}};
 const stage=(label,rows,note,dials=[])=>{const out=make('ul','vrun-list'),rings=make('div','rings'),all=dials.map(([t,n])=>ring(t,n)),go=press('vrun','▶ '+label,()=>{go.disabled=true;out.replaceChildren();all.forEach(r=>r.set(0));let i=0;(function next(){if(!out.isConnected&&i)return;if(i===rows.length){go.disabled=false;return}out.append(make('li','',rows[i++]));all.forEach(r=>r.set(Math.round(r.total*i/rows.length)));setTimeout(next,reduced.matches?0:600)})()});all.forEach(r=>rings.append(r.box));return [go,...(all.length?[rings]:[]),out,make('p','vinfo',note)]};
-const testsView=()=>stage('Run tests',['✓ sendsTheQuote','✓ throwsWhenTheErpFails','✓ givesUpAfterTheThirdAttempt','✓ refusesApprovalWithoutThePermission','✓ approvesAndTellsTheErp','✓ tellsTheAgentTheStatus','✓ handlesTwoHundredQuotes','7 passed in this class'],'Replay of a real run in a Developer Edition org on 2026-12-25 (project: 13 tests, 89% coverage). Use “Show source” for the test class.',[['Apex tests in this class',7]]);
-const pipelineView=()=>stage('Run on a pull request',['✓ Checkout','✓ Install Salesforce CLI','✓ Log in to UAT with a stored secret','✓ Validate deployment and run local tests','Ready to merge'],'Simulated run; the totals are those of the real deployment on 2026-12-25. Use “Show source” for the workflow file.',[['Components',22],['Apex tests',13]]);
+const testsView=()=>stage('Run tests',['✓ sendsTheQuote','✓ throwsWhenTheErpFails','✓ givesUpAfterTheThirdAttempt','✓ doesNotLogWhileARetryIsLeft','✓ refusesApprovalWithoutThePermission','✓ approvesAndTellsTheErp','✓ tellsTheAgentTheStatus','✓ handlesTwoHundredQuotes','8 passed in this class'],'Replay of a real run in a Developer Edition org on 2026-12-25 (project: 14 tests, 92% coverage). Use “Show source” for the test class.',[['Apex tests in this class',8]]);
+const pipelineView=()=>stage('Run on a pull request',['✓ Checkout','✓ Install Salesforce CLI','✓ Log in to UAT with a stored secret','✓ Validate deployment and run local tests','Ready to merge'],'Simulated run; the totals are those of the real deployment on 2026-12-25. Use “Show source” for the workflow file.',[['Components',28],['Apex tests',14]]);
 const ROLE={who:'Sales rep'};
 const ACCESS={'Sales rep':[['See own quotes',1],['Change the discount',1],['Approve a quote',0],['See the ERP credential',0]],'Approver':[['See the team’s quotes',1],['Change the discount',1],['Approve a quote',1],['See the ERP credential',0]],'Portal customer':[['See their own quotes',1],['See other customers’ quotes',0],['Approve a quote',0],['See the discount history',0]]};
 function accessView(){const g=make('div','lstates'),list=make('ul','vrun-list');Object.keys(ACCESS).forEach(k=>{const b=press('',k,()=>{ROLE.who=k;render(accessView)});b.setAttribute('aria-pressed',String(ROLE.who===k));g.append(b)});
