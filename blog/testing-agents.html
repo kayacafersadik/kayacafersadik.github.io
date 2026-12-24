@@ -3,7 +3,7 @@
 <title>Test what your agent did, not only what it said | Cafer Sadık Kaya</title><meta name="description" content="A polite, correct-sounding answer can hide a wrong record update."/>
 <meta property="og:title" content="Test what your agent did, not only what it said"/><meta property="og:description" content="A polite, correct-sounding answer can hide a wrong record update."/><meta property="og:image" content="https://kayacafersadik.github.io/og.png"/>
 <link rel="stylesheet" href="blog.css"/></head><body><main>
-<a href="./">← Blog</a><h1>Test what your agent did, not only what it said</h1><p class="meta">24 December 2026 · Cafer Sadık Kaya</p>
+<nav class="top"><a href="../">Cafer Sadık Kaya</a><a href="./">Blog</a><a href="../learn/">Roadmap</a></nav><h1>Test what your agent did, not only what it said</h1><p class="meta">24 December 2026 · Cafer Sadık Kaya</p>
 <p>When a person checks an agent, the easy part to read is its answer. In Salesforce the part that matters is often what changed in the org.</p>
 <h2>What a recent benchmark measures</h2>
 <p><a href="https://arxiv.org/abs/2610.32004" target="_blank" rel="noopener noreferrer">CRM-Agent-Bench (arXiv 2610.32004)</a> is a preprint with 555 multi-turn CRM tasks across nine business domains. Each task has its own executable checks: the actions taken, their arguments and order, the response, the target record state and the state that must stay untouched. A task counts as a success only if all of its checks pass. Across the sixteen systems evaluated, that strict success rate ranged from 64.32% to 83.60%.</p>
@@ -12,8 +12,9 @@
 <ul><li><b>Action:</b> did it call the right tool?</li><li><b>Arguments:</b> with the right record ID and values?</li><li><b>Target state:</b> did the intended record change exactly once?</li><li><b>Protected state:</b> did every other record stay as it was?</li><li><b>Response:</b> did it report what really happened, including a failure?</li></ul>
 <p>A good first case is a repeated webhook: send the same event twice and assert that there is still one update.</p>
 <p class="meta">Written with AI assistance from a weekly research digest; claims checked against the linked sources.</p>
+<div id="more"></div>
 <a class="sub" id="subscribe" hidden target="_blank" rel="noopener noreferrer">Subscribe on LinkedIn ↗</a>
-</main><script>
+</main><script src="posts.js"></script><script src="blog.js"></script><script>
 // Paste the LinkedIn newsletter URL here; the button stays hidden while it is empty.
 const NEWSLETTER_URL='';if(NEWSLETTER_URL){const a=document.getElementById('subscribe');a.href=NEWSLETTER_URL;a.hidden=false}
 </script><script data-goatcounter="https://kayacafersadik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

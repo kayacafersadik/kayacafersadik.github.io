@@ -3,7 +3,7 @@
 <title>Giving agents tools: more is not always better | Cafer Sadık Kaya</title><meta name="description" content="What tool design costs, and where Salesforce fits."/>
 <meta property="og:title" content="Giving agents tools: more is not always better"/><meta property="og:description" content="What tool design costs, and where Salesforce fits."/><meta property="og:image" content="https://kayacafersadik.github.io/og.png"/>
 <link rel="stylesheet" href="blog.css"/></head><body><main>
-<a href="./">← Blog</a><h1>Giving agents tools: more is not always better</h1><p class="meta">24 December 2026 · Cafer Sadık Kaya</p>
+<nav class="top"><a href="../">Cafer Sadık Kaya</a><a href="./">Blog</a><a href="../learn/">Roadmap</a></nav><h1>Giving agents tools: more is not always better</h1><p class="meta">24 December 2026 · Cafer Sadık Kaya</p>
 <p>The Model Context Protocol (MCP) lets an agent call tools. Designing those tools is now part of the developer’s job.</p>
 <h2>Exposing an Agentforce agent</h2>
 <p>Salesforce’s <a href="https://developer.salesforce.com/blogs/2026/10/developers-guide-to-the-winter-27-release" target="_blank" rel="noopener noreferrer">Developer’s Guide to the Winter ’27 Release</a> describes adding a tool to a custom Salesforce MCP server with an Agentforce agent behind it. The agent’s required inputs become the tool’s parameters. That invites narrow tools with clear inputs instead of one generic “do anything” tool.</p>
@@ -13,8 +13,9 @@
 <h2>A practical starting point</h2>
 <ul><li>Start with one read-only tool that answers one real question.</li><li>Run it as two users with different access and compare the results.</li><li>Add the next tool only when a task needs it.</li></ul>
 <p class="meta">Written with AI assistance from a weekly research digest; claims checked against the linked sources.</p>
+<div id="more"></div>
 <a class="sub" id="subscribe" hidden target="_blank" rel="noopener noreferrer">Subscribe on LinkedIn ↗</a>
-</main><script>
+</main><script src="posts.js"></script><script src="blog.js"></script><script>
 // Paste the LinkedIn newsletter URL here; the button stays hidden while it is empty.
 const NEWSLETTER_URL='';if(NEWSLETTER_URL){const a=document.getElementById('subscribe');a.href=NEWSLETTER_URL;a.hidden=false}
 </script><script data-goatcounter="https://kayacafersadik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

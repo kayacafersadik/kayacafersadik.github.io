@@ -8,3 +8,13 @@ h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;letter-spacing:-.03em;mar
 .card h2{margin:0 0 6px}.card p{margin:0;color:var(--muted)}
 .sub{display:inline-block;margin-top:28px;padding:11px 20px;border-radius:99px;border:1px solid var(--blue);text-decoration:none;font-weight:700}
 .sub[hidden]{display:none}
+nav.top{display:flex;gap:20px;align-items:center;padding:4px 0 14px;border-bottom:1px solid var(--line);font-size:.92rem;font-weight:700}
+nav.top a{text-decoration:none;color:var(--muted)}nav.top a:first-child{margin-right:auto;color:var(--fg)}nav.top a[aria-current]{color:var(--blue)}
+.feature{display:flex;gap:18px;align-items:center;border:2px solid var(--blue);background:var(--surface);border-radius:16px;padding:20px;margin-top:22px;text-decoration:none;color:inherit}
+.feature strong{display:block;font-size:1.15rem}.feature span{color:var(--muted);font-size:.9rem}.feature i{font-style:normal;font-size:2rem}
+.tools{margin-top:30px}#search{width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip{cursor:pointer;border:1px solid var(--line);background:none;color:var(--fg);border-radius:99px;padding:7px 14px;font:700 .82rem inherit}.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+h2.month{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:34px 0 0;border-bottom:1px solid var(--line);padding-bottom:6px}
+.row{display:block;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}.row h3{margin:4px 0;font-size:1.12rem;line-height:1.35}.row:hover h3{color:var(--blue)}.row p{margin:0;color:var(--muted);font-size:.92rem}.row p.meta{font-size:.78rem}
+.tag{display:inline-block;border-radius:99px;padding:1px 10px;font-weight:700;margin-right:4px;border:1px solid currentColor}.tag.agents{color:#9b7bea}.tag.salesforce{color:var(--blue)}.tag.building{color:#1f9d6b}
+#empty[hidden]{display:none}
