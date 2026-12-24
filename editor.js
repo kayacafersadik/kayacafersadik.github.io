@@ -17,7 +17,11 @@ public with sharing class QuoteApprovalService {
         if (!FeatureManagement.checkPermission('Approve_Quotes')) {
             throw new AuraHandledException('You cannot approve quotes.');
         }
-        update as user new Quote(Id = quoteId, Status = 'Approved');
+        try {
+            update as user new Quote(Id = quoteId, Status = 'Approved');
+        } catch (DmlException e) {
+            throw new AuraHandledException('The quote could not be approved.');
+        }
         // The ERP is told through an event, so the user does not wait.
         Database.SaveResult result = EventBus.publish(
             new Quote_Approved__e(Quote_Id__c = quoteId)
@@ -33,32 +37,119 @@ public with sharing class QuoteApprovalService {
  * @date        2026-12-25
  */
 public with sharing class QuoteBulkHandler {
-    public static final Decimal LIMIT_PERCENT = 15;
-
     public static void flagLargeDiscounts(List<Quote> quotes) {
-        Set<Id> oppIds = new Set<Id>();
-        for (Quote q : quotes) {
-            // Empty until the quote has lines with a discount.
-            if (q.Discount != null && q.Discount > LIMIT_PERCENT) {
-                oppIds.add(q.OpportunityId);
-            }
-        }
+        Set<Id> oppIds = QuoteDomain.opportunitiesOverLimit(
+            quotes, QuoteConfig.discountLimit()
+        );
         if (oppIds.isEmpty()) {
             return;
         }
-        Map<Id, Opportunity> opps = new Map<Id, Opportunity>(
-            [SELECT Id, Description FROM Opportunity
-             WHERE Id IN :oppIds WITH USER_MODE]
-        );
-        for (Opportunity opp : opps.values()) {
+        List<Opportunity> opps = OpportunitySelector.byIds(oppIds);
+        for (Opportunity opp : opps) {
             opp.Description = 'Discount review needed';
         }
-        update as user opps.values();
+        update as user opps;
+    }
+}`},
+{dir:'classes',name:'QuoteDomain.cls',code:`/**
+ * @description Quote rules on records in memory: no queries, no DML.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
+public with sharing class QuoteDomain {
+    public static Set<Id> opportunitiesOverLimit(
+        List<Quote> quotes, Decimal limitPercent
+    ) {
+        Set<Id> opportunityIds = new Set<Id>();
+        for (Quote q : quotes) {
+            // Empty until the quote has lines with a discount.
+            if (q.Discount != null && q.Discount > limitPercent) {
+                opportunityIds.add(q.OpportunityId);
+            }
+        }
+        return opportunityIds;
+    }
+
+    public static List<Quote> withChangedDiscount(
+        List<Quote> quotes, Map<Id, SObject> oldById
+    ) {
+        List<Quote> changed = new List<Quote>();
+        for (Quote q : quotes) {
+            if (q.Discount != ((Quote) oldById.get(q.Id)).Discount) {
+                changed.add(q);
+            }
+        }
+        return changed;
+    }
+}`},
+{dir:'classes',name:'QuoteSelector.cls',code:`/**
+ * @description Every Quote query in one place. Each method says whose access
+ *              applies.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
+public inherited sharing class QuoteSelector {
+    /** For the ERP job, which runs as the Automated Process user. */
+    public static Quote forSync(Id quoteId) {
+        return [
+            SELECT Id, QuoteNumber, GrandTotal
+            FROM Quote WHERE Id = :quoteId
+            WITH SYSTEM_MODE
+        ];
+    }
+
+    public static Quote forEmail(Id quoteId) {
+        return [
+            SELECT Id, QuoteNumber, Status, Email
+            FROM Quote WHERE Id = :quoteId
+            WITH USER_MODE
+        ];
+    }
+
+    public static List<Quote> byNumbers(Set<String> quoteNumbers) {
+        return [
+            SELECT QuoteNumber, Status
+            FROM Quote WHERE QuoteNumber IN :quoteNumbers
+            WITH USER_MODE
+        ];
+    }
+}`},
+{dir:'classes',name:'OpportunitySelector.cls',code:`/**
+ * @description Opportunity queries.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
+public inherited sharing class OpportunitySelector {
+    public static List<Opportunity> byIds(Set<Id> opportunityIds) {
+        return [
+            SELECT Id, Description FROM Opportunity
+            WHERE Id IN :opportunityIds
+            WITH USER_MODE
+        ];
+    }
+}`},
+{dir:'classes',name:'QuoteConfig.cls',code:`/**
+ * @description Limits an admin can change in Custom Metadata, with safe
+ *              defaults.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
+public with sharing class QuoteConfig {
+    @TestVisible
+    private static Quote_Setting__mdt setting =
+        Quote_Setting__mdt.getInstance('Default');
+
+    public static Decimal discountLimit() {
+        return setting?.Discount_Limit__c ?? 15;
+    }
+
+    public static Integer maxAttempts() {
+        return setting?.Max_Attempts__c?.intValue() ?? 3;
     }
 }`},
 {dir:'classes',name:'ErpQuoteJob.cls',code:`/**
- * @description Sends one quote per run, then chains the rest. Three attempts
- *              each.
+ * @description Sends one quote per run, then chains the rest. Retries with a
+ *              growing delay.
  * @author      Cafer Sadık Kaya
  * @date        2026-12-25
  */
@@ -73,18 +164,27 @@ public without sharing class ErpQuoteJob
     }
 
     public void execute(QueueableContext context) {
+        // No context when a test calls execute directly.
+        if (context != null) {
+            System.attachFinalizer(new ErpQuoteFinalizer(quoteIds, attempt));
+        }
         try {
             ErpQuoteService.send(quoteIds[0]);
         } catch (Exception e) {
-            if (attempt < 3) {
-                // Wait a little longer each time (minutes).
+            if (attempt < QuoteConfig.maxAttempts()) {
+                // Minutes; the platform allows ten at most.
                 System.enqueueJob(
-                    new ErpQuoteJob(quoteIds, attempt + 1), attempt * 2
+                    new ErpQuoteJob(quoteIds, attempt + 1),
+                    Math.min(attempt * 2, 10)
                 );
                 return;
             }
             ErpFailureLog.report(quoteIds[0], e.getMessage(), attempt);
         }
+        sendRest(quoteIds);
+    }
+
+    public static void sendRest(List<Id> quoteIds) {
         List<Id> rest = quoteIds.clone();
         rest.remove(0);
         if (!rest.isEmpty()) {
@@ -93,9 +193,8 @@ public without sharing class ErpQuoteJob
     }
 }`},
 {dir:'classes',name:'ErpFailureLog.cls',code:`/**
- * @description Saves a log record and notifies the approvers when a quote
- *              could not be sent. Runs in system mode because the job runs as
- *              the Automated Process user.
+ * @description Logs a quote that could not be sent and notifies the
+ *              approvers.
  * @author      Cafer Sadık Kaya
  * @date        2026-12-25
  */
@@ -108,22 +207,12 @@ public without sharing class ErpFailureLog {
      * @param attempts how many times it was tried
      */
     public static void report(Id quoteId, String message, Integer attempts) {
-        Database.SaveResult saved = Database.insert(
-            new Error_Log__c(
-                Quote__c = quoteId,
-                Message__c = message?.abbreviate(255),
-                Attempts__c = attempts
-            ),
-            false, AccessLevel.SYSTEM_MODE
-        );
-        if (!saved.isSuccess()) {
-            System.debug(LoggingLevel.ERROR, saved.getErrors()[0].getMessage());
-        }
+        ErrorLogger.error('ErpQuoteJob', message, quoteId, attempts);
         // A failed alert must not stop the quotes still waiting.
         try {
             alertApprovers(quoteId, attempts);
         } catch (Exception e) {
-            System.debug(LoggingLevel.ERROR, e.getMessage());
+            ErrorLogger.error('ErpFailureLog', e.getMessage(), quoteId, attempts);
         }
     }
 
@@ -153,6 +242,58 @@ public without sharing class ErpFailureLog {
         notified.addAll(approvers);
     }
 }`},
+{dir:'classes',name:'ErpQuoteFinalizer.cls',code:`/**
+ * @description Runs if the ERP job dies with an exception it could not
+ *              catch, such as a governor limit.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
+public without sharing class ErpQuoteFinalizer implements Finalizer {
+    private final List<Id> quoteIds;
+    private final Integer attempt;
+
+    public ErpQuoteFinalizer(List<Id> quoteIds, Integer attempt) {
+        this.quoteIds = quoteIds;
+        this.attempt = attempt;
+    }
+
+    public void execute(FinalizerContext context) {
+        if (context.getResult() == ParentJobResult.UNHANDLED_EXCEPTION) {
+            recover(context.getException().getMessage());
+        }
+    }
+
+    @TestVisible
+    private void recover(String message) {
+        ErpFailureLog.report(quoteIds[0], message, attempt);
+        ErpQuoteJob.sendRest(quoteIds);
+    }
+}`},
+{dir:'classes',name:'ErrorLogger.cls',code:`/**
+ * @description The one place that writes Error_Log records. System mode: the
+ *              caller may be the Automated Process user.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
+public without sharing class ErrorLogger {
+    public static void error(
+        String source, String message, Id quoteId, Integer attempts
+    ) {
+        Database.SaveResult saved = Database.insert(
+            new Error_Log__c(
+                Source__c = source,
+                Quote__c = quoteId,
+                Message__c = message?.abbreviate(255),
+                Attempts__c = attempts
+            ),
+            false, AccessLevel.SYSTEM_MODE
+        );
+        if (!saved.isSuccess()) {
+            // Last resort: the log itself could not be saved.
+            System.debug(LoggingLevel.ERROR, saved.getErrors()[0].getMessage());
+        }
+    }
+}`},
 {dir:'classes',name:'ErpQuoteService.cls',code:`/**
  * @description Runs as the Automated Process user, hence without sharing.
  * @author      Cafer Sadık Kaya
@@ -162,10 +303,7 @@ public without sharing class ErpQuoteService {
     public class ErpException extends Exception {}
 
     public static void send(Id quoteId) {
-        Quote q = [
-            SELECT Id, QuoteNumber, GrandTotal
-            FROM Quote WHERE Id = :quoteId
-        ];
+        Quote q = QuoteSelector.forSync(quoteId);
         HttpRequest req = new HttpRequest();
         // Named Credential: no URL or secret in code.
         req.setEndpoint('callout:ERP/quotes');
@@ -211,12 +349,7 @@ private class ErpQuoteServiceTest {
 
     @TestSetup
     static void data() {
-        Opportunity opp = new Opportunity(
-            Name = 'Test', StageName = 'Proposal',
-            CloseDate = Date.today()
-        );
-        insert opp;
-        insert new Quote(Name = 'Test', OpportunityId = opp.Id);
+        TestDataFactory.quotes(TestDataFactory.opportunity().Id, 1);
     }
 
     @IsTest
@@ -245,15 +378,7 @@ private class ErpQuoteServiceTest {
 
     @IsTest
     static void givesUpAfterTheThirdAttempt() {
-        Id permissionSet = [
-            SELECT Id FROM PermissionSet WHERE Name = 'Quote_Approver'
-        ].Id;
-        System.runAs(new User(Id = UserInfo.getUserId())) {
-            insert new PermissionSetAssignment(
-                AssigneeId = UserInfo.getUserId(),
-                PermissionSetId = permissionSet
-            );
-        }
+        TestDataFactory.makeApprover();
         Id quoteId = [SELECT Id FROM Quote].Id;
         Test.setMock(HttpCalloutMock.class, new Mock(500));
         Test.startTest();
@@ -299,16 +424,7 @@ private class ErpQuoteServiceTest {
 
     @IsTest
     static void approvesAndTellsTheErp() {
-        Id permissionSet = [
-            SELECT Id FROM PermissionSet WHERE Name = 'Quote_Approver'
-        ].Id;
-        // Setup objects and records cannot mix without runAs.
-        System.runAs(new User(Id = UserInfo.getUserId())) {
-            insert new PermissionSetAssignment(
-                AssigneeId = UserInfo.getUserId(),
-                PermissionSetId = permissionSet
-            );
-        }
+        TestDataFactory.makeApprover();
         Id quoteId = [SELECT Id FROM Quote].Id;
         Test.setMock(HttpCalloutMock.class, new Mock(201));
         Test.startTest();
@@ -335,14 +451,23 @@ private class ErpQuoteServiceTest {
     @IsTest
     static void handlesTwoHundredQuotes() {
         Id oppId = [SELECT Id FROM Opportunity].Id;
-        List<Quote> quotes = new List<Quote>();
-        for (Integer i = 0; i < 200; i++) {
-            quotes.add(new Quote(Name = 'Bulk ' + i, OpportunityId = oppId));
-        }
         Test.startTest();
-        insert quotes;
+        TestDataFactory.quotes(oppId, 200);
         Assert.isTrue(Limits.getQueries() < 5);
         Test.stopTest();
+    }
+
+    @IsTest
+    static void logsAndMovesOnWhenTheJobDies() {
+        Id quoteId = [SELECT Id FROM Quote].Id;
+        Test.startTest();
+        new ErpQuoteFinalizer(new List<Id>{ quoteId }, 1).recover('Limit hit');
+        Test.stopTest();
+        Error_Log__c log = [
+            SELECT Source__c, Message__c FROM Error_Log__c WITH SYSTEM_MODE
+        ];
+        Assert.areEqual('ErpQuoteJob', log.Source__c);
+        Assert.areEqual('Limit hit', log.Message__c);
     }
 }`},
 {dir:'classes',name:'QuotePdfService.cls',code:`/**
@@ -357,33 +482,36 @@ public with sharing class QuotePdfService {
         if (!FeatureManagement.checkPermission('Approve_Quotes')) {
             throw new AuraHandledException('You cannot send quotes.');
         }
-        Quote q = [
-            SELECT QuoteNumber, Status, Email FROM Quote WHERE Id = :quoteId
-        ];
+        Quote q = QuoteSelector.forEmail(quoteId);
         if (q.Status != 'Approved') {
             throw new AuraHandledException('Approve the quote first.');
         }
         if (String.isBlank(q.Email)) {
             throw new AuraHandledException('The quote has no email address.');
         }
-        String fileName = 'Quote-' + q.QuoteNumber + '.pdf';
-        // Render before any DML: rendering counts as a callout.
-        Blob pdf = render(quoteId);
-        insert new ContentVersion(
-            Title = fileName,
-            PathOnClient = fileName,
-            VersionData = pdf,
-            FirstPublishLocationId = quoteId
-        );
-        Messaging.EmailFileAttachment file = new Messaging.EmailFileAttachment();
-        file.setFileName(fileName);
-        file.setBody(pdf);
-        Messaging.SingleEmailMessage email = new Messaging.SingleEmailMessage();
-        email.setToAddresses(new List<String>{ q.Email });
-        email.setSubject('Your quote ' + q.QuoteNumber);
-        email.setPlainTextBody('Please find your quote attached.');
-        email.setFileAttachments(new List<Messaging.EmailFileAttachment>{ file });
-        Messaging.sendEmail(new List<Messaging.SingleEmailMessage>{ email });
+        // Any failure rolls the file back and tells the user in plain words.
+        try {
+            String fileName = 'Quote-' + q.QuoteNumber + '.pdf';
+            // Render before any DML: rendering counts as a callout.
+            Blob pdf = render(quoteId);
+            insert new ContentVersion(
+                Title = fileName,
+                PathOnClient = fileName,
+                VersionData = pdf,
+                FirstPublishLocationId = quoteId
+            );
+            Messaging.EmailFileAttachment file = new Messaging.EmailFileAttachment();
+            file.setFileName(fileName);
+            file.setBody(pdf);
+            Messaging.SingleEmailMessage email = new Messaging.SingleEmailMessage();
+            email.setToAddresses(new List<String>{ q.Email });
+            email.setSubject('Your quote ' + q.QuoteNumber);
+            email.setPlainTextBody('Please find your quote attached.');
+            email.setFileAttachments(new List<Messaging.EmailFileAttachment>{ file });
+            Messaging.sendEmail(new List<Messaging.SingleEmailMessage>{ email });
+        } catch (Exception e) {
+            throw new AuraHandledException('The quote could not be sent.');
+        }
     }
 
     public static Blob render(Id quoteId) {
@@ -405,16 +533,12 @@ public with sharing class QuotePdfService {
 private class QuotePdfServiceTest {
     @TestSetup
     static void data() {
-        Opportunity opp = new Opportunity(
-            Name = 'PDF', StageName = 'Proposal', CloseDate = Date.today()
-        );
-        insert opp;
-        insert new Quote(Name = 'PDF quote', OpportunityId = opp.Id);
+        TestDataFactory.quotes(TestDataFactory.opportunity().Id, 1);
     }
 
     @IsTest
     static void savesTheFileAndEmailsIt() {
-        allowSending();
+        TestDataFactory.makeApprover();
         Id quoteId = prepare('Approved', 'buyer@example.com');
         System.runAs(new User(Id = UserInfo.getUserId())) {
             Test.startTest();
@@ -430,31 +554,19 @@ private class QuotePdfServiceTest {
 
     @IsTest
     static void refusesADraft() {
-        allowSending();
+        TestDataFactory.makeApprover();
         assertRefused(prepare('Draft', 'buyer@example.com'));
     }
 
     @IsTest
     static void refusesWithoutAnAddress() {
-        allowSending();
+        TestDataFactory.makeApprover();
         assertRefused(prepare('Approved', null));
     }
 
     @IsTest
     static void refusesWithoutThePermission() {
         assertRefused(prepare('Approved', 'buyer@example.com'));
-    }
-
-    static void allowSending() {
-        Id permissionSet = [
-            SELECT Id FROM PermissionSet WHERE Name = 'Quote_Approver'
-        ].Id;
-        System.runAs(new User(Id = UserInfo.getUserId())) {
-            insert new PermissionSetAssignment(
-                AssigneeId = UserInfo.getUserId(),
-                PermissionSetId = permissionSet
-            );
-        }
     }
 
     static Id prepare(String status, String email) {
@@ -476,6 +588,99 @@ private class QuotePdfServiceTest {
                     WHERE LinkedEntityId = :quoteId
                 ]);
             }
+        }
+    }
+}`},
+{dir:'classes',name:'QuoteDomainTest.cls',code:`/**
+ * @description Tests for the quote rules and the configurable limits.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
+@IsTest
+private class QuoteDomainTest {
+    @IsTest
+    static void picksOnlyDiscountsOverTheLimit() {
+        Id oppId = TestDataFactory.opportunity().Id;
+        Quote empty = new Quote(OpportunityId = oppId);
+
+        Set<Id> found = QuoteDomain.opportunitiesOverLimit(
+            new List<Quote>{ empty }, 15
+        );
+
+        Assert.isTrue(found.isEmpty(), 'No discount, nothing to review');
+    }
+
+    @IsTest
+    static void fallsBackToDefaultsWithoutASetting() {
+        QuoteConfig.setting = null;
+
+        Assert.areEqual(15, QuoteConfig.discountLimit());
+        Assert.areEqual(3, QuoteConfig.maxAttempts());
+    }
+
+    @IsTest
+    static void usesTheValuesAnAdminSet() {
+        QuoteConfig.setting = new Quote_Setting__mdt(
+            Discount_Limit__c = 20, Max_Attempts__c = 5
+        );
+
+        Assert.areEqual(20, QuoteConfig.discountLimit());
+        Assert.areEqual(5, QuoteConfig.maxAttempts());
+    }
+}`},
+{dir:'classes',name:'TestDataFactory.cls',code:`/**
+ * @description Test records for every test class.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
+@IsTest
+public class TestDataFactory {
+    public static Opportunity opportunity() {
+        Opportunity opp = new Opportunity(
+            Name = 'Test deal', StageName = 'Proposal',
+            CloseDate = Date.today(),
+            Pricebook2Id = Test.getStandardPricebookId()
+        );
+        insert opp;
+        return opp;
+    }
+
+    public static List<Quote> quotes(Id opportunityId, Integer count) {
+        List<Quote> quotes = new List<Quote>();
+        for (Integer i = 0; i < count; i++) {
+            quotes.add(new Quote(
+                Name = 'Test quote ' + i, OpportunityId = opportunityId,
+                Pricebook2Id = Test.getStandardPricebookId()
+            ));
+        }
+        insert quotes;
+        return quotes;
+    }
+
+    public static void discountedLine(Id quoteId, Decimal percent) {
+        Product2 product = new Product2(Name = 'Item', IsActive = true);
+        insert product;
+        PricebookEntry price = new PricebookEntry(
+            Pricebook2Id = Test.getStandardPricebookId(),
+            Product2Id = product.Id, UnitPrice = 100, IsActive = true
+        );
+        insert price;
+        insert new QuoteLineItem(
+            QuoteId = quoteId, PricebookEntryId = price.Id,
+            Quantity = 1, UnitPrice = 100, Discount = percent
+        );
+    }
+
+    public static void makeApprover() {
+        Id permissionSet = [
+            SELECT Id FROM PermissionSet WHERE Name = 'Quote_Approver'
+        ].Id;
+        // Setup objects and records cannot mix without runAs.
+        System.runAs(new User(Id = UserInfo.getUserId())) {
+            insert new PermissionSetAssignment(
+                AssigneeId = UserInfo.getUserId(),
+                PermissionSetId = permissionSet
+            );
         }
     }
 }`},
@@ -538,13 +743,11 @@ public with sharing class QuoteTriggerHandler extends TriggerHandler {
 
     protected override void afterUpdate() {
         // Only quotes whose discount just changed.
-        List<Quote> changed = new List<Quote>();
-        for (Quote q : (List<Quote>) Trigger.new) {
-            if (q.Discount != ((Quote) Trigger.oldMap.get(q.Id)).Discount) {
-                changed.add(q);
-            }
-        }
-        QuoteBulkHandler.flagLargeDiscounts(changed);
+        QuoteBulkHandler.flagLargeDiscounts(
+            QuoteDomain.withChangedDiscount(
+                (List<Quote>) Trigger.new, Trigger.oldMap
+            )
+        );
     }
 }`},
 {dir:'classes',name:'QuoteApprovedTriggerHandler.cls',code:`/**
@@ -585,27 +788,9 @@ private class TriggerHandlerTest {
     }
 
     static String descriptionAfterDiscount(Decimal percent) {
-        Product2 product = new Product2(Name = 'Item', IsActive = true);
-        insert product;
-        PricebookEntry price = new PricebookEntry(
-            Pricebook2Id = Test.getStandardPricebookId(),
-            Product2Id = product.Id, UnitPrice = 100, IsActive = true
-        );
-        insert price;
-        Opportunity opp = new Opportunity(
-            Name = 'Deal', StageName = 'Proposal', CloseDate = Date.today(),
-            Pricebook2Id = price.Pricebook2Id
-        );
-        insert opp;
-        Quote q = new Quote(
-            Name = 'Quote', OpportunityId = opp.Id,
-            Pricebook2Id = price.Pricebook2Id
-        );
-        insert q;
-        insert new QuoteLineItem(
-            QuoteId = q.Id, PricebookEntryId = price.Id,
-            Quantity = 1, UnitPrice = 100, Discount = percent
-        );
+        Opportunity opp = TestDataFactory.opportunity();
+        Quote q = TestDataFactory.quotes(opp.Id, 1)[0];
+        TestDataFactory.discountedLine(q.Id, percent);
         return [SELECT Description FROM Opportunity WHERE Id = :opp.Id]
             .Description;
     }
@@ -634,9 +819,8 @@ public with sharing class QuoteStatusAction {
             numbers.add(r.quoteNumber);
         }
         Map<String, String> found = new Map<String, String>();
-        // USER_MODE: the agent sees only what its user may see.
-        for (Quote q : [SELECT QuoteNumber, Status FROM Quote
-                        WHERE QuoteNumber IN :numbers WITH USER_MODE]) {
+        // The selector runs in user mode: the agent sees what its user may see.
+        for (Quote q : QuoteSelector.byNumbers(numbers)) {
             found.put(q.QuoteNumber, q.Status);
         }
         List<Response> responses = new List<Response>();
@@ -676,7 +860,7 @@ trigger QuoteApprovedTrigger on Quote_Approved__e (after insert) {
 <CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
     <label>Error Log</label>
     <pluralLabel>Error Logs</pluralLabel>
-    <description>The Error Log object records quotes that could not be sent to the ERP. It captures the Quote, the last error Message and the number of Attempts. Commonly used to find and resend failed quotes.</description>
+    <description>The Error Log object records quotes that could not be sent to the ERP. It captures the Source, the Quote, the last error Message and the number of Attempts. Commonly used to find and resend failed quotes.</description>
     <nameField>
         <label>Log Number</label>
         <type>AutoNumber</type>
@@ -685,6 +869,13 @@ trigger QuoteApprovedTrigger on Quote_Approved__e (after insert) {
     </nameField>
     <deploymentStatus>Deployed</deploymentStatus>
     <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+</CustomObject>`},
+{dir:'objects/Quote_Setting__mdt',name:'Quote_Setting__mdt.object-meta.xml',code:`<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Quote Setting</label>
+    <pluralLabel>Quote Settings</pluralLabel>
+    <description>Limits for quote approval and the ERP send, editable by an admin.</description>
     <visibility>Public</visibility>
 </CustomObject>`},
 {dir:'lwc/reviewWorkspace',name:'reviewWorkspace.js',code:`/**
@@ -949,6 +1140,11 @@ System.debug(Limits.getQueries());`},
     </customPermissions>
     <fieldPermissions>
         <editable>false</editable>
+        <field>Error_Log__c.Source__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
         <field>Error_Log__c.Attempts__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -1086,9 +1282,9 @@ else body.append(make('h4','','Support'),make('p','','Case 00001002 · Working �
 site.append(nav,body);return [g,site,make('p','vinfo','LWCs appear here when their targets include lightningCommunity__Page.')]}
 // README: what the project is, and which file shows what.
 const openFile=name=>{source=false;show(FILES.findIndex(f=>f.name===name),false)};
-const MAP=[['Apex service and permissions','QuoteApprovalService.cls'],['Bulk safe trigger logic','QuoteBulkHandler.cls'],['Platform event subscriber','QuoteApprovedTrigger.trigger'],['Queueable with retry','ErpQuoteJob.cls'],['Error log and alert','ErpFailureLog.cls'],['REST callout, Named Credential','ErpQuoteService.cls'],['Tests with a callout mock','ErpQuoteServiceTest.cls'],['LWC: record data, toast, navigation, message channel','reviewWorkspace.js'],['Jest test for the component','reviewWorkspace.test.js'],['Flow','Discount_Approval.flow-meta.xml'],['Agentforce action','QuoteStatusAction.cls'],['React on Multi-Framework','AccountList.tsx'],['Documents with Visualforce','QuoteDocument.page'],['Customer portal','Customer_Portal1.digitalExperience-meta.xml'],['Who can do what','Quote_Approver.permissionset-meta.xml'],['CI/CD pipeline','validate.yml']];
+const MAP=[['Apex service and permissions','QuoteApprovalService.cls'],['Bulk safe trigger logic','QuoteBulkHandler.cls'],['Platform event subscriber','QuoteApprovedTrigger.trigger'],['Queueable with retry','ErpQuoteJob.cls'],['Selector layer','QuoteSelector.cls'],['Domain rules','QuoteDomain.cls'],['Central error logging','ErrorLogger.cls'],['Queueable Finalizer','ErpQuoteFinalizer.cls'],['Custom Metadata limits','QuoteConfig.cls'],['Test data factory','TestDataFactory.cls'],['Error log and alert','ErpFailureLog.cls'],['REST callout, Named Credential','ErpQuoteService.cls'],['Tests with a callout mock','ErpQuoteServiceTest.cls'],['LWC: record data, toast, navigation, message channel','reviewWorkspace.js'],['Jest test for the component','reviewWorkspace.test.js'],['Flow','Discount_Approval.flow-meta.xml'],['Agentforce action','QuoteStatusAction.cls'],['React on Multi-Framework','AccountList.tsx'],['Documents with Visualforce','QuoteDocument.page'],['Customer portal','Customer_Portal1.digitalExperience-meta.xml'],['Who can do what','Quote_Approver.permissionset-meta.xml'],['CI/CD pipeline','validate.yml']];
 function readmeView(){const list=make('ul','vmap');MAP.forEach(([what,name])=>{const li=make('li');li.append(make('span','',what),press('vlink',name.startsWith('Customer_Portal')?'Customer_Portal1':name,()=>openFile(name)));list.append(li)});
-const tiles=make('div','dtiles');[['28','components deployed'],['14','Apex tests pass'],['92%','code coverage']].forEach(([n,t])=>{const d=make('div');d.append(make('b','',n),make('span','',t));tiles.append(d)});
+const tiles=make('div','dtiles');[['41','components deployed'],['18','Apex tests pass'],['91%','code coverage']].forEach(([n,t])=>{const d=make('div');d.append(make('b','',n),make('span','',t));tiles.append(d)});
 const flow=make('ol','dflow');[['Salesforce','A quote gets a discount over 15%','The trigger flags the opportunity for review.','QuoteBulkHandler.cls'],['Approver','Approves on the record page','Only a user with the custom permission can.','reviewWorkspace.js'],['Platform event','Quote_Approved__e is published','The screen does not wait for the ERP.','QuoteApprovedTrigger.trigger'],['Queueable','Sends the quote to the ERP','Three attempts, then an error log and an alert.','ErpQuoteJob.cls'],['ERP (simulated)','Receives it through a Named Credential','No password is kept in the code.','ErpQuoteService.cls']].forEach(([tag,title,text,file],i)=>{const li=make('li','d'+i);li.append(make('small','',tag),make('strong','',title),make('span','',text),press('vlink',file,()=>openFile(file)));flow.append(li)});
 const side=make('p','','Also: an approved quote can be emailed to the customer as a PDF ('),link=press('vlink','QuotePdfService.cls',()=>openFile('QuotePdfService.cls'));side.append(link,').');
 return [make('h4','','Quote to approval'),make('p','','Sales teams approve discounts in chat messages and re-type quotes into the ERP. This sample project puts both inside Salesforce.'),tiles,make('h5','','How it works'),flow,side,make('h5','','What each file shows'),list,make('p','vinfo','Made-up data. Deployed and tested in a Developer Edition org; the ERP is only simulated. The Flow, React and Experience Site files are illustrations and are not in the GitHub repository.')]}
@@ -1097,8 +1293,8 @@ return [make('h4','','Quote to approval'),make('p','','Sales teams approve disco
 const ring=(title,total)=>{const box=make('div','ringbox'),dial=make('div','ring'),num=make('b'),state=make('em');dial.append(num);box.append(dial,make('span','',title),state);
 const set=(done,failed=0)=>{dial.style.setProperty('--p',done/total*100+'%');dial.classList.toggle('bad',failed>0);num.textContent=done+'/'+total;state.textContent=failed?failed+' failed':done===total?'Succeeded':done?'In progress':'Pending';state.className=failed?'bad':done===total?'ok':''};set(0);return {box,set,total}};
 const stage=(label,rows,note,dials=[])=>{const out=make('ul','vrun-list'),rings=make('div','rings'),all=dials.map(([t,n])=>ring(t,n)),go=press('vrun','▶ '+label,()=>{go.disabled=true;out.replaceChildren();all.forEach(r=>r.set(0));let i=0;(function next(){if(!out.isConnected&&i)return;if(i===rows.length){go.disabled=false;return}out.append(make('li','',rows[i++]));all.forEach(r=>r.set(Math.round(r.total*i/rows.length)));setTimeout(next,reduced.matches?0:600)})()});all.forEach(r=>rings.append(r.box));return [go,...(all.length?[rings]:[]),out,make('p','vinfo',note)]};
-const testsView=()=>stage('Run tests',['✓ sendsTheQuote','✓ throwsWhenTheErpFails','✓ givesUpAfterTheThirdAttempt','✓ doesNotLogWhileARetryIsLeft','✓ refusesApprovalWithoutThePermission','✓ approvesAndTellsTheErp','✓ tellsTheAgentTheStatus','✓ handlesTwoHundredQuotes','8 passed in this class'],'Replay of a real run in a Developer Edition org on 2026-12-25 (project: 14 tests, 92% coverage). Use “Show source” for the test class.',[['Apex tests in this class',8]]);
-const pipelineView=()=>stage('Run on a pull request',['✓ Checkout','✓ Install Salesforce CLI','✓ Log in to UAT with a stored secret','✓ Validate deployment and run local tests','Ready to merge'],'Simulated run; the totals are those of the real deployment on 2026-12-25. Use “Show source” for the workflow file.',[['Components',28],['Apex tests',14]]);
+const testsView=()=>stage('Run tests',['✓ sendsTheQuote','✓ throwsWhenTheErpFails','✓ givesUpAfterTheThirdAttempt','✓ doesNotLogWhileARetryIsLeft','✓ refusesApprovalWithoutThePermission','✓ approvesAndTellsTheErp','✓ tellsTheAgentTheStatus','✓ handlesTwoHundredQuotes','✓ logsAndMovesOnWhenTheJobDies','9 passed in this class'],'Replay of a real run in a Developer Edition org on 2026-12-25 (project: 18 tests, 91% coverage). Use “Show source” for the test class.',[['Apex tests in this class',9]]);
+const pipelineView=()=>stage('Run on a pull request',['✓ Checkout','✓ Install Salesforce CLI','✓ Log in to UAT with a stored secret','✓ Validate deployment and run local tests','Ready to merge'],'Simulated run; the totals are those of the real deployment on 2026-12-25. Use “Show source” for the workflow file.',[['Components',41],['Apex tests',18]]);
 const ROLE={who:'Sales rep'};
 const ACCESS={'Sales rep':[['See own quotes',1],['Change the discount',1],['Approve a quote',0],['See the ERP credential',0]],'Approver':[['See the team’s quotes',1],['Change the discount',1],['Approve a quote',1],['See the ERP credential',0]],'Portal customer':[['See their own quotes',1],['See other customers’ quotes',0],['Approve a quote',0],['See the discount history',0]]};
 function accessView(){const g=make('div','lstates'),list=make('ul','vrun-list');Object.keys(ACCESS).forEach(k=>{const b=press('',k,()=>{ROLE.who=k;render(accessView)});b.setAttribute('aria-pressed',String(ROLE.who===k));g.append(b)});

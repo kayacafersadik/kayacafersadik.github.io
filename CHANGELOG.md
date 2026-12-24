@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.29.0 — 2026-12-25
+
+- The sample project has selector and domain layers, central error logging, Custom Metadata limits, a Queueable Finalizer and a test data factory. Numbers on the site are from the new deployment.
+
 ## 1.28.1 — 2026-12-25
 
 - The case study no longer says the failure is only written to a debug log.
