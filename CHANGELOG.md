@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.5.0 — 2026-12-24
+
+Roadmap redrawn as a branching map with role cards (Admin, Developer, Consultant/BA, AI), topic panel, progress marks and resource links.
+
 ## 1.4.0 — 2026-12-24
 
 Salesforce roadmap for beginners (Turkish and English), stages 1–4.
