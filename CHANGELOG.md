@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.20.0 — 2026-12-25
+
+The code window shows a live preview beside the Lightning web component, with data, loading and error states, desktop and phone sizes, approve and reject actions and an editable title. Explorer folders open and close. New pages show bulk limits, a Visualforce quote as PDF, Excel or Word, and an Experience Cloud site.
+
 ## 1.19.0 — 2026-12-25
 
 The code window can be enlarged, its tabs and Claude panel closed and its code folded. It gained a SOQL query page with sample data and a Flow diagram, plus a Multi-Framework (React) example. The Claude panel no longer disappears on narrower windows.
