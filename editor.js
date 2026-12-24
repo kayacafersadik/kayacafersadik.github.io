@@ -1145,15 +1145,21 @@ const claude=$('.cpanel'),claudeBtn=$('#claude-toggle'),setClaude=open=>{claude.
 // Where the preview took the chat's place, the button swaps them back.
 claudeBtn.onclick=()=>{if(!preview.hidden&&!claude.classList.contains('closed')&&getComputedStyle(claude).display==='none')preview.hidden=true;else setClaude(claude.classList.contains('closed'))};$('#claude-close').onclick=()=>setClaude(false);
 // Full view, so the query page and the flow have room.
-const big=$('#maximize'),setBig=on=>{shell.classList.toggle('max',on);document.body.classList.toggle('noscroll',on);big.setAttribute('aria-pressed',String(on));big.textContent=on?'✕ Close':'⛶ Enlarge';if(on)clearTimeout(typingTimer),current>=0&&!FILES[current].view&&drawCode(FILES[current].code,true)};
+const big=$('#maximize'),setBig=on=>{shell.classList.toggle('max',on);document.body.classList.toggle('noscroll',on);big.setAttribute('aria-pressed',String(on));big.title=on?'Close':'Enlarge';big.setAttribute('aria-label',on?'Close the large window':'Enlarge the code window');if(on)clearTimeout(typingTimer),current>=0&&!FILES[current].view&&drawCode(FILES[current].code,true)};
 big.onclick=()=>setBig(!shell.classList.contains('max'));addEventListener('keydown',e=>{if(e.key==='Escape'&&shell.classList.contains('max'))setBig(false)});
 // One side panel at a time; pressing the open one closes it.
-const panels=[[$('#explorer-toggle'),tree],[$('#git-toggle'),$('#scm')],[$('#ext-toggle'),$('#ext')]];
-panels.forEach(([btn,panel])=>btn.onclick=()=>{const show=panel.classList.contains('closed');panels.forEach(([b,p])=>{const on=show&&p===panel;p.classList.toggle('closed',!on);b.setAttribute('aria-expanded',String(on))})});
+const panels=[[$('#explorer-toggle'),tree],[$('#search-toggle'),$('#find')],[$('#git-toggle'),$('#scm')],[$('#ext-toggle'),$('#ext')]];
+panels.forEach(([btn,panel])=>btn.onclick=()=>{const show=panel.classList.contains('closed');panels.forEach(([b,p])=>{const on=show&&p===panel;p.classList.toggle('closed',!on);b.setAttribute('aria-expanded',String(on))});if(show&&panel.id==='find')query0.focus()});
+// Search: every line of the sample files; a result opens the source at that line.
+const query0=$('#find-q'),found=$('#find-out'),count=$('#find-count');
+const jump=(n,i)=>{opened.includes(n)||opened.push(n);source=true;folded.clear();show(n,false);folded.clear();drawCode(FILES[n].code,true);const row=codeEl.children[i];if(row){row.classList.add('hit');row.scrollIntoView({block:'nearest'})}};
+query0.oninput=()=>{const q=query0.value.trim().toLowerCase(),hits=[];if(q.length>1)FILES.forEach((f,n)=>f.code.split('\n').forEach((line,i)=>{if(line.toLowerCase().includes(q))hits.push([n,i,line.trim()])}));
+count.textContent=q.length<2?'Type at least two letters.':hits.length?hits.length+' results'+(hits.length>40?', first 40 shown':''):'No results';
+found.replaceChildren(...hits.slice(0,40).map(([n,i,line])=>{const b=press('',null,()=>jump(n,i)),at=Math.max(0,line.toLowerCase().indexOf(q)-12);b.append(make('small','',FILES[n].name+':'+(i+1)),make('span','',(at?'…':'')+line.slice(at,at+60)));return b}))};
 show(0,true);reduced.addEventListener('change',()=>{if(current>=0)show(current,!reduced.matches)});
 
 // Side panels can be dragged wider or narrower; double-click restores the default.
-for(const [ids,side] of [[['#explorer','#scm','#ext'],1],[['.cpanel'],-1]]){const group=ids.map($).sort((p,q)=>p.compareDocumentPosition(q)&4?-1:1),bar=make('div','split'),shown=()=>group.find(p=>p.offsetWidth);
+for(const [ids,side] of [[['#explorer','#find','#scm','#ext'],1],[['.cpanel'],-1]]){const group=ids.map($).sort((p,q)=>p.compareDocumentPosition(q)&4?-1:1),bar=make('div','split'),shown=()=>group.find(p=>p.offsetWidth);
 bar.tabIndex=0;bar.setAttribute('role','separator');bar.setAttribute('aria-orientation','vertical');bar.setAttribute('aria-label',(side>0?'Side bar':'Claude panel')+' width');bar.title='Drag to resize, double-click to reset';
 side>0?group.at(-1).after(bar):group[0].before(bar);
 const set=w=>{const room=group[0].parentNode.clientWidth-260,px=Math.round(Math.max(110,Math.min(w,360,room)))+'px';group.forEach(p=>p.style.width=px)};
