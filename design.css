@@ -91,3 +91,19 @@ a[href^="https://github.com/"]::before{content:"";display:inline-block;width:1em
 .terminal-shell.sized{position:relative;z-index:30}.terminal-shell.sized:not(.max) .terminal{transform:none!important}.terminal-shell.sized:not(.max) .editor{height:var(--eh);min-height:0;max-height:none}
 .terminal-shell.max .terminal{width:auto!important}.terminal-shell.max #grip{display:none}
 @media(max-width:650px){#grip{display:none}}
+/* Experience as a road: cards on alternate sides, one column on small screens */
+#experience .timeline{position:relative;display:flex;flex-direction:column;gap:14px;margin:0;padding:0;border:0}
+#experience .timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;border-radius:2px;background:repeating-linear-gradient(to bottom,var(--blue) 0 14px,transparent 14px 24px);opacity:.6}
+#experience .entry{position:relative;display:flex;flex-direction:column;align-self:flex-start;box-sizing:border-box;width:calc(50% - 36px);margin:0;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+#experience .entry:nth-child(even){align-self:flex-end}
+#experience .entry .tag{order:-1;margin-bottom:6px}
+#experience .entry::before{content:"";position:absolute;top:22px;left:auto;right:-44px;width:10px;height:10px;border:3px solid var(--blue);border-radius:50%;background:var(--bg)}
+#experience .entry::after{content:"";position:absolute;top:29px;right:-28px;width:27px;height:2px;background:var(--blue);opacity:.6}
+#experience .entry:nth-child(even)::before{right:auto;left:-44px}
+#experience .entry:nth-child(even)::after{right:auto;left:-28px}
+@media(max-width:760px){
+#experience .timeline::before{left:9px}
+#experience .entry,#experience .entry:nth-child(even){align-self:stretch;width:auto;margin-left:34px}
+#experience .entry::before,#experience .entry:nth-child(even)::before{right:auto;left:-33px}
+#experience .entry::after,#experience .entry:nth-child(even)::after{right:auto;left:-17px;width:16px}
+}

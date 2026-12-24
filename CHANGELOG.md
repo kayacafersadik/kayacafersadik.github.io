@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.31.0 — 2026-12-25
+
+- The experience section is now a road with cards on alternate sides; one column on small screens.
+
 ## 1.30.0 — 2026-12-25
 
 - The sample project has customer portal code: own quotes, a progress timeline and the PDF. No portal site is set up yet.
