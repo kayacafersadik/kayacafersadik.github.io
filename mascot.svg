@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 180">
+<style>
+.float{animation:float 4s ease-in-out infinite}.shadow{animation:shade 4s ease-in-out infinite;transform-origin:80px 170px}
+.eyes{animation:blink 5s infinite;transform-origin:80px 72px}.orbit{animation:spin 11s linear infinite;transform-origin:80px 92px}
+.glow{animation:glow 2.2s ease-in-out infinite}.wave{animation:wave 3.2s ease-in-out infinite;transform-origin:120px 126px}
+@keyframes float{50%{transform:translateY(-7px)}}@keyframes shade{50%{transform:scaleX(.78);opacity:.14}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{50%{opacity:.35}}@keyframes wave{0%,70%,100%{transform:rotate(0)}78%,90%{transform:rotate(-20deg)}84%{transform:rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="shell" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#d9ecff"/><stop offset="1" stop-color="#9cc4ef"/></linearGradient>
+<linearGradient id="visor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d3f78"/><stop offset="1" stop-color="#06122b"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd0ff"/><stop offset=".55" stop-color="#1b86e8"/><stop offset="1" stop-color="#6a4fd8"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#5fd0ff" stop-opacity=".55"/><stop offset="1" stop-color="#5fd0ff" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse class="shadow" cx="80" cy="170" rx="34" ry="5" fill="#04122e" opacity=".28"/>
+<g class="float">
+<circle cx="80" cy="92" r="74" fill="url(#halo)"/>
+<g class="orbit" fill="none"><ellipse cx="80" cy="92" rx="73" ry="73" stroke="#5fd0ff" stroke-opacity=".28" stroke-dasharray="2 9" stroke-width="1.5"/><circle cx="153" cy="92" r="5" fill="#ffd75e"/><circle cx="43.5" cy="28.8" r="4" fill="#4ee0a0"/><circle cx="43.5" cy="155.2" r="4" fill="#ff8fa3"/></g>
+<path d="M80 37V23" stroke="#8fb6e4" stroke-width="4" stroke-linecap="round"/><circle class="glow" cx="80" cy="19" r="11" fill="url(#halo)"/><circle cx="80" cy="19" r="5.5" fill="url(#blue)"/>
+<rect x="24" y="62" width="14" height="28" rx="7" fill="url(#blue)"/><rect x="122" y="62" width="14" height="28" rx="7" fill="url(#blue)"/>
+<rect x="32" y="36" width="96" height="78" rx="38" fill="url(#shell)"/>
+<rect x="42" y="52" width="76" height="44" rx="22" fill="url(#visor)"/>
+<g class="eyes" fill="#7fe6ff"><rect x="59" y="63" width="10" height="17" rx="5"/><rect x="91" y="63" width="10" height="17" rx="5"/></g>
+<path d="M73 85q7 5 14 0" fill="none" stroke="#7fe6ff" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M50 60q8-7 24-7" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="4" stroke-linecap="round"/>
+<path d="M50 49q10-9 30-9" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M52 120q28-9 56 0c2 22-10 36-28 36s-30-14-28-36z" fill="url(#shell)"/>
+<circle class="glow" cx="80" cy="135" r="15" fill="url(#halo)"/><path d="M80 126l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="url(#blue)"/>
+<path d="M45 126q-13 6-11 20" fill="none" stroke="url(#blue)" stroke-width="10" stroke-linecap="round"/>
+<path class="wave" d="M116 126q15-2 17-19" fill="none" stroke="#1b86e8" stroke-width="10" stroke-linecap="round"/>
+</g>
+</svg>
