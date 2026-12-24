@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.9.1 — 2026-12-24
+
+The concept demo says that a first prototype is in preparation.
+
 ## 1.9.0 — 2026-12-24
 
 Concept demo: a scripted, interactive agent-team simulation in the AI section.
