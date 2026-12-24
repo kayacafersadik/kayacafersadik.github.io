@@ -125,3 +125,10 @@ a[href^="https://github.com/"]::before{content:"";display:inline-block;width:1em
 .g-blog .side.road{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),var(--g-shadow)}
 .g-blog .side.road a{display:inline-block;margin-top:4px;background:var(--primary);color:#fff;border-radius:var(--r-pill);padding:7px 14px;text-decoration:none}
 .g-blog .card.link .cover{width:64px;height:92px;object-fit:contain;border-radius:6px;margin-bottom:10px;background:rgba(128,140,170,.18);box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.g-blog .card.link .badge{position:relative;overflow:hidden}.g-blog .card.link .badge img{position:absolute;inset:0;width:100%;height:100%;padding:7px;box-sizing:border-box;background:#fff;object-fit:contain}
+/* Search and category chips on the list pages */
+.g-blog main.lists [hidden]{display:none!important}
+.g-blog .filters{margin:18px 0 4px}.g-blog .filters input{box-sizing:border-box;width:100%;padding:11px 18px;border-radius:var(--r-pill);border:1px solid rgba(128,140,170,.4);background:var(--g);color:inherit;font:inherit}
+.g-blog .filters .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.g-blog .filters button{cursor:pointer;border:1px solid rgba(128,140,170,.4);border-radius:var(--r-pill);background:var(--g);color:inherit;font:700 .82rem inherit;padding:6px 14px}
+.g-blog .filters button[aria-pressed=true]{background:var(--primary);border-color:transparent;color:#fff}
