@@ -48,17 +48,23 @@ let lang=(new URLSearchParams(location.search).get('lang')||get('lang')||(/Istan
 let done;try{done=new Set(JSON.parse(get('roadmap')||'[]'))}catch{done=new Set()}
 let role=ROLES.find(r=>r.k===(new URLSearchParams(location.search).get('role')||get('role')))||ROLES[0];let open=null;const map=$('map');
 const INK='#10131a';
-function avatar(k){const bg={admin:'#bfe0fb',dev:'#1b2a55',ba:'#c6ead9',ai:'#e3d6fb'}[k],body={admin:'#0176d3',dev:'#5b7cfa',ba:'#1f9d6b',ai:'#7c4ddb'}[k];
+function avatar(k){const C={admin:['#bfe0fb','#6fc8ff','#0b6fd0'],dev:['#1b2a55','#8fa6ff','#4358d6'],ba:['#c6ead9','#69d9ac','#178a5e'],ai:['#e3d6fb','#b79bff','#6a3fd1']}[k],A='url(#a-'+k+')',S='url(#s-'+k+')';
+// One robot for every role; only the colour and what it carries change.
 const gear={
-admin:'<g stroke="'+INK+'" stroke-width="2.5" fill="#ffd33d"><circle cx="73" cy="70" r="9"/><path d="M79 76l12 12m-5-5l5-4m-10-1l5-4" fill="none" stroke-width="4" stroke-linecap="round"/><circle cx="73" cy="70" r="3" fill="#fff"/></g>',
-dev:'<g><path d="M24 39a26 26 0 0 1 52 0" fill="none" stroke="#ffd33d" stroke-width="5"/><rect x="19" y="36" width="9" height="16" rx="4" fill="#ffd33d"/><rect x="72" y="36" width="9" height="16" rx="4" fill="#ffd33d"/><rect x="31" y="72" width="38" height="24" rx="4" fill="#10131a" stroke="#fff" stroke-width="2"/><path d="M43 79l-6 5 6 5m14-10l6 5-6 5m-4-12l-6 14" fill="none" stroke="#7ee2a8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>',
-ba:'<g stroke="'+INK+'" stroke-width="2.5"><rect x="62" y="60" width="27" height="33" rx="4" fill="#fff"/><rect x="69" y="56" width="13" height="7" rx="2" fill="#ffd33d"/><path d="M68 71l3 3 5-6M68 83l3 3 5-6M80 72h4M80 84h4" fill="none" stroke-linecap="round"/></g>',
-ai:'<g fill="#ffd33d" stroke="'+INK+'" stroke-width="1.5"><path d="M80 14l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/><path d="M17 62l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/><path d="M19 17l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>'}[k];
-return '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="c-'+k+'"><circle cx="50" cy="50" r="48"/></clipPath></defs><circle cx="50" cy="50" r="48" fill="'+bg+'"/><g clip-path="url(#c-'+k+')">'
-+'<path d="M20 104v-20c0-12 10-19 30-19s30 7 30 19v20z" fill="'+body+'" stroke="'+INK+'" stroke-width="2.5"/>'
-+'<path d="M50 23V14" stroke="'+INK+'" stroke-width="3"/><circle cx="50" cy="13" r="4.5" fill="#ff7a59" stroke="'+INK+'" stroke-width="2"/>'
-+'<rect x="26" y="23" width="48" height="39" rx="15" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/><rect x="32" y="31" width="36" height="21" rx="10" fill="#10131a"/>'
-+'<circle cx="42" cy="41" r="4" fill="#6fe3ff"/><circle cx="58" cy="41" r="4" fill="#6fe3ff"/><path d="M44 56q6 4 12 0" fill="none" stroke="'+INK+'" stroke-width="2.5" stroke-linecap="round"/>'+gear+'</g></svg>'}
+admin:'<g stroke-linecap="round" stroke-linejoin="round"><circle cx="75" cy="72" r="8.5" fill="#ffd75e" stroke="#c08a00" stroke-width="1.5"/><circle cx="75" cy="72" r="3" fill="#fff"/><path d="M80 78l11 11m-5-5l4-4m-8 0l3-3" fill="none" stroke="#e0a800" stroke-width="3.6"/></g>',
+dev:'<path d="M22 40a28 26 0 0 1 56 0" fill="none" stroke="#ffd75e" stroke-width="4.5" stroke-linecap="round"/><rect x="17" y="36" width="9" height="17" rx="4.5" fill="#ffd75e"/><rect x="74" y="36" width="9" height="17" rx="4.5" fill="#ffd75e"/><rect x="30" y="73" width="40" height="23" rx="6" fill="#0b1430" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/><path d="M43 79l-6 5.5 6 5.5m14-11l6 5.5-6 5.5m-4-13l-6 15" fill="none" stroke="#7ee2a8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+ba:'<rect x="62" y="62" width="26" height="31" rx="5" fill="#fff" stroke="#178a5e" stroke-width="1.6"/><rect x="69" y="58" width="12" height="7" rx="3" fill="#ffd75e"/><path d="M67 73l2.5 2.5 4.5-5M67 83l2.5 2.5 4.5-5M78 73h5M78 83h5" fill="none" stroke="#178a5e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+ai:'<path d="M82 14l3.5 9.5 9.5 3.5-9.5 3.5-3.5 9.5-3.5-9.5-9.5-3.5 9.5-3.5z" fill="#ffd75e"/><path d="M15 62l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z" fill="#fff"/><circle cx="17" cy="22" r="3.5" fill="#4ee0a0"/><circle cx="85" cy="74" r="3.5" fill="#ff8fa3"/>'}[k];
+return '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="c-'+k+'"><circle cx="50" cy="50" r="48"/></clipPath>'
++'<linearGradient id="s-'+k+'" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e3f0ff"/><stop offset="1" stop-color="#a6c6ec"/></linearGradient>'
++'<linearGradient id="a-'+k+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+C[1]+'"/><stop offset="1" stop-color="'+C[2]+'"/></linearGradient></defs>'
++'<circle cx="50" cy="50" r="48" fill="'+C[0]+'"/><g clip-path="url(#c-'+k+')">'
++'<path d="M50 24v-9" stroke="#8fb6e4" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="13" r="4.5" fill="'+A+'"/>'
++'<rect x="18" y="37" width="9" height="17" rx="4.5" fill="'+A+'"/><rect x="73" y="37" width="9" height="17" rx="4.5" fill="'+A+'"/>'
++'<path d="M28 71q22-7 44 0c4 10 5 20 3 33H25c-2-13-1-23 3-33z" fill="'+S+'"/><path d="M50 76l2.6 5.4 5.4 2.6-5.4 2.6L50 92l-2.6-5.4-5.4-2.6 5.4-2.6z" fill="'+A+'"/>'
++'<rect x="23" y="23" width="54" height="45" rx="22" fill="'+S+'"/><rect x="29" y="32" width="42" height="26" rx="13" fill="#0b1a3a"/>'
++'<rect x="39" y="39" width="6" height="10" rx="3" fill="#7fe6ff"/><rect x="55" y="39" width="6" height="10" rx="3" fill="#7fe6ff"/><path d="M46 51.5q4 2.8 8 0" fill="none" stroke="#7fe6ff" stroke-width="1.8" stroke-linecap="round"/>'
++'<path d="M34 30q6-4.5 16-4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>'+gear+'</g></svg>'}
 function el(tag,cls,text){const e=document.createElement(tag);e.className=cls;if(text!=null)e.textContent=text;return e}
 function render(){const u=U[lang],i=lang==='tr'?0:1;document.documentElement.lang=lang;$('title').textContent=u.title;$('intro').textContent=u.intro;$('note').textContent=u.note;$('wip').textContent=u.wip;$('lang').textContent=u.other;
 const all=role.s.flatMap(s=>s.t),n=all.filter(t=>done.has(t[1])).length;$('count').textContent=u.count(n,all.length);$('progress').max=all.length;$('progress').value=n;$('pick').textContent=u.pick;$('cert').textContent=u.cert+' '+role.c;

@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.15.1 — 2026-12-24
+
+The mascot now shows on phones, and the roadmap's four role robots are redrawn in the same style.
+
 ## 1.15.0 — 2026-12-24
 
 Light by day and dark by night unless you choose otherwise; a new robot mascot.
