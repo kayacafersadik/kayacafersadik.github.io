@@ -6,6 +6,14 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.24.0 — 2026-12-25
+
+- First case study under Projects: Quote to Approval (sample project), in five languages.
+- The sample project uses a trigger handler framework and has a header block on every class and trigger.
+- The explorer and the Claude panel in the code window can be dragged to a new width.
+- The status bar shows the connected org, and the Extensions icon opens a list with the Salesforce extensions.
+- Fixed: the sample now flags only quotes with a discount over 15%, and no longer mentions a customer portal it does not have.
+
 ## 1.23.0 — 2026-12-25
 
 - The sample project has a working GitHub Actions pipeline; the code window shows the real workflow file.

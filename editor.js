@@ -5,7 +5,13 @@ const FILES=[
 {dir:'',name:'README.md',view:'readme',code:`# Quote to approval
 A sample project: a discount needs approval, the approved quote goes to the ERP.
 Made-up data. Nothing here runs against a real org.`},
-{dir:'classes',name:'QuoteApprovalService.cls',code:`public with sharing class QuoteApprovalService {
+{dir:'classes',name:'QuoteApprovalService.cls',code:`/**
+ * @description Approves a quote for a permitted user and publishes the
+ *              event.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
+public with sharing class QuoteApprovalService {
     @AuraEnabled
     public static void approve(Id quoteId) {
         if (!FeatureManagement.checkPermission('Approve_Quotes')) {
@@ -21,12 +27,24 @@ Made-up data. Nothing here runs against a real org.`},
         }
     }
 }`},
-{dir:'classes',name:'QuoteBulkHandler.cls',code:`// Bulk safe: one query and one update for any batch size.
+{dir:'classes',name:'QuoteBulkHandler.cls',code:`/**
+ * @description Bulk safe: one query and one update for any batch size.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
 public with sharing class QuoteBulkHandler {
+    public static final Decimal LIMIT_PERCENT = 15;
+
     public static void flagLargeDiscounts(List<Quote> quotes) {
         Set<Id> oppIds = new Set<Id>();
         for (Quote q : quotes) {
-            oppIds.add(q.OpportunityId);
+            // Empty until the quote has lines with a discount.
+            if (q.Discount != null && q.Discount > LIMIT_PERCENT) {
+                oppIds.add(q.OpportunityId);
+            }
+        }
+        if (oppIds.isEmpty()) {
+            return;
         }
         Map<Id, Opportunity> opps = new Map<Id, Opportunity>(
             [SELECT Id, Description FROM Opportunity
@@ -38,7 +56,12 @@ public with sharing class QuoteBulkHandler {
         update as user opps.values();
     }
 }`},
-{dir:'classes',name:'ErpQuoteJob.cls',code:`// Sends one quote per run, then chains the rest. Three attempts each.
+{dir:'classes',name:'ErpQuoteJob.cls',code:`/**
+ * @description Sends one quote per run, then chains the rest. Three attempts
+ *              each.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
 public without sharing class ErpQuoteJob
         implements Queueable, Database.AllowsCallouts {
     private final List<Id> quoteIds;
@@ -69,7 +92,11 @@ public without sharing class ErpQuoteJob
         }
     }
 }`},
-{dir:'classes',name:'ErpQuoteService.cls',code:`// Runs as the Automated Process user, hence without sharing.
+{dir:'classes',name:'ErpQuoteService.cls',code:`/**
+ * @description Runs as the Automated Process user, hence without sharing.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
 public without sharing class ErpQuoteService {
     public class ErpException extends Exception {}
 
@@ -95,7 +122,13 @@ public without sharing class ErpQuoteService {
         }
     }
 }`},
-{dir:'classes',name:'ErpQuoteServiceTest.cls',view:'tests',code:`@IsTest
+{dir:'classes',name:'ErpQuoteServiceTest.cls',view:'tests',code:`/**
+ * @description Tests for the ERP call, the retry limit, approval and the
+ *              agent action.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
+@IsTest
 private class ErpQuoteServiceTest {
     private class Mock implements HttpCalloutMock {
         private Integer status;
@@ -214,7 +247,12 @@ private class ErpQuoteServiceTest {
         Test.stopTest();
     }
 }`},
-{dir:'classes',name:'QuotePdfService.cls',code:`// Saves the quote as a PDF file on the record and emails it to the customer.
+{dir:'classes',name:'QuotePdfService.cls',code:`/**
+ * @description Saves the quote as a PDF file on the record and emails it to
+ *              the customer.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
 public with sharing class QuotePdfService {
     @AuraEnabled
     public static void sendToCustomer(Id quoteId) {
@@ -260,7 +298,12 @@ public with sharing class QuotePdfService {
         return page.getContentAsPDF();
     }
 }`},
-{dir:'classes',name:'QuotePdfServiceTest.cls',code:`@IsTest
+{dir:'classes',name:'QuotePdfServiceTest.cls',code:`/**
+ * @description Tests for saving and emailing the quote PDF.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
+@IsTest
 private class QuotePdfServiceTest {
     @TestSetup
     static void data() {
@@ -338,7 +381,142 @@ private class QuotePdfServiceTest {
         }
     }
 }`},
-{dir:'classes',name:'QuoteStatusAction.cls',code:`// An action an Agentforce agent can call.
+{dir:'classes',name:'TriggerHandler.cls',code:`/**
+ * @description One base class for every trigger: routing per operation, and
+ *              a bypass switch.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
+public virtual class TriggerHandler {
+    private static Set<String> bypassed = new Set<String>();
+
+    public static void bypass(String handlerName) {
+        bypassed.add(handlerName);
+    }
+
+    public static void clearBypass(String handlerName) {
+        bypassed.remove(handlerName);
+    }
+
+    public void run() {
+        if (bypassed.contains(String.valueOf(this).substringBefore(':'))) {
+            return;
+        }
+        switch on Trigger.operationType {
+            when BEFORE_INSERT {
+                beforeInsert();
+            }
+            when BEFORE_UPDATE {
+                beforeUpdate();
+            }
+            when AFTER_INSERT {
+                afterInsert();
+            }
+            when AFTER_UPDATE {
+                afterUpdate();
+            }
+        }
+    }
+
+    protected virtual void beforeInsert() {
+    }
+    protected virtual void beforeUpdate() {
+    }
+    protected virtual void afterInsert() {
+    }
+    protected virtual void afterUpdate() {
+    }
+}`},
+{dir:'classes',name:'QuoteTriggerHandler.cls',code:`/**
+ * @description Says what happens on Quote changes. The work itself is in the
+ *              bulk handler.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
+public with sharing class QuoteTriggerHandler extends TriggerHandler {
+    protected override void afterInsert() {
+        QuoteBulkHandler.flagLargeDiscounts((List<Quote>) Trigger.new);
+    }
+
+    protected override void afterUpdate() {
+        // Only quotes whose discount just changed.
+        List<Quote> changed = new List<Quote>();
+        for (Quote q : (List<Quote>) Trigger.new) {
+            if (q.Discount != ((Quote) Trigger.oldMap.get(q.Id)).Discount) {
+                changed.add(q);
+            }
+        }
+        QuoteBulkHandler.flagLargeDiscounts(changed);
+    }
+}`},
+{dir:'classes',name:'QuoteApprovedTriggerHandler.cls',code:`/**
+ * @description Collects the approved quotes of one event batch and starts
+ *              one job.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
+public without sharing class QuoteApprovedTriggerHandler extends TriggerHandler {
+    protected override void afterInsert() {
+        List<Id> quoteIds = new List<Id>();
+        for (Quote_Approved__e approved : (List<Quote_Approved__e>) Trigger.new) {
+            quoteIds.add((Id) approved.Quote_Id__c);
+        }
+        System.enqueueJob(new ErpQuoteJob(quoteIds, 1));
+    }
+}`},
+{dir:'classes',name:'TriggerHandlerTest.cls',code:`/**
+ * @description Checks that a bypassed handler does nothing and runs again
+ *              afterwards.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
+@IsTest
+private class TriggerHandlerTest {
+    @IsTest
+    static void skipsABypassedHandler() {
+        TriggerHandler.bypass('QuoteTriggerHandler');
+        Assert.isNull(descriptionAfterDiscount(20), 'Bypassed');
+        TriggerHandler.clearBypass('QuoteTriggerHandler');
+        Assert.areEqual('Discount review needed', descriptionAfterDiscount(20));
+    }
+
+    @IsTest
+    static void flagsOnlyADiscountOverTheLimit() {
+        Assert.isNull(descriptionAfterDiscount(10), '10% is within the limit');
+        Assert.areEqual('Discount review needed', descriptionAfterDiscount(20));
+    }
+
+    static String descriptionAfterDiscount(Decimal percent) {
+        Product2 product = new Product2(Name = 'Item', IsActive = true);
+        insert product;
+        PricebookEntry price = new PricebookEntry(
+            Pricebook2Id = Test.getStandardPricebookId(),
+            Product2Id = product.Id, UnitPrice = 100, IsActive = true
+        );
+        insert price;
+        Opportunity opp = new Opportunity(
+            Name = 'Deal', StageName = 'Proposal', CloseDate = Date.today(),
+            Pricebook2Id = price.Pricebook2Id
+        );
+        insert opp;
+        Quote q = new Quote(
+            Name = 'Quote', OpportunityId = opp.Id,
+            Pricebook2Id = price.Pricebook2Id
+        );
+        insert q;
+        insert new QuoteLineItem(
+            QuoteId = q.Id, PricebookEntryId = price.Id,
+            Quantity = 1, UnitPrice = 100, Discount = percent
+        );
+        return [SELECT Description FROM Opportunity WHERE Id = :opp.Id]
+            .Description;
+    }
+}`},
+{dir:'classes',name:'QuoteStatusAction.cls',code:`/**
+ * @description An action an Agentforce agent can call.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
 public with sharing class QuoteStatusAction {
     public class Request {
         @InvocableVariable(required=true description='Quote number')
@@ -372,17 +550,21 @@ public with sharing class QuoteStatusAction {
         return responses;
     }
 }`},
-{dir:'triggers',name:'QuoteTrigger.trigger',code:`// One trigger per object, logic in a handler.
-trigger QuoteTrigger on Quote (after insert) {
-    QuoteBulkHandler.flagLargeDiscounts(Trigger.new);
+{dir:'triggers',name:'QuoteTrigger.trigger',code:`/**
+ * @description Hands Quote events to their handler. No logic here.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
+trigger QuoteTrigger on Quote (after insert, after update) {
+    new QuoteTriggerHandler().run();
 }`},
-{dir:'triggers',name:'QuoteApprovedTrigger.trigger',code:`trigger QuoteApprovedTrigger on Quote_Approved__e (after insert) {
-    List<Id> quoteIds = new List<Id>();
-    for (Quote_Approved__e approved : Trigger.new) {
-        quoteIds.add((Id) approved.Quote_Id__c);
-    }
-    // One job for the whole batch: never enqueue inside a loop.
-    System.enqueueJob(new ErpQuoteJob(quoteIds, 1));
+{dir:'triggers',name:'QuoteApprovedTrigger.trigger',code:`/**
+ * @description Hands approval events to their handler. No logic here.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
+trigger QuoteApprovedTrigger on Quote_Approved__e (after insert) {
+    new QuoteApprovedTriggerHandler().run();
 }`},
 {dir:'objects/Quote_Approved__e',name:'Quote_Approved__e.object-meta.xml',code:`<?xml version="1.0" encoding="UTF-8"?>
 <CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
@@ -392,7 +574,12 @@ trigger QuoteTrigger on Quote (after insert) {
     <publishBehavior>PublishAfterCommit</publishBehavior>
     <deploymentStatus>Deployed</deploymentStatus>
 </CustomObject>`},
-{dir:'lwc/reviewWorkspace',name:'reviewWorkspace.js',code:`import { LightningElement, api, wire } from 'lwc';
+{dir:'lwc/reviewWorkspace',name:'reviewWorkspace.js',code:`/**
+ * @description Record page component: approve a quote and email its PDF.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
+import { LightningElement, api, wire } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import { publish, MessageContext } from 'lightning/messageService';
@@ -513,7 +700,11 @@ export default class ReviewWorkspace
         </targetConfig>
     </targetConfigs>
 </LightningComponentBundle>`},
-{dir:'lwc/reviewWorkspace/__tests__',name:'reviewWorkspace.test.js',code:`// Jest: runs on every commit, no org needed.
+{dir:'lwc/reviewWorkspace/__tests__',name:'reviewWorkspace.test.js',code:`/**
+ * @description Jest: runs on every commit, no org needed.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
 import { createElement } from 'lwc';
 import ReviewWorkspace from 'c/reviewWorkspace';
 
@@ -760,11 +951,11 @@ site.append(nav,body);return [g,site,make('p','vinfo','LWCs appear here when the
 const openFile=name=>{source=false;show(FILES.findIndex(f=>f.name===name),false)};
 const MAP=[['Apex service and permissions','QuoteApprovalService.cls'],['Bulk safe trigger logic','QuoteBulkHandler.cls'],['Platform event subscriber','QuoteApprovedTrigger.trigger'],['Queueable with retry','ErpQuoteJob.cls'],['REST callout, Named Credential','ErpQuoteService.cls'],['Tests with a callout mock','ErpQuoteServiceTest.cls'],['LWC: record data, toast, navigation, message channel','reviewWorkspace.js'],['Jest test for the component','reviewWorkspace.test.js'],['Flow','Discount_Approval.flow-meta.xml'],['Agentforce action','QuoteStatusAction.cls'],['React on Multi-Framework','AccountList.tsx'],['Documents with Visualforce','QuoteDocument.page'],['Customer portal','Customer_Portal1.digitalExperience-meta.xml'],['Who can do what','Quote_Approver.permissionset-meta.xml'],['CI/CD pipeline','validate.yml']];
 function readmeView(){const list=make('ul','vmap');MAP.forEach(([what,name])=>{const li=make('li');li.append(make('span','',what),press('vlink',name.startsWith('Customer_Portal')?'Customer_Portal1':name,()=>openFile(name)));list.append(li)});
-const steps=make('ol','vsteps');['A quote gets a discount over 15%.','An approver decides on the record page.','Salesforce publishes a platform event.','A queueable sends the quote to the ERP and retries if it fails.','The customer sees it in the portal.'].forEach(t=>steps.append(make('li','',t)));
-return [make('h4','','Quote to approval'),make('p','','Sales teams approve discounts in chat messages and re-type quotes into the ERP. This sample project puts both inside Salesforce.'),steps,make('h5','','What each file shows'),list,make('p','vinfo','Sample project with made-up data. Nothing runs against a real org.')]}
+const steps=make('ol','vsteps');['A quote gets a discount over 15%.','An approver decides on the record page.','Salesforce publishes a platform event.','A queueable sends the quote to the ERP and retries if it fails.','An approved quote can be emailed to the customer as a PDF.'].forEach(t=>steps.append(make('li','',t)));
+return [make('h4','','Quote to approval'),make('p','','Sales teams approve discounts in chat messages and re-type quotes into the ERP. This sample project puts both inside Salesforce.'),steps,make('h5','','What each file shows'),list,make('p','vinfo','Made-up data. Deployed and tested in a Developer Edition org; the ERP is only simulated. The Flow, React and Experience Site files are illustrations and are not in the GitHub repository.')]}
 // Test results and pipeline runs are staged, and say so.
 const stage=(label,rows,note)=>{const out=make('ul','vrun-list'),go=press('vrun','▶ '+label,()=>{go.disabled=true;out.replaceChildren();let i=0;(function next(){if(!out.isConnected&&i)return;if(i===rows.length){go.disabled=false;return}out.append(make('li','',rows[i++]));setTimeout(next,reduced.matches?0:600)})()});return [go,out,make('p','vinfo',note)]};
-const testsView=()=>stage('Run tests',['✓ sendsTheQuote','✓ throwsWhenTheErpFails','✓ givesUpAfterTheThirdAttempt','✓ refusesApprovalWithoutThePermission','✓ approvesAndTellsTheErp','✓ tellsTheAgentTheStatus','✓ handlesTwoHundredQuotes','7 passed in this class'],'Replay of a real run in a Developer Edition org on 2026-12-25 (project: 11 tests, 92% coverage). Use “Show source” for the test class.');
+const testsView=()=>stage('Run tests',['✓ sendsTheQuote','✓ throwsWhenTheErpFails','✓ givesUpAfterTheThirdAttempt','✓ refusesApprovalWithoutThePermission','✓ approvesAndTellsTheErp','✓ tellsTheAgentTheStatus','✓ handlesTwoHundredQuotes','7 passed in this class'],'Replay of a real run in a Developer Edition org on 2026-12-25 (project: 13 tests, 89% coverage). Use “Show source” for the test class.');
 const pipelineView=()=>stage('Run on a pull request',['✓ Checkout','✓ Install Salesforce CLI','✓ Log in to UAT with a stored secret','✓ Validate deployment and run local tests','Ready to merge'],'Simulated run. Use “Show source” for the workflow file.');
 const ROLE={who:'Sales rep'};
 const ACCESS={'Sales rep':[['See own quotes',1],['Change the discount',1],['Approve a quote',0],['See the ERP credential',0]],'Approver':[['See the team’s quotes',1],['Change the discount',1],['Approve a quote',1],['See the ERP credential',0]],'Portal customer':[['See their own quotes',1],['See other customers’ quotes',0],['Approve a quote',0],['See the discount history',0]]};
@@ -815,8 +1006,17 @@ claudeBtn.onclick=()=>{if(!preview.hidden&&!claude.classList.contains('closed')&
 const big=$('#maximize'),setBig=on=>{shell.classList.toggle('max',on);document.body.classList.toggle('noscroll',on);big.setAttribute('aria-pressed',String(on));big.textContent=on?'✕ Close':'⛶ Enlarge';if(on)clearTimeout(typingTimer),current>=0&&!FILES[current].view&&drawCode(FILES[current].code,true)};
 big.onclick=()=>setBig(!shell.classList.contains('max'));addEventListener('keydown',e=>{if(e.key==='Escape'&&shell.classList.contains('max'))setBig(false)});
 // One side panel at a time; pressing the open one closes it.
-const panels=[[$('#explorer-toggle'),tree],[$('#git-toggle'),$('#scm')]];
+const panels=[[$('#explorer-toggle'),tree],[$('#git-toggle'),$('#scm')],[$('#ext-toggle'),$('#ext')]];
 panels.forEach(([btn,panel])=>btn.onclick=()=>{const show=panel.classList.contains('closed');panels.forEach(([b,p])=>{const on=show&&p===panel;p.classList.toggle('closed',!on);b.setAttribute('aria-expanded',String(on))})});
 show(0,true);reduced.addEventListener('change',()=>{if(current>=0)show(current,!reduced.matches)});
 
+// Side panels can be dragged wider or narrower; double-click restores the default.
+for(const [ids,side] of [[['#explorer','#scm','#ext'],1],[['.cpanel'],-1]]){const group=ids.map($).sort((p,q)=>p.compareDocumentPosition(q)&4?-1:1),bar=make('div','split'),shown=()=>group.find(p=>p.offsetWidth);
+bar.tabIndex=0;bar.setAttribute('role','separator');bar.setAttribute('aria-orientation','vertical');bar.setAttribute('aria-label',(side>0?'Side bar':'Claude panel')+' width');bar.title='Drag to resize, double-click to reset';
+side>0?group.at(-1).after(bar):group[0].before(bar);
+const set=w=>{const room=group[0].parentNode.clientWidth-260,px=Math.round(Math.max(110,Math.min(w,360,room)))+'px';group.forEach(p=>p.style.width=px)};
+bar.onpointerdown=e=>{e.preventDefault();bar.setPointerCapture(e.pointerId);const x=e.clientX,w=shown().offsetWidth;bar.onpointermove=m=>set(w+side*(m.clientX-x));bar.onpointerup=bar.onpointercancel=()=>{bar.onpointermove=null}};
+bar.onkeydown=e=>{const d={ArrowLeft:-20,ArrowRight:20}[e.key];if(d){e.preventDefault();set(shown().offsetWidth+side*d)}};
+bar.ondblclick=()=>group.forEach(p=>p.style.width='');
+const watch=new ResizeObserver(()=>{bar.hidden=!shown()});group.forEach(p=>watch.observe(p))}
 })();
