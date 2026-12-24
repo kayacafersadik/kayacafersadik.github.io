@@ -124,4 +124,4 @@ a[href^="https://github.com/"]::before{content:"";display:inline-block;width:1em
 /* Blog side column: the roadmap stands out */
 .g-blog .side.road{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),var(--g-shadow)}
 .g-blog .side.road a{display:inline-block;margin-top:4px;background:var(--primary);color:#fff;border-radius:var(--r-pill);padding:7px 14px;text-decoration:none}
-.g-blog .card.link .cover{width:64px;height:92px;object-fit:cover;border-radius:6px;margin-bottom:10px;background:rgba(128,140,170,.18);box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.g-blog .card.link .cover{width:64px;height:92px;object-fit:contain;border-radius:6px;margin-bottom:10px;background:rgba(128,140,170,.18);box-shadow:0 6px 16px rgba(0,0,0,.3)}
