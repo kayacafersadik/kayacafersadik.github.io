@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.5.2 — 2026-12-24
+
+Work-in-progress notice on the roadmap and its blog card.
+
 ## 1.5.1 — 2026-12-24
 
 Original robot avatars for the role cards; stage progress, next-topic marker and goal box on the roadmap.
