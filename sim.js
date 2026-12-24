@@ -40,6 +40,21 @@ ok:['Approve release','Yayını onayla','Freigeben','Approuver la mise en produc
 m9:['Release approved.','Yayın onaylandı.','Freigabe erteilt.','Mise en production approuvée.','Publicación aprobada.'],
 m10y:['A queue has no members, so its Cases would wait. Suggestion: a fallback queue and an alert.','Bir queue’da hiç üye yok, oraya düşen Case’ler bekler. Önerim: yedek queue ve uyarı.','Eine Queue hat keine Mitglieder, ihre Cases bleiben liegen. Vorschlag: Ersatz-Queue und Warnung.','Une file n’a aucun membre : ses Cases attendraient. Proposition : file de secours et alerte.','Una cola no tiene miembros y sus Cases quedarían parados. Propongo una cola de respaldo y una alerta.'],
 m10n:['Urgent Cases waited overnight. This is the risk noted earlier. I suggest adding the escalation now.','Acil Case’ler gece boyunca bekledi. Bu, daha önce not edilen risk. Escalation’ı şimdi eklemeyi öneriyorum.','Dringende Cases lagen über Nacht. Das ist das notierte Risiko. Ich schlage vor, die Eskalation jetzt zu ergänzen.','Des urgences ont attendu toute la nuit : le risque noté plus tôt. Je propose d’ajouter l’escalade maintenant.','Hubo Cases urgentes esperando toda la noche: el riesgo anotado. Propongo añadir ya el escalado.']
+,
+pv:['Product preview','Ürün önizlemesi','Produktvorschau','Aperçu du produit','Vista previa del producto'],
+empty:['Nothing built yet.','Henüz bir şey yok.','Noch nichts gebaut.','Rien de construit pour l’instant.','Aún no hay nada.'],
+screen:['Urgent support','Acil destek','Dringender Support','Support urgent','Soporte urgente'],
+rule1:['Payment problem','Ödeme sorunu','Zahlungsproblem','Problème de paiement','Problema de pago'],
+rule2:['Premium customer','Premium müşteri','Premium-Kunde','Client premium','Cliente premium'],
+queue:['Support queue','Destek queue’su','Support-Queue','File de support','Cola de soporte'],
+flow:['Assignment Flow','Atama Flow’u','Zuweisungs-Flow','Flow d’affectation','Flow de asignación'],
+night:['Night and weekend escalation','Gece ve hafta sonu escalation','Eskalation nachts und am Wochenende','Escalade nuit et week-end','Escalado de noche y fin de semana'],
+risk:['Open risk: nights and weekends','Açık risk: gece ve hafta sonu','Offenes Risiko: Nächte und Wochenenden','Risque ouvert : nuits et week-ends','Riesgo abierto: noches y fines de semana'],
+tests:['All scenarios pass','Tüm senaryolar geçti','Alle Szenarien bestehen','Tous les scénarios passent','Pasan todos los casos'],
+draft:['Draft','Taslak','Entwurf','Brouillon','Borrador'],
+live:['Live','Yayında','Live','En production','En producción'],
+alert:['Empty queue detected','Boş queue tespit edildi','Leere Queue erkannt','File vide détectée','Cola vacía detectada'],
+late:['Cases waited overnight','Case’ler gece bekledi','Cases lagen über Nacht','Des Cases ont attendu la nuit','Hubo Cases esperando de noche']
 };
 const STAGES=['listen','analyse','advise','build','check','watch'];
 // [stage, speaker, text] or a choice the visitor makes.
@@ -52,7 +67,27 @@ const key=k=>S[k]?k:k+(added?'y':'n');
 const badge=el('span','simbadge'),title=el('h3'),note=el('p'),head=el('div','simhead');head.append(badge,title,note);
 const win=el('div','simwin'),bar=el('div','simbar'),body=el('div','simbody'),list=el('ol','simstages'),log=el('div','simlog'),idle=el('p','simidle');
 bar.append(el('i'),el('i'),el('i'),el('span','','agent-team.demo'));log.setAttribute('role','log');log.tabIndex=0;
-const items=STAGES.map(()=>el('li'));list.append(...items);body.append(list,log);win.append(bar,body);
+// Six original robots, one desk per stage.
+const COLORS=['#4cc2ff','#b48cff','#ffc857','#4ee0a0','#ff8fa3','#7fd0c8'];
+const robot=c=>'<svg viewBox="0 0 64 56" aria-hidden="true" focusable="false"><g class="bot"><path d="M32 4v7" stroke="'+c+'" stroke-width="2"/><circle class="lamp" cx="32" cy="4" r="3" fill="'+c+'"/><rect x="17" y="11" width="30" height="22" rx="8" fill="'+c+'"/><rect x="21" y="16" width="22" height="11" rx="5" fill="#10141d"/><circle class="eye" cx="27" cy="21.5" r="2.6" fill="#fff"/><circle class="eye" cx="37" cy="21.5" r="2.6" fill="#fff"/><rect x="22" y="34" width="20" height="11" rx="4" fill="'+c+'" opacity=".75"/></g><rect x="4" y="44" width="56" height="5" rx="2.5" fill="#4a4f5c"/><rect class="screen" x="23" y="37" width="18" height="9" rx="1.5" fill="#2b303b" stroke="#7b8294"/><path d="M10 49v7M54 49v7" stroke="#4a4f5c" stroke-width="3"/></svg>';
+const items=STAGES.map((_,i)=>{const li=el('li'),art=el('div'),name=el('span');art.innerHTML=robot(COLORS[i]);li.append(art,name);return li});list.append(...items);
+const card=el('i','simcard','📄');card.setAttribute('aria-hidden','true');const office=el('div','simoffice');office.append(list,card);
+const preview=el('div','simpreview'),top=el('div','simtop');top.append(office,preview);body.append(top,log);
+// The preview grows from what has been said so far.
+function product(){
+  const keys=new Set(shown.map(m=>m[2])),yes=keys.has('m6y'),no=keys.has('m6n'),out=[el('h4','',t('pv'))];
+  const row=(text,cls)=>out.push(el('div','pv '+(cls||''),text));
+  if(!keys.has('m1'))out.push(el('p','',t('empty')));
+  else{const bar=el('div','pvbar');bar.append(el('b','',t('screen')),el('em',keys.has('m9')?'on':'',t(keys.has('m9')?'live':'draft')));out.push(bar)}
+  if(keys.has('m3')){const chips=el('div','pvchips');chips.append(el('span','',t('rule1')),el('span','',t('rule2')));out.push(chips)}
+  if(keys.has('m4')){const made=keys.has('m7y')||keys.has('m7n')?'':'plan';row('📥 '+t('queue'),made);row('⚙️ '+t('flow'),made)}
+  if(yes)row('🌙 '+t('night'),keys.has('m7y')?'new':'plan new');
+  if(no)row('⚠️ '+t('risk'),'warn');
+  if(keys.has('m8'))row('✅ '+t('tests'),'good');
+  if(keys.has('m10y'))row('🔔 '+t('alert'),'warn');
+  if(keys.has('m10n'))row('🔔 '+t('late'),'warn');
+  preview.replaceChildren(...out);
+}win.append(bar,body);
 const ctl=el('button','simctl');ctl.type='button';root.append(head,win,ctl);
 let drawn=0,ask=null,drawnLang='';
 ctl.onclick=()=>{if(at>=STEPS.length){at=0;shown=[];added=null;playing=true;next()}else if(playing){playing=false;clearTimeout(timer);draw()}else{playing=true;next()}};
@@ -60,14 +95,16 @@ function draw(){
   const done=at>=STEPS.length,stage=shown.length?shown[shown.length-1][0]:-1;
   if(drawnLang!==lang||shown.length<drawn){log.replaceChildren();drawn=0;ask=null;drawnLang=lang}
   badge.textContent=t('badge');title.textContent=t('title');note.textContent=t('note');
-  items.forEach((li,i)=>{const on=i===stage&&!done;li.textContent=t(STAGES[i]);li.className=on?'on':i<stage||done?'done':'';if(on)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});
+  items.forEach((li,i)=>{const on=i===stage&&!done;li.lastChild.textContent=t(STAGES[i]);li.className=on?'on':i<stage||done?'done':'';if(on)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});
   if(shown.length){idle.remove()}else{idle.textContent=t('idle');log.append(idle)}
   if(ask){ask.remove();ask=null}
   for(;drawn<shown.length;drawn++){const m=shown[drawn],d=el('div','simmsg '+(m[1]==='cust'||m[1]==='person'?'me':'ai'));d.append(el('b','',t(m[1])),el('span','',t(m[2])));log.append(d)}
   if(waiting){const step=waiting;ask=el('div','simask');step.ask.forEach(k=>{const b=el('button',k==='no'?'':'main',t(k));b.type='button';b.onclick=()=>{if(step.set)added=k==='yes';waiting=null;playing=true;ctl.disabled=false;ctl.focus({preventScroll:true});next()};ask.append(b)});log.append(ask)}
   ctl.textContent=done?t('again'):playing?t('pause'):at?t('resume'):t('start');ctl.disabled=!!waiting;
   log.scrollTop=log.scrollHeight;
-  if(items[stage])list.scrollLeft=items[stage].offsetLeft-list.offsetLeft-40;
+  // The work card travels to the active desk.
+  const desk=Math.max(stage,0);card.style.left=(desk%3*33.33+23)+'%';card.style.top=(Math.floor(desk/3)*50+4)+'%';card.hidden=stage<0;
+  product();
 }
 function next(){
   clearTimeout(timer);

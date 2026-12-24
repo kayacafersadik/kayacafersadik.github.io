@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.10.0 — 2026-12-24
+
+Concept demo: animated robot office and a live product preview.
+
 ## 1.9.1 — 2026-12-24
 
 The concept demo says that a first prototype is in preparation.
