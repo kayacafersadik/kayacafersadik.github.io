@@ -49,7 +49,7 @@ h1{font-weight:800;letter-spacing:-.04em}h2{letter-spacing:-.025em}
 .g-learn a{color:var(--blue)}.g-learn header{padding-top:10px}.g-learn header p,.g-learn #cert,.g-learn .card .desc{color:var(--muted)}
 .g-learn .topnav button{background:var(--g-tile);border:1px solid rgba(128,140,170,.4);margin:0;border-radius:var(--r-pill);color:var(--fg);padding:6px 14px}
 .g-learn #roles .card{border-radius:var(--r-l);color:var(--fg)}.g-learn #roles .card[aria-pressed=true]{border-color:#0176d3;box-shadow:0 0 0 3px #0176d3,var(--g-shadow)}
-.g-learn .bar{top:70px;max-width:1040px;margin:0 auto;border-radius:var(--r-pill);padding:10px 20px}
+.g-learn .bar{background:var(--g-strong);top:8px;max-width:1040px;margin:0 auto;border-radius:var(--r-pill);padding:10px 20px}
 .g-learn :where(.main,.node,.cert,#wip,.try){border-radius:var(--r-m)}
 .g-learn :where(.main,.node){border-width:1px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 20px rgba(30,55,110,.12)}
 .g-learn .main,.g-learn .node{border:1px solid rgba(150,110,0,.34);color:#151b2d}
@@ -116,3 +116,12 @@ a[href^="https://github.com/"]::before{content:"";display:inline-block;width:1em
 .g-blog a.card.link{display:flex;flex-direction:column;margin:0;padding:16px}.g-blog a.card.link::before{display:none}
 .g-blog .card.link .badge{display:grid;place-items:center;width:44px;height:44px;margin-bottom:10px;border-radius:12px;background:linear-gradient(140deg,hsl(var(--h) 72% 46%),hsl(var(--h) 72% 32%));color:#fff;font-style:normal;font-weight:800;font-size:.95rem}
 .g-blog .card.link h3{margin:0;font-size:.98rem;line-height:1.35;color:var(--blue);overflow-wrap:anywhere}.g-blog .card.link p{margin:4px 0 0;font-size:.88rem;line-height:1.5}
+
+/* Roadmap: every role fits, and Salesforce's own links */
+.g-learn #roles{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.g-learn #sf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1040px;margin:0 auto 14px;padding:0 16px;font-size:.85rem}
+.g-learn #sf a{border:1px solid rgba(128,140,170,.4);border-radius:var(--r-pill);padding:4px 12px;font-weight:700;text-decoration:none}
+/* Blog side column: the roadmap stands out */
+.g-blog .side.road{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),var(--g-shadow)}
+.g-blog .side.road a{display:inline-block;margin-top:4px;background:var(--primary);color:#fff;border-radius:var(--r-pill);padding:7px 14px;text-decoration:none}
+.g-blog .card.link .cover{width:64px;height:92px;object-fit:cover;border-radius:6px;margin-bottom:10px;background:rgba(128,140,170,.18);box-shadow:0 6px 16px rgba(0,0,0,.3)}

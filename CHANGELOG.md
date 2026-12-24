@@ -6,6 +6,11 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.36.0 — 2026-12-25
+
+- The roadmap has seven more roles, links to Salesforce resources and a progress bar that stays put.
+- Books show small covers, Sites lists more places to practise and read, and the blog points to the roadmap.
+
 ## 1.35.0 — 2026-12-25
 
 - Blog lists are side-by-side cards with letter emblems, and there is a new Books tab.

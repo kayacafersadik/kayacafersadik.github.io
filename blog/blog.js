@@ -13,7 +13,7 @@ if(list){
 const about=box('','about'),pic=el('img');pic.src='../mascot.svg';pic.alt='';pic.width=64;pic.height=72;
 about.append(pic,el('strong','','Cafer Sadık Kaya'),el('p','','Salesforce developer. I write about Salesforce and AI-assisted development.'),link('../','See my portfolio'));
 topics=box('Topics','topics');
-const road=box('Roadmap');road.append(el('p','','A role-based Salesforce learning path, in Turkish and English.'),link('../learn/','Open the roadmap'));
+const road=box('🗺️ New here, or changing role?');road.classList.add('road');road.append(el('p','','Pick a role and follow its Salesforce learning path, in Turkish and English.'),link('../learn/','Start the roadmap'));
 const feed=box('Follow');feed.append(el('p','','New posts in your feed reader.'),link('feed.xml','RSS feed'));
 side.append(about,topics,road,feed);
 const chips=document.getElementById('chips'),search=document.getElementById('search'),empty=document.getElementById('empty');
