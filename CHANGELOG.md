@@ -6,6 +6,12 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.40.0 — 2026-12-25
+
+- All-rights-reserved LICENSE and a bilingual license page, linked from every footer.
+- GitHub owner avatars on repo cards, self-hosted.
+- A cookie-consent banner gates an optional, more detailed analytics layer; declining keeps the site exactly as before.
+
 ## 1.39.0 — 2026-12-25
 
 - A privacy note in Turkish and English, linked from the footer.
