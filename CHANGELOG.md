@@ -6,6 +6,11 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.39.0 — 2026-12-25
+
+- A privacy note in Turkish and English, linked from the footer.
+- Site icons are served from this site instead of Google.
+
 ## 1.38.0 — 2026-12-25
 
 - Sites has new sections for web and LWC, algorithms, developer tools and free apps.

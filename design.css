@@ -132,3 +132,4 @@ a[href^="https://github.com/"]::before{content:"";display:inline-block;width:1em
 .g-blog .filters .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .g-blog .filters button{cursor:pointer;border:1px solid rgba(128,140,170,.4);border-radius:var(--r-pill);background:var(--g);color:inherit;font:700 .82rem inherit;padding:6px 14px}
 .g-blog .filters button[aria-pressed=true]{background:var(--primary);border-color:transparent;color:#fff}
+.legal{text-align:center;font-size:.8rem;margin:24px 16px;opacity:.8}.legal a{color:inherit}.g-blog section.card[lang]{margin:14px 0;padding:20px}
