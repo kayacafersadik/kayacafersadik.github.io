@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.25.1 — 2026-12-25
+
+- Comments in the code window, including multi-line header blocks, are shown in one muted colour.
+
 ## 1.25.0 — 2026-12-25
 
 - A small cloud appears where you click a button or link, and next to a running test or pipeline button.
