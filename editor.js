@@ -246,7 +246,7 @@ if(typeof arguments[0]==='string'){toast.textContent=arguments[0];toast.hidden=f
 function setPreview(f){const on=f&&f.dir==='lwc/reviewWorkspace'&&!f.name.endsWith('.xml');preview.hidden=!on;if(on)drawPreview()}
 // Open tabs, newest last; three fit.
 let opened=[],source=false;
-function drawTabs(){tabs.replaceChildren(...opened.map(n=>{const f=FILES[n],wrap=make('span','t'+(n===current?' on':'')),go=press('tname',null,()=>show(n,false));go.append(icon(f.name),make('span','',f.name));
+function drawTabs(){if(current>=0)$('#file-pick').value=current;tabs.replaceChildren(...opened.map(n=>{const f=FILES[n],wrap=make('span','t'+(n===current?' on':'')),go=press('tname',null,()=>show(n,false));go.append(icon(f.name),make('span','',f.name));
 const x=press('tclose','×',()=>{opened=opened.filter(o=>o!==n);if(n===current)opened.length?show(opened[opened.length-1],false):empty();else drawTabs()});x.setAttribute('aria-label','Close '+f.name);wrap.append(go,x);return wrap}))}
 function empty(){clearTimeout(typingTimer);current=-1;setPreview();drawTabs();view.hidden=false;gutter.hidden=codeEl.parentNode.hidden=true;view.replaceChildren(make('p','vinfo','Pick a file in the explorer.'));$('#file-crumb').textContent='force-app';$('#editor-status').textContent='';tree.querySelectorAll('.file').forEach(b=>b.setAttribute('aria-current','false'))}
 // Show one file; "type" replays the typing and moves on to the next code file.
@@ -259,6 +259,8 @@ if(visual){render(VIEWS[f.view]);$('#editor-status').textContent={flow:'Flow  Di
 if(!type||reduced.matches){drawCode(f.code,true);return}let at=0;(function tick(){if(document.hidden){typingTimer=setTimeout(tick,350);return}at=Math.min(f.code.length,at+2);drawCode(f.code.slice(0,at),at>=f.code.length);typingTimer=at<f.code.length?setTimeout(tick,34):setTimeout(()=>{let m=n;if(preview.contains(document.activeElement))return;do m=(m+1)%FILES.length;while(FILES[m].view);opened=[];show(m,true)},4200)})()}
 $('#view-switch').onclick=()=>{source=!source;show(current,false)};
 const groups=new Map([['',tree]]);FILES.forEach((f,n)=>{const dir=f.dir;if(!groups.has(dir)){const box=make('div','fgroup'),head=press('folder',null,()=>{const shut=!box.hidden;box.hidden=shut;head.setAttribute('aria-expanded',String(!shut));head.firstChild.textContent=shut?'›':'⌄'});head.setAttribute('aria-expanded','true');head.title=dir;head.append(make('i','','⌄'),make('span','',dir));tree.insertBefore(head,tree.querySelector('.root'));tree.insertBefore(box,head.nextSibling);groups.set(dir,box)}const b=press(f.dir?'file':'file root',null,()=>{source=false;show(n,false)});b.dataset.n=n;b.title=f.name;b.append(icon(f.name),make('span','',f.name));groups.get(dir).append(b)});
+// Phones have no explorer, so a list picks the file.
+const picker=$('#file-pick');FILES.forEach((f,n)=>{const o=make('option','',f.name.startsWith('Customer_Portal')?'Experience Site (Customer_Portal1)':f.name);o.value=n;picker.append(o)});picker.onchange=()=>{source=false;show(+picker.value,false)};
 // Claude panel: close it, bring it back.
 const claude=$('.cpanel'),claudeBtn=$('#claude-toggle'),setClaude=open=>{claude.classList.toggle('closed',!open);claudeBtn.setAttribute('aria-pressed',String(open))};
 // Where the preview took the chat's place, the button swaps them back.

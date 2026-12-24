@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.20.1 — 2026-12-25
+
+On phones the code window has a file list, so every page in it can be opened.
+
 ## 1.20.0 — 2026-12-25
 
 The code window shows a live preview beside the Lightning web component, with data, loading and error states, desktop and phone sizes, approve and reject actions and an editable title. Explorer folders open and close. New pages show bulk limits, a Visualforce quote as PDF, Excel or Word, and an Experience Cloud site.
