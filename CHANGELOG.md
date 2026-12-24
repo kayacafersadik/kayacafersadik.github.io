@@ -1,0 +1,11 @@
+# Changelog
+
+Version shown in the site footer. On every published change, update the footer, add an entry here and tag the commit.
+
+- **Major** (2.0.0): redesign or new structure
+- **Minor** (1.1.0): new section, project or feature
+- **Patch** (1.0.1): text, style or bug fix
+
+## 1.0.0 — 2026-12-24
+
+First public version: profile, AI and Agentforce, projects, roadmap, experience and contact.
