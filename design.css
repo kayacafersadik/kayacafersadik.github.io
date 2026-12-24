@@ -110,3 +110,6 @@ a[href^="https://github.com/"]::before{content:"";display:inline-block;width:1em
 }
 /* Long project titles on the detail pages */
 .story h1{line-height:1.15}
+/* Repository and community lists in the blog */
+.g-blog .card.link{margin-top:12px;padding:16px 18px}.g-blog .card.link h3{margin:0;font-size:1rem;color:var(--blue);overflow-wrap:anywhere}.g-blog .card.link p{margin:4px 0 0}.g-blog .topnav{flex-wrap:wrap}
+.g-blog a.card.link::before{display:none}

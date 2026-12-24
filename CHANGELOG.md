@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.33.0 — 2026-12-25
+
+- The blog has two new tabs: GitHub repos worth a look, and Salesforce communities.
+
 ## 1.32.0 — 2026-12-25
 
 - Each project has its own detail page, in five languages. The pages for professional work use symbolic illustrations.
