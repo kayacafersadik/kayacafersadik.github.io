@@ -6,9 +6,17 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
-## 1.12.0 — 2026-12-24
+## 1.14.0 — 2026-12-24
 
-Concept demo split in two: an agent panel the customer sees and the system behind it, with three scenarios.
+One design language across the home page, blog and roadmap: layered glass, shared corners, headings, buttons, menu and theme.
+
+## 1.13.0 — 2026-12-24
+
+Concept demo restyled as layered glass, with a sliding scenario selector.
+
+## 1.12.1 — 2026-12-24
+
+Concept demo split in two: an agent panel the customer sees and the system behind it, with three scenarios and a real answer for every question. (1.12.0 did not reach the site.)
 
 ## 1.11.1 — 2026-12-24
 
