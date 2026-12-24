@@ -6,6 +6,11 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.32.0 — 2026-12-25
+
+- Each project has its own detail page, in five languages. The pages for professional work use symbolic illustrations.
+- The code window no longer tilts when enlarged or resized, and holds still over its title and status bars.
+
 ## 1.31.0 — 2026-12-25
 
 - The experience section is now a road with cards on alternate sides; one column on small screens.

@@ -89,7 +89,8 @@ a[href^="https://github.com/"]::before{content:"";display:inline-block;width:1em
 #toast{position:absolute;right:8px;bottom:28px;margin:0;padding:8px 12px;background:#252526;color:#eee;border:1px solid #454545;border-left:3px solid #00a1e0;border-radius:4px;font-size:12px;box-shadow:0 6px 18px rgba(0,0,0,.45);z-index:5}#toast[hidden]{display:none}
 #grip{position:absolute;right:2px;bottom:2px;width:12px;height:12px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 45%,currentColor 45% 55%,transparent 55% 70%,currentColor 70% 80%,transparent 80%)}
 .terminal-shell.sized{position:relative;z-index:30}.terminal-shell.sized:not(.max) .terminal{transform:none!important}.terminal-shell.sized:not(.max) .editor{height:var(--eh);min-height:0;max-height:none}
-.terminal-shell.max .terminal{width:auto!important}.terminal-shell.max #grip{display:none}
+/* No tilt when enlarged: a large window that follows the pointer is hard to read. */
+.terminal-shell.max .terminal{width:auto!important;transform:none!important}.terminal-shell.max #grip{display:none}
 @media(max-width:650px){#grip{display:none}}
 /* Experience as a road: cards on alternate sides, one column on small screens */
 #experience .timeline{position:relative;display:flex;flex-direction:column;gap:14px;margin:0;padding:0;border:0}
@@ -107,3 +108,5 @@ a[href^="https://github.com/"]::before{content:"";display:inline-block;width:1em
 #experience .entry::before,#experience .entry:nth-child(even)::before{right:auto;left:-33px}
 #experience .entry::after,#experience .entry:nth-child(even)::after{right:auto;left:-17px;width:16px}
 }
+/* Long project titles on the detail pages */
+.story h1{line-height:1.15}
