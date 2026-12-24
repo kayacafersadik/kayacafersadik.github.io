@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.17.0 — 2026-12-24
+
+Blog: a side column on the list, a table of contents and reading bar on posts, related and previous / next posts, and an RSS feed. The way back to the portfolio is now a clear button in the menu.
+
 ## 1.16.0 — 2026-12-24
 
 Roadmap: 33 topics added after comparing it with the official exam guides for Platform Administrator, Platform Developer, Business Analyst and Agentforce Specialist.

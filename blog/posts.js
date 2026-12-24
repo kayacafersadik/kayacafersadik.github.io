@@ -1,4 +1,4 @@
-// One entry per post, newest first. A new post needs its HTML page and one line here.
+// One entry per post, newest first. A new post needs its HTML page and one line here, then: node scripts/feed.mjs
 const CATEGORIES={agents:'AI & Agents',salesforce:'Salesforce',building:'Building'};
 const POSTS=[
 {url:'testing-agents.html',date:'2026-12-24',cat:'agents',title:'Test what your agent did, not only what it said',text:'A polite, correct-sounding answer can hide a wrong record update.',min:2},
