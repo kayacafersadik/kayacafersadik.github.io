@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.7.0 — 2026-12-24
+
+Certification stops on each role roadmap, with prerequisites and estimated timing.
+
 ## 1.6.0 — 2026-12-24
 
 Many more roadmap topics for Admin, Developer and Consultant/BA.
