@@ -6,6 +6,11 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.30.0 — 2026-12-25
+
+- The sample project has customer portal code: own quotes, a progress timeline and the PDF. No portal site is set up yet.
+- The code window shows Apex coverage line by line, can be resized from its corner, and has a demo open-org button.
+
 ## 1.29.0 — 2026-12-25
 
 - The sample project has selector and domain layers, central error logging, Custom Metadata limits, a Queueable Finalizer and a test data factory. Numbers on the site are from the new deployment.

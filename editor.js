@@ -106,6 +106,16 @@ public inherited sharing class QuoteSelector {
         ];
     }
 
+    public static List<Quote> forContact(Id contactId) {
+        return [
+            SELECT Id, QuoteNumber, Name, Status, GrandTotal, ExpirationDate
+            FROM Quote WHERE ContactId = :contactId
+            WITH USER_MODE
+            ORDER BY CreatedDate DESC
+            LIMIT 100
+        ];
+    }
+
     public static List<Quote> byNumbers(Set<String> quoteNumbers) {
         return [
             SELECT QuoteNumber, Status
@@ -145,6 +155,101 @@ public with sharing class QuoteConfig {
 
     public static Integer maxAttempts() {
         return setting?.Max_Attempts__c?.intValue() ?? 3;
+    }
+}`},
+{dir:'classes',name:'QuotePortalController.cls',code:`/**
+ * @description What a customer sees in the portal: their own quotes only.
+ *              Price and PDF appear once a quote is approved.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
+public with sharing class QuotePortalController {
+    private static final Set<String> APPROVED = new Set<String>{
+        'Approved', 'Presented', 'Accepted'
+    };
+
+    @TestVisible private static Id testContactId;
+
+    public class Step {
+        @AuraEnabled public String label;
+        @AuraEnabled public String state;
+        Step(String label, String state) {
+            this.label = label;
+            this.state = state;
+        }
+    }
+
+    public class PortalQuote {
+        @AuraEnabled public Id id;
+        @AuraEnabled public String quoteNumber;
+        @AuraEnabled public String name;
+        @AuraEnabled public Decimal total;
+        @AuraEnabled public Date expires;
+        @AuraEnabled public Boolean canDownload;
+        @AuraEnabled public List<Step> steps;
+    }
+
+    @AuraEnabled(cacheable=true)
+    public static List<PortalQuote> getMyQuotes() {
+        List<PortalQuote> result = new List<PortalQuote>();
+        Id contactId = contactId();
+        if (contactId == null) {
+            return result;
+        }
+        for (Quote q : QuoteSelector.forContact(contactId)) {
+            PortalQuote row = new PortalQuote();
+            row.id = q.Id;
+            row.quoteNumber = q.QuoteNumber;
+            row.name = q.Name;
+            row.canDownload = APPROVED.contains(q.Status);
+            row.total = row.canDownload ? q.GrandTotal : null;
+            row.expires = q.ExpirationDate;
+            row.steps = steps(q.Status);
+            result.add(row);
+        }
+        return result;
+    }
+
+    /** @return the PDF as base64, only for the caller's approved quote */
+    @AuraEnabled
+    public static String downloadPdf(Id quoteId) {
+        for (PortalQuote row : getMyQuotes()) {
+            if (row.id == quoteId && row.canDownload) {
+                return EncodingUtil.base64Encode(
+                    QuotePdfService.render(quoteId)
+                );
+            }
+        }
+        throw new AuraHandledException('This quote is not available.');
+    }
+
+    @TestVisible
+    private static List<Step> steps(String status) {
+        Boolean rejected = status == 'Rejected' || status == 'Denied';
+        Boolean approved = APPROVED.contains(status);
+        Boolean accepted = status == 'Accepted';
+        return new List<Step>{
+            new Step('Prepared', 'done'),
+            new Step(
+                'Approval',
+                rejected ? 'stopped' : approved ? 'done' : 'current'
+            ),
+            new Step(
+                'Accepted',
+                accepted ? 'done' : approved ? 'current' : 'waiting'
+            )
+        };
+    }
+
+    private static Id contactId() {
+        if (testContactId != null) {
+            return testContactId;
+        }
+        return [
+            SELECT ContactId FROM User
+            WHERE Id = :UserInfo.getUserId()
+            WITH USER_MODE
+        ].ContactId;
     }
 }`},
 {dir:'classes',name:'ErpQuoteJob.cls',code:`/**
@@ -671,6 +776,12 @@ public class TestDataFactory {
         );
     }
 
+    public static Contact contact() {
+        Contact person = new Contact(LastName = 'Test customer');
+        insert person;
+        return person;
+    }
+
     public static void makeApprover() {
         Id permissionSet = [
             SELECT Id FROM PermissionSet WHERE Name = 'Quote_Approver'
@@ -682,6 +793,70 @@ public class TestDataFactory {
                 PermissionSetId = permissionSet
             );
         }
+    }
+}`},
+{dir:'classes',name:'QuotePortalControllerTest.cls',code:`/**
+ * @description Tests for the customer portal service.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-25
+ */
+@IsTest
+private class QuotePortalControllerTest {
+    @TestSetup
+    static void data() {
+        Contact customer = TestDataFactory.contact();
+        Opportunity opp = TestDataFactory.opportunity();
+        List<Quote> quotes = TestDataFactory.quotes(opp.Id, 2);
+        quotes[0].ContactId = customer.Id;
+        quotes[0].Status = 'Approved';
+        update quotes;
+    }
+
+    @IsTest
+    static void listsOnlyTheCustomersQuotes() {
+        QuotePortalController.testContactId = [SELECT Id FROM Contact].Id;
+
+        List<QuotePortalController.PortalQuote> rows =
+            QuotePortalController.getMyQuotes();
+
+        Assert.areEqual(1, rows.size());
+        Assert.isTrue(rows[0].canDownload);
+    }
+
+    @IsTest
+    static void showsNothingToAUserWithoutAContact() {
+        Assert.isTrue(QuotePortalController.getMyQuotes().isEmpty());
+    }
+
+    @IsTest
+    static void givesThePdfOfAnApprovedQuote() {
+        QuotePortalController.testContactId = [SELECT Id FROM Contact].Id;
+        Id quoteId = [SELECT Id FROM Quote WHERE Status = 'Approved'].Id;
+
+        String pdf = QuotePortalController.downloadPdf(quoteId);
+
+        Assert.areEqual(
+            'test pdf', EncodingUtil.base64Decode(pdf).toString()
+        );
+    }
+
+    @IsTest
+    static void refusesSomeoneElsesQuote() {
+        QuotePortalController.testContactId = [SELECT Id FROM Contact].Id;
+        Id other = [SELECT Id FROM Quote WHERE ContactId = null].Id;
+        try {
+            QuotePortalController.downloadPdf(other);
+            Assert.fail('Expected a refusal');
+        } catch (AuraHandledException e) {
+            Assert.isNotNull(e);
+        }
+    }
+
+    @IsTest
+    static void marksTheTimelineByStatus() {
+        Assert.areEqual('current', QuotePortalController.steps('Draft')[1].state);
+        Assert.areEqual('done', QuotePortalController.steps('Accepted')[2].state);
+        Assert.areEqual('stopped', QuotePortalController.steps('Denied')[1].state);
     }
 }`},
 {dir:'classes',name:'TriggerHandler.cls',code:`/**
@@ -878,6 +1053,170 @@ trigger QuoteApprovedTrigger on Quote_Approved__e (after insert) {
     <description>Limits for quote approval and the ERP send, editable by an admin.</description>
     <visibility>Public</visibility>
 </CustomObject>`},
+{dir:'lwc/quotePortal',name:'quotePortal.js',code:`/**
+ * A customer's own quotes, their progress and the PDF.
+ * @author Cafer Sadık Kaya
+ */
+import { LightningElement, wire } from 'lwc';
+import { ShowToastEvent } from 'lightning/platformShowToastEvent';
+import getMyQuotes from '@salesforce/apex/QuotePortalController.getMyQuotes';
+import downloadPdf from '@salesforce/apex/QuotePortalController.downloadPdf';
+
+export default class QuotePortal extends LightningElement {
+    selectedId;
+    busy = false;
+
+    @wire(getMyQuotes) quotes;
+
+    get rows() {
+        return (this.quotes.data || []).map((row) => ({
+            ...row,
+            current: String(row.id === this.selected?.id)
+        }));
+    }
+
+    get selected() {
+        const data = this.quotes.data || [];
+        return data.find((row) => row.id === this.selectedId) || data[0];
+    }
+
+    get isEmpty() {
+        return this.quotes.data && this.quotes.data.length === 0;
+    }
+
+    select(event) {
+        this.selectedId = event.currentTarget.dataset.id;
+    }
+
+    async download() {
+        const quote = this.selected;
+        this.busy = true;
+        try {
+            const data = await downloadPdf({ quoteId: quote.id });
+            const link = document.createElement('a');
+            link.href = 'data:application/pdf;base64,' + data;
+            link.download = 'Quote-' + quote.quoteNumber + '.pdf';
+            link.click();
+        } catch (error) {
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Could not download',
+                    message: error.body?.message,
+                    variant: 'error'
+                })
+            );
+        } finally {
+            this.busy = false;
+        }
+    }
+}`},
+{dir:'lwc/quotePortal',name:'quotePortal.html',code:`<template>
+    <lightning-card title="My quotes" icon-name="standard:quotes">
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={quotes.error}>
+                <p role="alert">Your quotes could not be loaded.</p>
+            </template>
+            <template lwc:if={isEmpty}>
+                <p>You have no quotes yet.</p>
+            </template>
+            <ul class="slds-has-dividers_bottom-space">
+                <template for:each={rows} for:item="quote">
+                    <li key={quote.id} class="slds-item">
+                        <button type="button" class="slds-button"
+                            data-id={quote.id} aria-current={quote.current}
+                            onclick={select}>
+                            {quote.quoteNumber} · {quote.name}
+                        </button>
+                    </li>
+                </template>
+            </ul>
+            <template lwc:if={selected}>
+                <c-quote-timeline steps={selected.steps}></c-quote-timeline>
+                <template lwc:if={selected.canDownload}>
+                    <p class="slds-text-heading_medium">
+                        <lightning-formatted-number value={selected.total}
+                            format-style="currency"></lightning-formatted-number>
+                    </p>
+                    <lightning-button label="Download PDF" variant="brand"
+                        icon-name="utility:download" disabled={busy}
+                        onclick={download}></lightning-button>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>`},
+{dir:'lwc/quotePortal',name:'quotePortal.js-meta.xml',code:`<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+        <target>lightning__AppPage</target>
+    </targets>
+</LightningComponentBundle>`},
+{dir:'lwc/quoteTimeline',name:'quoteTimeline.js',code:`/**
+ * Where a quote stands, as a row of steps.
+ * @author Cafer Sadık Kaya
+ */
+import { LightningElement, api } from 'lwc';
+
+const WORDS = {
+    done: 'done',
+    current: 'in progress',
+    waiting: 'not started',
+    stopped: 'not approved'
+};
+
+export default class QuoteTimeline extends LightningElement {
+    @api steps = [];
+
+    get items() {
+        return (this.steps || []).map((step) => ({
+            ...step,
+            css: 'step ' + step.state,
+            words: WORDS[step.state]
+        }));
+    }
+}`},
+{dir:'lwc/quoteTimeline',name:'quoteTimeline.html',code:`<template>
+    <ol aria-label="Quote progress">
+        <template for:each={items} for:item="step">
+            <li key={step.label} class={step.css}>
+                <strong>{step.label}</strong>
+                <span>{step.words}</span>
+            </li>
+        </template>
+    </ol>
+</template>`},
+{dir:'lwc/quoteTimeline',name:'quoteTimeline.css',code:`:host {
+    display: block;
+    margin: 1rem 0;
+}
+ol {
+    display: flex;
+}
+.step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-top: 0.5rem;
+    border-top: 4px solid var(--slds-g-color-border-1, #c9c9c9);
+}
+.done {
+    border-color: var(--slds-g-color-success-1, #2e844a);
+}
+.current {
+    border-color: var(--slds-g-color-accent-1, #0176d3);
+}
+.stopped {
+    border-color: var(--slds-g-color-error-1, #ea001e);
+}`},
+{dir:'lwc/quoteTimeline',name:'quoteTimeline.js-meta.xml',code:`<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <isExposed>false</isExposed>
+</LightningComponentBundle>`},
 {dir:'lwc/reviewWorkspace',name:'reviewWorkspace.js',code:`/**
  * @description Record page component: approve a quote and email its PDF.
  * @author      Cafer Sadık Kaya
@@ -1168,6 +1507,18 @@ System.debug(Limits.getQueries());`},
         <viewAllRecords>true</viewAllRecords>
     </objectPermissions>
 </PermissionSet>`},
+{dir:'permissionsets',name:'Quote_Portal_User.permissionset-meta.xml',code:`<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Quote Portal User</label>
+    <classAccesses>
+        <apexClass>QuotePortalController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <pageAccesses>
+        <apexPage>QuoteDocument</apexPage>
+        <enabled>true</enabled>
+    </pageAccesses>
+</PermissionSet>`},
 {dir:'.github/workflows',name:'validate.yml',view:'pipeline',code:`# Validates the source and runs the Apex tests in a Developer Edition org.
 name: Validate
 on:
@@ -1196,7 +1547,7 @@ jobs:
   "sourceApiVersion": "68.0"
 }`}];
 // Extension → badge, colour and the language name in the status bar.
-const KINDS={cls:['C','#4ec9b0','Apex'],trigger:['⚡','#e5c07b','Apex'],js:['JS','#f1d94c','JavaScript'],html:['<>','#e8734a','HTML'],xml:['XML','#7fb4f5','XML'],json:['{}','#e2c08d','JSON'],soql:['Q','#6ecbf5','SOQL'],tsx:['TS','#61dafb','TypeScript React'],apex:['A','#4ec9b0','Apex script'],page:['VF','#c586c0','Visualforce'],'digitalExperience-meta':['XP','#73c991','Experience'],md:['M↓','#7fb4f5','Markdown'],yml:['Y','#c586c0','YAML']};
+const KINDS={cls:['C','#4ec9b0','Apex'],trigger:['⚡','#e5c07b','Apex'],js:['JS','#f1d94c','JavaScript'],html:['<>','#e8734a','HTML'],xml:['XML','#7fb4f5','XML'],json:['{}','#e2c08d','JSON'],soql:['Q','#6ecbf5','SOQL'],tsx:['TS','#61dafb','TypeScript React'],apex:['A','#4ec9b0','Apex script'],page:['VF','#c586c0','Visualforce'],'digitalExperience-meta':['XP','#73c991','Experience'],md:['M↓','#7fb4f5','Markdown'],css:['#','#42a5f5','CSS'],yml:['Y','#c586c0','YAML']};
 const ext=n=>n.endsWith('.digitalExperience-meta.xml')?'digitalExperience-meta':n.split('.').pop();
 const kind=n=>KINDS[ext(n)];
 const icon=n=>{const k=kind(n),i=document.createElement('i');i.className='ficon';i.style.color=k[1];i.textContent=k[0];i.setAttribute('aria-hidden','true');return i};
@@ -1206,13 +1557,15 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const CODE=[['comment',/\/\*[\s\S]*?(?:\*\/|$)|\/\/[^\n]*/],['str',/'[^'\n]*'|"[^"\n]*"|`[^`]*`?/],['ann',/@\w+/],['num',/\b\d+(?:\.\d+)?\b/],['ctl',/\b(?:return|if|else|for|while|import|export|default|from|await|try)\b/],['kw',/\b(?:public|private|static|with|sharing|class|void|trigger|on|before|after|insert|update|extends|true|false|new|const|async|function|null)\b/],['type',/\b[A-Z]\w*\b/],['fn',/\b[a-z]\w*(?=\s*\()/],['var',/\b[a-zA-Z_$]\w*\b/]];
 const MARKUP=[['comment',/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//],['punct',/<\/?|\/?>|<\?|\?>/],['str',/"[^"\n]*"/],['var',/\{[^}\n]*\}/],['attr',/[\w:-]+(?==)/],['tg',/(?<=<\/?|<\?)[\w:-]+/]];
 const SOQL=[['str',/'[^'\n]*'/],['ctl',/\b(?:SELECT|FROM|WHERE|ORDER|BY|LIMIT|DESC|ASC|AND)\b/],['num',/\b\d+\b/],['var',/\b\w+\b/]];
-const RULES={md:[['kw',/#[^\n]*/]],yml:[['comment',/#[^\n]*/],['str',/"[^"\n]*"/],['attr',/[\w-]+(?=:)/]],soql:SOQL,apex:CODE,page:MARKUP,'digitalExperience-meta':MARKUP,tsx:CODE,cls:CODE,trigger:CODE,js:CODE,html:MARKUP,xml:MARKUP,json:[['attr',/"[^"\n]*"(?=\s*:)/],['str',/"[^"\n]*"/],['kw',/\b(?:true|false|null)\b/],['num',/\b\d+\b/]]};
+const RULES={css:[['comment',/\/\*[\s\S]*?\*\//],['str',/'[^'\n]*'|"[^"\n]*"/],['attr',/[\w-]+(?=:\s)/],['num',/\b\d+(?:\.\d+)?(?:rem|px|%)?/]],md:[['kw',/#[^\n]*/]],yml:[['comment',/#[^\n]*/],['str',/"[^"\n]*"/],['attr',/[\w-]+(?=:)/]],soql:SOQL,apex:CODE,page:MARKUP,'digitalExperience-meta':MARKUP,tsx:CODE,cls:CODE,trigger:CODE,js:CODE,html:MARKUP,xml:MARKUP,json:[['attr',/"[^"\n]*"(?=\s*:)/],['str',/"[^"\n]*"/],['kw',/\b(?:true|false|null)\b/],['num',/\b\d+\b/]]};
 function highlight(text,name){const rules=RULES[ext(name)],re=new RegExp(rules.map(r=>'('+r[1].source+')').join('|'),'g');let out='',last=0,m;
 while((m=re.exec(text))){const i=m.slice(1).findIndex(x=>x!==undefined);out+=esc(text.slice(last,m.index))+'<span class="'+rules[i][0]+'">'+esc(m[0])+'</span>';last=re.lastIndex}
 return out+esc(text.slice(last))}
 let current=0,typingTimer=0;const codeEl=$('#code-content'),gutter=$('#gutter'),tree=$('#explorer'),view=$('#view'),tabs=$('#file-tab'),shell=$('.terminal-shell');
 const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const press=(cls,text,fn)=>{const b=make('button',cls,text);b.type='button';b.onclick=fn;return b};
+// Per-line coverage from the Apex test run in the dev org on 2026-12-25: [covered, not covered].
+const COVERAGE={"QuoteBulkHandler.cls":[[7,8,9,11,12,14,15,16,18],[]],"ErpQuoteService.cls":[[9,10,11,13,14,15,17,18,19,20,22,23,24],[]],"QuoteApprovalService.cls":[[9,10,11,13,14,19,20,22],[15,16,23]],"ErpQuoteJob.cls":[[12,13,14,17,19,20,22,23,24,25,27,28,29,31,33,35,38,39,40,41],[42]],"QuoteStatusAction.cls":[[19,20,21,22,24,26,27,29,30,31,32,33,35],[]],"QuoteApprovedTrigger.trigger":[[7],[]],"QuoteTrigger.trigger":[[7],[]],"QuotePdfService.cls":[[9,10,11,13,14,15,17,18,21,22,24,25,26,27,28,29,31,32,33,34,35,36,37,38,39,45,47,48],[40,41,50,51,52]],"QuoteSelector.cls":[[9,10,12,17,18,20,25,26,28,35,36,38],[]],"OpportunitySelector.cls":[[7,8,10],[]],"ErpQuoteFinalizer.cls":[[11,12,13,16,17,23,24,25],[18]],"QuoteConfig.cls":[[9,10,12,13,16,17],[]],"ErrorLogger.cls":[[8,11,12,13,14,15,16,18,20],[]],"QuoteDomain.cls":[[7,10,11,13,14,17,20,23,24,25,26,29],[]],"QuoteApprovedTriggerHandler.cls":[[8,9,10,11,13],[]],"QuoteTriggerHandler.cls":[[8,9,12,14,15,16],[]],"TriggerHandler.cls":[[8,10,11,14,15,18,19,20,22,23,26,29,30,32,33],[24,27,38,40,42,44]],"ErpFailureLog.cls":[[8,15,16,18,19,25,26,27,32,33,35,36,38,39,43,44,45,46,47,48],[20,21]],"QuotePortalController.cls":[[8,9,17,18,19,34,35,36,37,38,40,41,42,43,44,45,46,47,48,49,51,56,57,58,59,60,64,68,69,70,71,72,73,74,75,76,78,79,80,85,86,87,89,91,93],[]]};let covering=false;
 // Code, with folding: a line ending in "{" folds up to the "}" at the same indent.
 const folded=new Set();
 // Cut highlighted HTML into lines, closing and reopening a colour that runs over several.
@@ -1222,7 +1575,8 @@ for(let i=0;i<lines.length;i++){let end=-1;const line=lines[i];
 if(done&&/\{\s*$/.test(line)){const pad=line.match(/^\s*/)[0];end=lines.findIndex((l,j)=>j>i&&l.startsWith(pad+'}'))}
 heads.push({i,fold:end>i+1});if(end>i+1&&folded.has(i)){shown.push(line+' …');i=end-1}else shown.push(line)}
 const html=htmlLines(highlight(shown.join('\n'),f.name));
-codeEl.replaceChildren(...heads.map(({i,fold},n)=>{const row=make('div','cl'),num=make('span','ln'),txt=make('span','lt');
+codeEl.replaceChildren(...heads.map(({i,fold},n)=>{const row=make('div','cl'),num=make('span','ln'),txt=make('span','lt'),hits=covering&&COVERAGE[f.name];
+if(hits)row.classList.add(...hits[0].includes(i+1)?['cov']:hits[1].includes(i+1)?['unc']:[]);
 if(fold){const shut=folded.has(i),b=press('fold',shut?'›':'⌄',()=>{shut?folded.delete(i):folded.add(i);drawCode(f.code,true)});b.setAttribute('aria-label',(shut?'Unfold':'Fold')+' line '+(i+1));b.setAttribute('aria-expanded',String(!shut));num.append(b)}
 num.append(String(i+1));txt.innerHTML=html[n]||' ';row.append(num,txt);return row}));
 gutter.hidden=true;$('#editor-status').textContent=`${kind(f.name)[2]}  UTF-8  Ln ${lines.length}`}
@@ -1282,9 +1636,9 @@ else body.append(make('h4','','Support'),make('p','','Case 00001002 · Working �
 site.append(nav,body);return [g,site,make('p','vinfo','LWCs appear here when their targets include lightningCommunity__Page.')]}
 // README: what the project is, and which file shows what.
 const openFile=name=>{source=false;show(FILES.findIndex(f=>f.name===name),false)};
-const MAP=[['Apex service and permissions','QuoteApprovalService.cls'],['Bulk safe trigger logic','QuoteBulkHandler.cls'],['Platform event subscriber','QuoteApprovedTrigger.trigger'],['Queueable with retry','ErpQuoteJob.cls'],['Selector layer','QuoteSelector.cls'],['Domain rules','QuoteDomain.cls'],['Central error logging','ErrorLogger.cls'],['Queueable Finalizer','ErpQuoteFinalizer.cls'],['Custom Metadata limits','QuoteConfig.cls'],['Test data factory','TestDataFactory.cls'],['Error log and alert','ErpFailureLog.cls'],['REST callout, Named Credential','ErpQuoteService.cls'],['Tests with a callout mock','ErpQuoteServiceTest.cls'],['LWC: record data, toast, navigation, message channel','reviewWorkspace.js'],['Jest test for the component','reviewWorkspace.test.js'],['Flow','Discount_Approval.flow-meta.xml'],['Agentforce action','QuoteStatusAction.cls'],['React on Multi-Framework','AccountList.tsx'],['Documents with Visualforce','QuoteDocument.page'],['Customer portal','Customer_Portal1.digitalExperience-meta.xml'],['Who can do what','Quote_Approver.permissionset-meta.xml'],['CI/CD pipeline','validate.yml']];
+const MAP=[['Apex service and permissions','QuoteApprovalService.cls'],['Bulk safe trigger logic','QuoteBulkHandler.cls'],['Platform event subscriber','QuoteApprovedTrigger.trigger'],['Queueable with retry','ErpQuoteJob.cls'],['Selector layer','QuoteSelector.cls'],['Domain rules','QuoteDomain.cls'],['Central error logging','ErrorLogger.cls'],['Queueable Finalizer','ErpQuoteFinalizer.cls'],['Custom Metadata limits','QuoteConfig.cls'],['Test data factory','TestDataFactory.cls'],['Customer portal service','QuotePortalController.cls'],['Portal LWC: quotes and PDF','quotePortal.js'],['Quote timeline LWC','quoteTimeline.js'],['Error log and alert','ErpFailureLog.cls'],['REST callout, Named Credential','ErpQuoteService.cls'],['Tests with a callout mock','ErpQuoteServiceTest.cls'],['LWC: record data, toast, navigation, message channel','reviewWorkspace.js'],['Jest test for the component','reviewWorkspace.test.js'],['Flow','Discount_Approval.flow-meta.xml'],['Agentforce action','QuoteStatusAction.cls'],['React on Multi-Framework','AccountList.tsx'],['Documents with Visualforce','QuoteDocument.page'],['Customer portal','Customer_Portal1.digitalExperience-meta.xml'],['Who can do what','Quote_Approver.permissionset-meta.xml'],['CI/CD pipeline','validate.yml']];
 function readmeView(){const list=make('ul','vmap');MAP.forEach(([what,name])=>{const li=make('li');li.append(make('span','',what),press('vlink',name.startsWith('Customer_Portal')?'Customer_Portal1':name,()=>openFile(name)));list.append(li)});
-const tiles=make('div','dtiles');[['41','components deployed'],['18','Apex tests pass'],['91%','code coverage']].forEach(([n,t])=>{const d=make('div');d.append(make('b','',n),make('span','',t));tiles.append(d)});
+const tiles=make('div','dtiles');[['46','components deployed'],['23','Apex tests pass'],['93%','code coverage']].forEach(([n,t])=>{const d=make('div');d.append(make('b','',n),make('span','',t));tiles.append(d)});
 const flow=make('ol','dflow');[['Salesforce','A quote gets a discount over 15%','The trigger flags the opportunity for review.','QuoteBulkHandler.cls'],['Approver','Approves on the record page','Only a user with the custom permission can.','reviewWorkspace.js'],['Platform event','Quote_Approved__e is published','The screen does not wait for the ERP.','QuoteApprovedTrigger.trigger'],['Queueable','Sends the quote to the ERP','Three attempts, then an error log and an alert.','ErpQuoteJob.cls'],['ERP (simulated)','Receives it through a Named Credential','No password is kept in the code.','ErpQuoteService.cls']].forEach(([tag,title,text,file],i)=>{const li=make('li','d'+i);li.append(make('small','',tag),make('strong','',title),make('span','',text),press('vlink',file,()=>openFile(file)));flow.append(li)});
 const side=make('p','','Also: an approved quote can be emailed to the customer as a PDF ('),link=press('vlink','QuotePdfService.cls',()=>openFile('QuotePdfService.cls'));side.append(link,').');
 return [make('h4','','Quote to approval'),make('p','','Sales teams approve discounts in chat messages and re-type quotes into the ERP. This sample project puts both inside Salesforce.'),tiles,make('h5','','How it works'),flow,side,make('h5','','What each file shows'),list,make('p','vinfo','Made-up data. Deployed and tested in a Developer Edition org; the ERP is only simulated. The Flow, React and Experience Site files are illustrations and are not in the GitHub repository.')]}
@@ -1293,8 +1647,8 @@ return [make('h4','','Quote to approval'),make('p','','Sales teams approve disco
 const ring=(title,total)=>{const box=make('div','ringbox'),dial=make('div','ring'),num=make('b'),state=make('em');dial.append(num);box.append(dial,make('span','',title),state);
 const set=(done,failed=0)=>{dial.style.setProperty('--p',done/total*100+'%');dial.classList.toggle('bad',failed>0);num.textContent=done+'/'+total;state.textContent=failed?failed+' failed':done===total?'Succeeded':done?'In progress':'Pending';state.className=failed?'bad':done===total?'ok':''};set(0);return {box,set,total}};
 const stage=(label,rows,note,dials=[])=>{const out=make('ul','vrun-list'),rings=make('div','rings'),all=dials.map(([t,n])=>ring(t,n)),go=press('vrun','▶ '+label,()=>{go.disabled=true;out.replaceChildren();all.forEach(r=>r.set(0));let i=0;(function next(){if(!out.isConnected&&i)return;if(i===rows.length){go.disabled=false;return}out.append(make('li','',rows[i++]));all.forEach(r=>r.set(Math.round(r.total*i/rows.length)));setTimeout(next,reduced.matches?0:600)})()});all.forEach(r=>rings.append(r.box));return [go,...(all.length?[rings]:[]),out,make('p','vinfo',note)]};
-const testsView=()=>stage('Run tests',['✓ sendsTheQuote','✓ throwsWhenTheErpFails','✓ givesUpAfterTheThirdAttempt','✓ doesNotLogWhileARetryIsLeft','✓ refusesApprovalWithoutThePermission','✓ approvesAndTellsTheErp','✓ tellsTheAgentTheStatus','✓ handlesTwoHundredQuotes','✓ logsAndMovesOnWhenTheJobDies','9 passed in this class'],'Replay of a real run in a Developer Edition org on 2026-12-25 (project: 18 tests, 91% coverage). Use “Show source” for the test class.',[['Apex tests in this class',9]]);
-const pipelineView=()=>stage('Run on a pull request',['✓ Checkout','✓ Install Salesforce CLI','✓ Log in to UAT with a stored secret','✓ Validate deployment and run local tests','Ready to merge'],'Simulated run; the totals are those of the real deployment on 2026-12-25. Use “Show source” for the workflow file.',[['Components',41],['Apex tests',18]]);
+const testsView=()=>stage('Run tests',['✓ sendsTheQuote','✓ throwsWhenTheErpFails','✓ givesUpAfterTheThirdAttempt','✓ doesNotLogWhileARetryIsLeft','✓ refusesApprovalWithoutThePermission','✓ approvesAndTellsTheErp','✓ tellsTheAgentTheStatus','✓ handlesTwoHundredQuotes','✓ logsAndMovesOnWhenTheJobDies','9 passed in this class'],'Replay of a real run in a Developer Edition org on 2026-12-25 (project: 23 tests, 93% coverage). Use “Show source” for the test class.',[['Apex tests in this class',9]]);
+const pipelineView=()=>stage('Run on a pull request',['✓ Checkout','✓ Install Salesforce CLI','✓ Log in to UAT with a stored secret','✓ Validate deployment and run local tests','Ready to merge'],'Simulated run; the totals are those of the real deployment on 2026-12-25. Use “Show source” for the workflow file.',[['Components',46],['Apex tests',23]]);
 const ROLE={who:'Sales rep'};
 const ACCESS={'Sales rep':[['See own quotes',1],['Change the discount',1],['Approve a quote',0],['See the ERP credential',0]],'Approver':[['See the team’s quotes',1],['Change the discount',1],['Approve a quote',1],['See the ERP credential',0]],'Portal customer':[['See their own quotes',1],['See other customers’ quotes',0],['Approve a quote',0],['See the discount history',0]]};
 function accessView(){const g=make('div','lstates'),list=make('ul','vrun-list');Object.keys(ACCESS).forEach(k=>{const b=press('',k,()=>{ROLE.who=k;render(accessView)});b.setAttribute('aria-pressed',String(ROLE.who===k));g.append(b)});
@@ -1343,6 +1697,18 @@ claudeBtn.onclick=()=>{if(!preview.hidden&&!claude.classList.contains('closed')&
 // Full view, so the query page and the flow have room.
 const big=$('#maximize'),setBig=on=>{shell.classList.toggle('max',on);document.body.classList.toggle('noscroll',on);big.setAttribute('aria-pressed',String(on));big.title=on?'Close':'Enlarge';big.setAttribute('aria-label',on?'Close the large window':'Enlarge the code window');if(on)clearTimeout(typingTimer),current>=0&&!FILES[current].view&&drawCode(FILES[current].code,true)};
 big.onclick=()=>setBig(!shell.classList.contains('max'));addEventListener('keydown',e=>{if(e.key==='Escape'&&shell.classList.contains('max'))setBig(false)});
+// Coverage colours, like the Salesforce extension's status bar switch.
+$('#coverage').onclick=e=>{covering=!covering;e.currentTarget.setAttribute('aria-pressed',String(covering));if(!covering){if(!FILES[current].view||source)drawCode(FILES[current].code,true);return}
+if(!COVERAGE[FILES[current].name]){const n=FILES.findIndex(f=>f.name==='QuoteApprovalService.cls');opened.includes(n)||opened.push(n);source=true;show(n,false)}else{source=true;show(current,false)}};
+// The open-org button: this window is only a demo.
+const DEMO={en:'This is only a demo — no org is opened.',tr:'Bu yalnızca bir demo — org açılmıyor.',de:'Nur eine Demo — es wird keine Org geöffnet.',fr:'Ceci n’est qu’une démo — aucune org n’est ouverte.',es:'Es solo una demo: no se abre ninguna org.'};
+let toastTimer=0;$('#open-org').onclick=()=>{const t=$('#toast');t.textContent=DEMO[document.documentElement.lang]||DEMO.en;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3500)};
+// Drag the bottom right corner to resize the window; double-click restores it.
+const grip=$('#grip'),editor=$('.editor'),sized=on=>shell.classList.toggle('sized',on);
+grip.onpointerdown=e=>{e.preventDefault();grip.setPointerCapture(e.pointerId);sized(true);const x=e.clientX,y=e.clientY,w=$('#terminal').offsetWidth,h=editor.offsetHeight,left=shell.getBoundingClientRect().left;
+grip.onpointermove=m=>{$('#terminal').style.width=Math.max(340,Math.min(w+m.clientX-x,document.documentElement.clientWidth-left-8))+'px';shell.style.setProperty('--eh',Math.max(180,Math.min(h+m.clientY-y,innerHeight*.85))+'px')};
+grip.onpointerup=grip.onpointercancel=()=>grip.onpointermove=null};
+grip.ondblclick=()=>{sized(false);$('#terminal').style.width='';shell.style.removeProperty('--eh')};
 // One side panel at a time; pressing the open one closes it.
 const panels=[[$('#explorer-toggle'),tree],[$('#search-toggle'),$('#find')],[$('#git-toggle'),$('#scm')],[$('#ext-toggle'),$('#ext')]];
 panels.forEach(([btn,panel])=>btn.onclick=()=>{const show=panel.classList.contains('closed');panels.forEach(([b,p])=>{const on=show&&p===panel;p.classList.toggle('closed',!on);b.setAttribute('aria-expanded',String(on))});if(show&&panel.id==='find')query0.focus()});
