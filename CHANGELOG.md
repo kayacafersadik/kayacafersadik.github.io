@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.25.0 — 2026-12-25
+
+- A small cloud appears where you click a button or link, and next to a running test or pipeline button.
+
 ## 1.24.0 — 2026-12-25
 
 - First case study under Projects: Quote to Approval (sample project), in five languages.
