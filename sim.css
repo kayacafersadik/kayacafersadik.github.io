@@ -1,34 +1,34 @@
 #sim{margin-top:28px}
-.simhead h3{margin:10px 0 4px;font-size:1.25rem}.simhead p{margin:0;color:var(--muted);font-size:.9rem;max-width:64ch}
+.simhead h3{margin:10px 0 4px;font-size:1.35rem}.simhead p{margin:0;color:var(--muted);font-size:.9rem;max-width:64ch}
 .simbadge{display:inline-block;border:1px dashed #e8b339;color:var(--fg);border-radius:99px;padding:3px 12px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
-.simwin{margin-top:16px;border:1px solid #333;border-radius:14px;overflow:hidden;background:#1e1e1e;color:#d4d4d4;font-size:13.5px;line-height:1.5}
-.simbar{display:flex;gap:7px;align-items:center;background:#252526;padding:9px 14px;border-bottom:1px solid #333}
-.simbar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.simbar i:nth-child(2){background:#febc2e}.simbar i:nth-child(3){background:#28c840}.simbar span{margin:auto;color:#999;font-size:12px}
-.simtop{display:grid;grid-template-columns:1.35fr 1fr;border-bottom:1px solid #333}
-.simoffice{position:relative;background:linear-gradient(#20242e,#1a1d25);border-right:1px solid #333}
-.simstages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
-.simstages li{text-align:center;padding:14px 4px 10px;color:#8b8b8b;font-size:12px;border-bottom:2px solid transparent;transition:background .3s}
-.simstages svg{display:block;width:100%;max-width:92px;margin:0 auto 4px;opacity:.45;transition:opacity .3s}
-.simstages li.done{color:#d4d4d4}.simstages li.done svg{opacity:.85}.simstages li.done span::after{content:" ✓";color:#4ec98f}
-.simstages li.on{color:#fff;font-weight:700;background:rgba(0,161,224,.14);border-bottom-color:#00a1e0}.simstages li.on svg{opacity:1}
-.on .bot{animation:simbob 1s ease-in-out infinite}.on .lamp{animation:simblink .7s steps(2) infinite}.on .eye{animation:simeye 2.6s infinite;transform-box:fill-box;transform-origin:center}.on .screen{fill:#00a1e0}
-.simcard{position:absolute;font-style:normal;font-size:20px;pointer-events:none;transition:left .8s cubic-bezier(.5,-.2,.3,1.3),top .8s}.simcard[hidden]{display:none}
-.simpreview{padding:12px 14px;background:#202124;display:flex;flex-direction:column;gap:7px;min-height:236px}
-.simpreview h4{margin:0;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:#999}.simpreview p{margin:auto;color:#888}
-.pvbar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0b4f75;border-radius:8px;padding:6px 10px;color:#fff}
-.pvbar em{font-style:normal;font-size:11px;border:1px solid #cfe8ff;border-radius:99px;padding:0 8px}.pvbar em.on{background:#4ee0a0;border-color:#4ee0a0;color:#04121c;font-weight:700}
-.pvchips{display:flex;flex-wrap:wrap;gap:6px}.pvchips span{border:1px solid #555;border-radius:99px;padding:1px 9px;font-size:11.5px}
-.pv{border:1px solid #444;border-radius:8px;padding:5px 10px;background:#2a2b2f;font-size:12px}.pv:last-child{animation:simin .45s ease}
-.pv.plan{border-style:dashed;background:none;color:#aaa}.pv.new{border-color:#00a1e0}.pv.warn{border-color:#e8b339;background:#3a3220}.pv.good{border-color:#4ee0a0}
-.simlog{height:220px;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
-.simidle{margin:auto;color:#999;text-align:center}
-.simmsg{max-width:82%;padding:9px 13px;border-radius:12px;background:#2d2d30;align-self:flex-start;animation:simin .35s ease}
-.simmsg.me{align-self:flex-end;background:#0b4f75;color:#fff}.simmsg b{display:block;font-size:11px;color:#9cdcfe;margin-bottom:2px}.simmsg.me b{color:#cfe8ff}
-.simask{display:flex;gap:10px;flex-wrap:wrap}
-.simask button,.simctl{cursor:pointer;font:700 13px inherit;border-radius:99px;padding:9px 18px;border:1px solid #00a1e0;background:none;color:#d4d4d4}
-.simask button.main{background:#00a1e0;color:#04121c}
-.simctl{margin-top:14px;color:var(--fg)}.simctl:disabled{opacity:.45;cursor:default}
-@keyframes simbob{50%{transform:translateY(-3px)}}@keyframes simblink{50%{opacity:.2}}@keyframes simeye{92%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-@keyframes simin{from{opacity:0;transform:translateY(8px)}}
-@media(prefers-reduced-motion:reduce){.simmsg,.pv:last-child,.on .bot,.on .lamp,.on .eye{animation:none}.simcard{transition:none}}
-@media(max-width:640px){.simtop{grid-template-columns:1fr}.simoffice{border-right:0;border-bottom:1px solid #333}.simstages li{font-size:11px;padding:10px 2px 8px}.simpreview{min-height:200px}.simlog{height:260px}.simmsg{max-width:94%}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ice{margin-top:16px;border:1px solid #1d3a52;border-radius:16px;overflow:hidden;background:#06243a;color:#e8f4ff;font-size:14px;line-height:1.45}
+.icesky{background:linear-gradient(#bfe3f7,#e9f7ff);padding:20px 16px 0;display:flex;justify-content:center;color:#0b2a40}
+.icetip{width:min(470px,100%);text-align:center;background:#fff;clip-path:polygon(50% 0,68% 16%,86% 30%,100% 100%,0 100%,14% 36%,32% 22%);padding:52px 40px 16px}
+.icetip b{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:#3a6b87}.icetip p{margin:4px 0 0;font-weight:700;font-size:15px}
+.sea{position:relative;background:linear-gradient(#1677ab,#0a3a5c 45%,#06243a);border-top:3px solid #8fd3f4;padding:12px 16px 16px}
+.sea h4,.weekbox h4{margin:0 0 10px;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#a9d8f2;text-align:center}
+.needs{list-style:none;margin:0 auto;padding:0;max-width:620px;display:flex;flex-direction:column;gap:10px}
+.needs li{position:relative;width:74%;border-radius:18px 8px 20px 10px;padding:11px 14px;background:rgba(190,230,255,.09);border:1px dashed rgba(190,230,255,.3);transition:background .5s,border-color .5s,transform .5s}
+.needs li:nth-child(even){align-self:flex-end}
+.needs li.seen{background:rgba(214,240,255,.94);border-style:solid;color:#0b2a40}
+.needs li.now{transform:scale(1.04);border:2px solid #ffd75e;box-shadow:0 0 26px rgba(255,215,94,.45)}
+.needs li.yes{border-color:#3fce8c;border-width:2px}.needs li.no{background:rgba(214,240,255,.35);color:#e8f4ff;border-color:#ff8f8f}
+.needs em{font-style:normal;font-size:11px;font-weight:700;opacity:.7;display:block}.needs b{display:block}.needs p{margin:2px 0 0;font-size:13px}
+.needs .mark{font-size:11.5px;font-weight:700}
+.diver{position:absolute;left:50%;width:52px;margin-left:-26px;transition:top .9s cubic-bezier(.4,0,.2,1);pointer-events:none;animation:simfloat 1.8s ease-in-out infinite}.diver[hidden]{display:none}
+.diver::after{content:"∘ °";position:absolute;left:36px;top:-14px;color:#cdeeff;animation:simbubble 1.4s ease-in infinite}
+.weekbox{padding:14px 12px 4px;border-top:1px solid #1d3a52;text-align:center}.weekbox[hidden]{display:none}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.week div{min-height:112px;border:1px solid #274b66;border-radius:10px;padding:6px 3px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.week b{font-size:11px;color:#a9d8f2}.week i{font-style:normal;font-size:22px}.week span{font-size:10.5px;line-height:1.25}.week em{font-style:normal;font-weight:700;margin-top:auto}
+.week .hit{border-color:#3fce8c;background:rgba(63,206,140,.14);animation:simpop .4s ease}.week .hit em{color:#5be3a4}
+.week .bad{border-color:#ff7b7b;background:rgba(255,123,123,.18);animation:simshake .45s}.week .bad em{color:#ff9b9b}
+.score{font-size:1.5rem;font-weight:800;margin:14px 0 2px}.weekbox .score+p{margin:0 0 8px;color:#a9d8f2}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:14px 16px 18px}.acts:empty{display:none}.acts p{margin:0;width:100%;text-align:center}
+.acts button{cursor:pointer;font:700 14px inherit;border-radius:99px;padding:11px 22px;border:1px solid #7fd0f5;background:none;color:#e8f4ff}
+.acts button.main{background:#ffd75e;border-color:#ffd75e;color:#22180a}
+@keyframes simfloat{50%{transform:translateY(-5px)}}@keyframes simbubble{to{transform:translateY(-16px);opacity:0}}
+@keyframes simpop{from{transform:scale(.8);opacity:0}}@keyframes simshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media(prefers-reduced-motion:reduce){.diver,.diver::after,.week .hit,.week .bad{animation:none}.diver,.needs li{transition:none}}
+@media(max-width:640px){.needs li{width:calc(100% - 46px)}.diver{left:auto;right:4px;width:40px;margin:0}.needs li:nth-child(even){align-self:flex-start}.week{grid-template-columns:1fr}.week div{min-height:0;flex-direction:row;padding:6px 12px;gap:10px}.week b{width:32px;text-align:left}.week i{font-size:18px}.week span{font-size:12.5px;text-align:left}.week em{margin:0 0 0 auto}}
