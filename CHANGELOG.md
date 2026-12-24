@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.1.1 — 2026-12-24
+
+The page opens in the language of the visitor's country (from the device time zone).
+
 ## 1.1.0 — 2026-12-24
 
 Languages: English, Turkish, German, French and Spanish.
