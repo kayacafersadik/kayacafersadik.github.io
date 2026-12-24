@@ -6,6 +6,12 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.26.0 — 2026-12-25
+
+- Test and pipeline runs in the code window show progress rings: how many of how many, and the result.
+- The sample README is laid out as a short document with key numbers and a flow diagram.
+- A side panel on the home page answers a few ready questions. It is a demo and says so.
+
 ## 1.25.1 — 2026-12-25
 
 - Comments in the code window, including multi-line header blocks, are shown in one muted colour.
