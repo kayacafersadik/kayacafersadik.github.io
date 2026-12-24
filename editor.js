@@ -214,6 +214,130 @@ private class ErpQuoteServiceTest {
         Test.stopTest();
     }
 }`},
+{dir:'classes',name:'QuotePdfService.cls',code:`// Saves the quote as a PDF file on the record and emails it to the customer.
+public with sharing class QuotePdfService {
+    @AuraEnabled
+    public static void sendToCustomer(Id quoteId) {
+        if (!FeatureManagement.checkPermission('Approve_Quotes')) {
+            throw new AuraHandledException('You cannot send quotes.');
+        }
+        Quote q = [
+            SELECT QuoteNumber, Status, Email FROM Quote WHERE Id = :quoteId
+        ];
+        if (q.Status != 'Approved') {
+            throw new AuraHandledException('Approve the quote first.');
+        }
+        if (String.isBlank(q.Email)) {
+            throw new AuraHandledException('The quote has no email address.');
+        }
+        String fileName = 'Quote-' + q.QuoteNumber + '.pdf';
+        // Render before any DML: rendering counts as a callout.
+        Blob pdf = render(quoteId);
+        insert new ContentVersion(
+            Title = fileName,
+            PathOnClient = fileName,
+            VersionData = pdf,
+            FirstPublishLocationId = quoteId
+        );
+        Messaging.EmailFileAttachment file = new Messaging.EmailFileAttachment();
+        file.setFileName(fileName);
+        file.setBody(pdf);
+        Messaging.SingleEmailMessage email = new Messaging.SingleEmailMessage();
+        email.setToAddresses(new List<String>{ q.Email });
+        email.setSubject('Your quote ' + q.QuoteNumber);
+        email.setPlainTextBody('Please find your quote attached.');
+        email.setFileAttachments(new List<Messaging.EmailFileAttachment>{ file });
+        Messaging.sendEmail(new List<Messaging.SingleEmailMessage>{ email });
+    }
+
+    public static Blob render(Id quoteId) {
+        // Apex tests cannot render a page.
+        if (Test.isRunningTest()) {
+            return Blob.valueOf('test pdf');
+        }
+        PageReference page = Page.QuoteDocument;
+        page.getParameters().put('id', quoteId);
+        return page.getContentAsPDF();
+    }
+}`},
+{dir:'classes',name:'QuotePdfServiceTest.cls',code:`@IsTest
+private class QuotePdfServiceTest {
+    @TestSetup
+    static void data() {
+        Opportunity opp = new Opportunity(
+            Name = 'PDF', StageName = 'Proposal', CloseDate = Date.today()
+        );
+        insert opp;
+        insert new Quote(Name = 'PDF quote', OpportunityId = opp.Id);
+    }
+
+    @IsTest
+    static void savesTheFileAndEmailsIt() {
+        allowSending();
+        Id quoteId = prepare('Approved', 'buyer@example.com');
+        System.runAs(new User(Id = UserInfo.getUserId())) {
+            Test.startTest();
+            QuotePdfService.sendToCustomer(quoteId);
+            Assert.areEqual(1, Limits.getEmailInvocations());
+            Test.stopTest();
+        }
+        Assert.areEqual(1, [
+            SELECT COUNT() FROM ContentDocumentLink
+            WHERE LinkedEntityId = :quoteId
+        ]);
+    }
+
+    @IsTest
+    static void refusesADraft() {
+        allowSending();
+        assertRefused(prepare('Draft', 'buyer@example.com'));
+    }
+
+    @IsTest
+    static void refusesWithoutAnAddress() {
+        allowSending();
+        assertRefused(prepare('Approved', null));
+    }
+
+    @IsTest
+    static void refusesWithoutThePermission() {
+        assertRefused(prepare('Approved', 'buyer@example.com'));
+    }
+
+    static void allowSending() {
+        Id permissionSet = [
+            SELECT Id FROM PermissionSet WHERE Name = 'Quote_Approver'
+        ].Id;
+        System.runAs(new User(Id = UserInfo.getUserId())) {
+            insert new PermissionSetAssignment(
+                AssigneeId = UserInfo.getUserId(),
+                PermissionSetId = permissionSet
+            );
+        }
+    }
+
+    static Id prepare(String status, String email) {
+        Quote q = [SELECT Id FROM Quote];
+        q.Status = status;
+        q.Email = email;
+        update q;
+        return q.Id;
+    }
+
+    static void assertRefused(Id quoteId) {
+        System.runAs(new User(Id = UserInfo.getUserId())) {
+            try {
+                QuotePdfService.sendToCustomer(quoteId);
+                Assert.fail('Expected a refusal');
+            } catch (AuraHandledException e) {
+                Assert.areEqual(0, [
+                    SELECT COUNT() FROM ContentDocumentLink
+                    WHERE LinkedEntityId = :quoteId
+                ]);
+            }
+        }
+    }
+}`},
 {dir:'classes',name:'QuoteStatusAction.cls',code:`// An action an Agentforce agent can call.
 public with sharing class QuoteStatusAction {
     public class Request {
@@ -280,6 +404,7 @@ import {
 import QUOTE_CHANGED from '@salesforce/messageChannel/QuoteChanged__c';
 import STATUS from '@salesforce/schema/Quote.Status';
 import approve from '@salesforce/apex/QuoteApprovalService.approve';
+import sendToCustomer from '@salesforce/apex/QuotePdfService.sendToCustomer';
 
 export default class ReviewWorkspace
     extends NavigationMixin(LightningElement) {
@@ -296,6 +421,9 @@ export default class ReviewWorkspace
     get isPending() {
         return this.status !== 'Approved';
     }
+    get isApproved() {
+        return this.status === 'Approved';
+    }
 
     async handleApprove() {
         this.busy = true;
@@ -311,6 +439,18 @@ export default class ReviewWorkspace
             this.toast('Quote approved', 'success');
         } catch (error) {
             this.toast(error.body?.message ?? 'Approval failed', 'error');
+        } finally {
+            this.busy = false;
+        }
+    }
+
+    async handleSend() {
+        this.busy = true;
+        try {
+            await sendToCustomer({ quoteId: this.recordId });
+            this.toast('PDF saved and emailed', 'success');
+        } catch (error) {
+            this.toast(error.body?.message ?? 'Sending failed', 'error');
         } finally {
             this.busy = false;
         }
@@ -347,6 +487,11 @@ export default class ReviewWorkspace
             <template lwc:if={isPending}>
                 <lightning-button variant="brand" label="Approve"
                     disabled={busy} onclick={handleApprove}>
+                </lightning-button>
+            </template>
+            <template lwc:if={isApproved}>
+                <lightning-button variant="brand" label="Email PDF"
+                    disabled={busy} onclick={handleSend}>
                 </lightning-button>
             </template>
             <lightning-button label="Open quote" onclick={openQuote}>
@@ -446,15 +591,33 @@ for (Integer i = 0; i < 200; i++) {
 }
 insert quotes;
 System.debug(Limits.getQueries());`},
-{dir:'pages',name:'QuoteDocument.page',view:'docs',code:`<apex:page standardController="Quote" renderAs="pdf">
+{dir:'pages',name:'QuoteDocument.page',view:'docs',code:`<apex:page standardController="Quote" renderAs="pdf"
+    applyHtmlTag="false" applyBodyTag="false"
+    showHeader="false">
+<html>
+<head>
+    <style>
+        body { font-family: sans-serif; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border-bottom: 1px solid #ccc; padding: 6px; text-align: left; }
+    </style>
+</head>
+<body>
     <h1>Quote {!Quote.QuoteNumber}</h1>
-    <apex:pageBlock>
-        <apex:pageBlockTable value="{!Quote.QuoteLineItems}" var="line">
-            <apex:column value="{!line.Product2.Name}"/>
-            <apex:column value="{!line.Quantity}"/>
-            <apex:column value="{!line.TotalPrice}"/>
-        </apex:pageBlockTable>
-    </apex:pageBlock>
+    <p>{!Quote.Name}</p>
+    <table>
+        <tr><th>Product</th><th>Quantity</th><th>Total</th></tr>
+        <apex:repeat value="{!Quote.QuoteLineItems}" var="line">
+            <tr>
+                <td><apex:outputText value="{!line.Product2.Name}"/></td>
+                <td><apex:outputText value="{!line.Quantity}"/></td>
+                <td><apex:outputField value="{!line.TotalPrice}"/></td>
+            </tr>
+        </apex:repeat>
+    </table>
+    <h3>Grand total: <apex:outputField value="{!Quote.GrandTotal}"/></h3>
+</body>
+</html>
 </apex:page>`},
 {dir:'digitalExperiences/site/Customer_Portal1',name:'Customer_Portal1.digitalExperience-meta.xml',view:'site',code:`<?xml version="1.0" encoding="UTF-8"?>
 <DigitalExperienceBundle
@@ -468,6 +631,14 @@ System.debug(Limits.getQueries());`},
         <apexClass>QuoteApprovalService</apexClass>
         <enabled>true</enabled>
     </classAccesses>
+    <classAccesses>
+        <apexClass>QuotePdfService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <pageAccesses>
+        <apexPage>QuoteDocument</apexPage>
+        <enabled>true</enabled>
+    </pageAccesses>
     <customPermissions>
         <enabled>true</enabled>
         <name>Approve_Quotes</name>

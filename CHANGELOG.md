@@ -6,6 +6,11 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.22.0 — 2026-12-25
+
+- The sample project now saves the quote as a PDF on the record and emails it to the customer.
+- The code window links to the project on GitHub.
+
 ## 1.21.0 — 2026-12-25
 
 The code window is now one sample project, quote to approval: a README, a REST callout with retry, a platform event, a queueable, tests, an Agentforce action, permissions and a CI pipeline. Test and pipeline runs are simulated. API version 68.0. The component reads the record, shows toasts, navigates, publishes a message and has a Jest test. In the demo the agent says what it recommends on each question. Code lines wrap, with a button to turn wrapping off. The sample was deployed to a Developer Edition org and its Apex tests passed there.
