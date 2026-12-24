@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.8.2 — 2026-12-24
+
+Footer shows only the version; fixed the outdated version number in translated footers.
+
 ## 1.8.1 — 2026-12-24
 
 Emoji markers for Blog and Roadmap.
