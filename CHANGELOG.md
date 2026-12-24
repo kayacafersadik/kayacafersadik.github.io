@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.19.0 — 2026-12-25
+
+The code window can be enlarged, its tabs and Claude panel closed and its code folded. It gained a SOQL query page with sample data and a Flow diagram, plus a Multi-Framework (React) example. The Claude panel no longer disappears on narrower windows.
+
 ## 1.18.0 — 2026-12-25
 
 The code window on the home page has a file explorer with a coloured icon per file type, and syntax colours like VS Code. Its source control panel shows the delivery tools. In the demo, the risky answers of scenarios 2 and 3 now give a believable reason.
