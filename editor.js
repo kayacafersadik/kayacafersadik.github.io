@@ -644,19 +644,27 @@ System.debug(Limits.getQueries());`},
         <name>Approve_Quotes</name>
     </customPermissions>
 </PermissionSet>`},
-{dir:'.github/workflows',name:'validate.yml',view:'pipeline',code:`# Every pull request is validated against UAT before merge.
+{dir:'.github/workflows',name:'validate.yml',view:'pipeline',code:`# Validates the source and runs the Apex tests in a Developer Edition org.
 name: Validate
-on: pull_request
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   validate:
+    # Forks do not get the secret, so their pull requests are skipped.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: npm install --global @salesforce/cli
-      - run: echo "$SFDX_AUTH_URL" | sf org login sfdx-url --sfdx-url-stdin --alias uat
+      - run: echo "$SFDX_AUTH_URL" | sf org login sfdx-url --sfdx-url-stdin - --alias ci
         env:
           SFDX_AUTH_URL: \${{ secrets.SFDX_AUTH_URL }}
-      - run: sf project deploy validate --source-dir force-app --test-level RunLocalTests --target-org uat`},
+      - run: sf project deploy validate --source-dir force-app --test-level RunLocalTests --target-org ci --wait 30`},
 {dir:'',name:'sfdx-project.json',code:`{
   "packageDirectories": [
     { "path": "force-app", "default": true }
@@ -756,7 +764,7 @@ const steps=make('ol','vsteps');['A quote gets a discount over 15%.','An approve
 return [make('h4','','Quote to approval'),make('p','','Sales teams approve discounts in chat messages and re-type quotes into the ERP. This sample project puts both inside Salesforce.'),steps,make('h5','','What each file shows'),list,make('p','vinfo','Sample project with made-up data. Nothing runs against a real org.')]}
 // Test results and pipeline runs are staged, and say so.
 const stage=(label,rows,note)=>{const out=make('ul','vrun-list'),go=press('vrun','▶ '+label,()=>{go.disabled=true;out.replaceChildren();let i=0;(function next(){if(!out.isConnected&&i)return;if(i===rows.length){go.disabled=false;return}out.append(make('li','',rows[i++]));setTimeout(next,reduced.matches?0:600)})()});return [go,out,make('p','vinfo',note)]};
-const testsView=()=>stage('Run tests',['✓ sendsTheQuote','✓ throwsWhenTheErpFails','✓ givesUpAfterTheThirdAttempt','✓ refusesApprovalWithoutThePermission','✓ approvesAndTellsTheErp','✓ tellsTheAgentTheStatus','✓ handlesTwoHundredQuotes','8 passed in this class'],'Replay of a real run in a Developer Edition org on 2026-12-25 (project coverage 92%). Use “Show source” for the test class.');
+const testsView=()=>stage('Run tests',['✓ sendsTheQuote','✓ throwsWhenTheErpFails','✓ givesUpAfterTheThirdAttempt','✓ refusesApprovalWithoutThePermission','✓ approvesAndTellsTheErp','✓ tellsTheAgentTheStatus','✓ handlesTwoHundredQuotes','7 passed in this class'],'Replay of a real run in a Developer Edition org on 2026-12-25 (project: 11 tests, 92% coverage). Use “Show source” for the test class.');
 const pipelineView=()=>stage('Run on a pull request',['✓ Checkout','✓ Install Salesforce CLI','✓ Log in to UAT with a stored secret','✓ Validate deployment and run local tests','Ready to merge'],'Simulated run. Use “Show source” for the workflow file.');
 const ROLE={who:'Sales rep'};
 const ACCESS={'Sales rep':[['See own quotes',1],['Change the discount',1],['Approve a quote',0],['See the ERP credential',0]],'Approver':[['See the team’s quotes',1],['Change the discount',1],['Approve a quote',1],['See the ERP credential',0]],'Portal customer':[['See their own quotes',1],['See other customers’ quotes',0],['Approve a quote',0],['See the discount history',0]]};
