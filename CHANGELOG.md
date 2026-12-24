@@ -6,6 +6,14 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.12.0 — 2026-12-24
+
+Concept demo split in two: an agent panel the customer sees and the system behind it, with three scenarios.
+
+## 1.11.1 — 2026-12-24
+
+Concept demo: agent cards redesigned as a consistent grid with choices inside the card.
+
 ## 1.11.0 — 2026-12-24
 
 Concept demo redesigned: an iceberg of unsaid needs, then one week in production.
