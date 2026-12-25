@@ -11,6 +11,8 @@ const SITE_NEWS = [
   { date: '2026-12-25', text: 'New: an Events page for Salesforce events in T\u00fcrkiye', url: 'events.html', level: 'update' }
 ];
 (()=>{
+// Item links are written relative to blog/, so resolve them from this script's folder.
+const base=document.currentScript.src;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const day=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 function ticker(label,cls,items){
@@ -20,7 +22,7 @@ function ticker(label,cls,items){
   const seq=el('div','ticker-seq');
   items.forEach(it=>{
     const a=el('a','ticker-item lv-'+(it.level||'info'));
-    a.href=it.url;a.target='_blank';a.rel='noopener noreferrer';
+    a.href=new URL(it.url,base).href;a.target='_blank';a.rel='noopener noreferrer';
     a.append(el('span','ticker-date',day(it.date)),' '+it.text);
     seq.append(a);
   });

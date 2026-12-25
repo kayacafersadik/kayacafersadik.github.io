@@ -6,6 +6,12 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.46.0 — 2026-12-25
+
+- Home: the profile photo turns like a medallion and shows an illustrated avatar.
+- Home: Salesforce news across the top, this site's news at the end.
+- Fix: the career road styles from 1.45.0 broke the blog sidebar.
+
 ## 1.45.0 — 2026-12-25
 
 - Experience: a winding career road with topic colours and skill labels.
