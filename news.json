@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-25",
+      "text": "v1.51.0 · AI news for developers, with topic filters, on the home page and in the blog, and a \"Let's have a coffee\" button.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-25",
       "text": "v1.50.0 · Home: the career section has a new title and more detail on frontend work, and a list of public projects.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -43,12 +49,240 @@
       "text": "v1.49.0 · Home: a back-to-top button, and the profile photo sits higher on wide screens.",
       "url": "CHANGELOG.md",
       "level": "update"
-    },
+    }
+  ],
+  "ai": [
     {
       "date": "2026-12-25",
-      "text": "v1.48.0 · News tickers now update every morning from the Salesforce newsroom.",
-      "url": "CHANGELOG.md",
-      "level": "update"
+      "text": "Hardwood 1.1 Evolves the AI-Native Parquet Reader Into a Parallel Writer for Local and S3 Storage",
+      "url": "https://www.infoq.com/news/2026/12/java-parquet-writer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "topic": "industry",
+      "source": "InfoQ",
+      "feed": "https://feed.infoq.com/ai-ml-data-eng/"
+    },
+    {
+      "date": "2026-12-24",
+      "text": "Automations cron trigger and more in Copilot for JetBrains",
+      "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+      "topic": "tools",
+      "source": "GitHub",
+      "feed": "https://github.blog/changelog/feed/"
+    },
+    {
+      "date": "2026-12-24",
+      "text": "Claude Code v2.1.358 release notes",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
+      "topic": "tools",
+      "source": "Claude Code",
+      "feed": "https://github.com/anthropics/claude-code/releases.atom"
+    },
+    {
+      "date": "2026-12-24",
+      "text": "OpenFrogNano-4B is a Tiny Coding Agents Built Using Loop RL Outperforming its Qwen3.5-4 Foundation",
+      "url": "https://www.infoq.com/news/2026/12/openfrognano-4b-coding-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "topic": "industry",
+      "source": "InfoQ",
+      "feed": "https://feed.infoq.com/ai-ml-data-eng/"
+    },
+    {
+      "date": "2026-12-23",
+      "text": "QCon AI NY 2026: From One Agent to a Software Factory: Scaling AI Coding Agents Across Your Org",
+      "url": "https://www.infoq.com/news/2026/12/databricks-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "topic": "industry",
+      "source": "InfoQ",
+      "feed": "https://feed.infoq.com/ai-ml-data-eng/"
+    },
+    {
+      "date": "2026-12-22",
+      "text": "What if your data analytics agent can learn in between requests?",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "topic": "tools",
+      "source": "GitHub",
+      "feed": "https://github.blog/ai-and-ml/feed/"
+    },
+    {
+      "date": "2026-12-22",
+      "text": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "topic": "models",
+      "source": "OpenAI",
+      "feed": "https://openai.com/news/rss.xml"
+    },
+    {
+      "date": "2026-12-22",
+      "text": "llm-anthropic 0.32",
+      "url": "https://simonwillison.net/2026/Dec/22/llm-anthropic/",
+      "topic": "industry",
+      "source": "Simon Willison",
+      "feed": "https://simonwillison.net/atom/everything/"
+    },
+    {
+      "date": "2026-12-21",
+      "text": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
+      "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+      "topic": "tools",
+      "source": "GitHub",
+      "feed": "https://github.blog/changelog/feed/"
+    },
+    {
+      "date": "2026-12-21",
+      "text": "GPT-Ada is now in private preview for GitHub Copilot",
+      "url": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/",
+      "topic": "tools",
+      "source": "GitHub",
+      "feed": "https://github.blog/changelog/feed/"
+    },
+    {
+      "date": "2026-12-21",
+      "text": "Highlights from Git 2.98",
+      "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+      "topic": "tools",
+      "source": "GitHub",
+      "feed": "https://github.blog/ai-and-ml/feed/"
+    },
+    {
+      "date": "2026-12-21",
+      "text": "These are the Copilot skills GitHub employees use every day",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+      "topic": "tools",
+      "source": "GitHub",
+      "feed": "https://github.blog/ai-and-ml/feed/"
+    },
+    {
+      "date": "2026-12-21",
+      "text": "GPT-Ada helps physicists make progress on decades-old problems",
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "topic": "models",
+      "source": "OpenAI",
+      "feed": "https://openai.com/news/rss.xml"
+    },
+    {
+      "date": "2026-12-21",
+      "text": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+      "topic": "models",
+      "source": "OpenAI",
+      "feed": "https://openai.com/news/rss.xml"
+    },
+    {
+      "date": "2026-12-21",
+      "text": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "topic": "models",
+      "source": "Hugging Face",
+      "feed": "https://huggingface.co/blog/feed.xml"
+    },
+    {
+      "date": "2026-12-21",
+      "text": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "topic": "models",
+      "source": "Hugging Face",
+      "feed": "https://huggingface.co/blog/feed.xml"
+    },
+    {
+      "date": "2026-12-21",
+      "text": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "topic": "industry",
+      "source": "Simon Willison",
+      "feed": "https://simonwillison.net/atom/everything/"
+    },
+    {
+      "date": "2026-12-19",
+      "text": "The Three Shifts That Will Define Enterprise AI Next Year",
+      "url": "https://www.salesforce.com/news/linked-content/the-three-shifts-that-will-define-enterprise-ai-next-year/",
+      "topic": "salesforce",
+      "source": "Salesforce",
+      "feed": "https://www.salesforce.com/news/feed/"
+    },
+    {
+      "date": "2026-12-18",
+      "text": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+      "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "topic": "models",
+      "source": "Hugging Face",
+      "feed": "https://huggingface.co/blog/feed.xml"
+    },
+    {
+      "date": "2026-12-18",
+      "text": "llm-openai-via-codex 0.1a1",
+      "url": "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/",
+      "topic": "industry",
+      "source": "Simon Willison",
+      "feed": "https://simonwillison.net/atom/everything/"
+    },
+    {
+      "date": "2026-12-17",
+      "text": "The Official Swift SDK for MCP Reaches Tier 1",
+      "url": "https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/",
+      "topic": "agents",
+      "source": "MCP",
+      "feed": "https://blog.modelcontextprotocol.io/index.xml"
+    },
+    {
+      "date": "2026-12-17",
+      "text": "How Salesforce AI Got Sellers Ready for 11 New Products in 36 Hours",
+      "url": "https://www.salesforce.com/news/stories/headless-ai-sales-readiness/",
+      "topic": "salesforce",
+      "source": "Salesforce",
+      "feed": "https://www.salesforce.com/news/feed/"
+    },
+    {
+      "date": "2026-12-16",
+      "text": "Agents at Work, at Home, and the Human Premium: Salesforce Leaders’ 2027 Predictions",
+      "url": "https://www.salesforce.com/news/stories/future-of-salesforce/",
+      "topic": "salesforce",
+      "source": "Salesforce",
+      "feed": "https://www.salesforce.com/news/feed/"
+    },
+    {
+      "date": "2026-12-16",
+      "text": "Salesforce Expands Marketing Cloud to Help CMOs Win with Humans and AI",
+      "url": "https://www.salesforce.com/news/stories/expanded-marketing-cloud-portfolio-ai-era/",
+      "topic": "salesforce",
+      "source": "Salesforce",
+      "feed": "https://www.salesforce.com/news/feed/"
+    },
+    {
+      "date": "2026-12-15",
+      "text": "Salesforce in Claude Expands to Marketing, Revenue, and Commerce Teams, Now Generally Available",
+      "url": "https://www.salesforce.com/news/stories/salesforce-in-claude-ga-announcement/",
+      "topic": "salesforce",
+      "source": "Salesforce",
+      "feed": "https://www.salesforce.com/news/feed/"
+    },
+    {
+      "date": "2026-12-15",
+      "text": "What if the Agents You Need Were Already Built?",
+      "url": "https://www.salesforce.com/news/stories/video/prebuilt-ai-agents/",
+      "topic": "salesforce",
+      "source": "Salesforce",
+      "feed": "https://www.salesforce.com/news/feed/"
+    },
+    {
+      "date": "2026-11-24",
+      "text": "Two Years of MCP Builders",
+      "url": "https://blog.modelcontextprotocol.io/posts/mcp-turns-two/",
+      "topic": "agents",
+      "source": "MCP",
+      "feed": "https://blog.modelcontextprotocol.io/index.xml"
+    },
+    {
+      "date": "2026-11-11",
+      "text": "A More Predictable Release Cycle for MCP",
+      "url": "https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/",
+      "topic": "agents",
+      "source": "MCP",
+      "feed": "https://blog.modelcontextprotocol.io/index.xml"
+    },
+    {
+      "date": "2026-11-10",
+      "text": "Exploring File Uploads and Downloads in MCP",
+      "url": "https://blog.modelcontextprotocol.io/posts/exploring-file-uploads-and-downloads-in-mcp/",
+      "topic": "agents",
+      "source": "MCP",
+      "feed": "https://blog.modelcontextprotocol.io/index.xml"
     }
   ]
 }
