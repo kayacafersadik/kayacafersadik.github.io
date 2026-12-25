@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.50.0 — 2026-12-25
+
+- Home: the career section has a new title and more detail on frontend work, and a list of public projects.
+
 ## 1.49.0 — 2026-12-25
 
 - Home: a back-to-top button, and the profile photo sits higher on wide screens.
