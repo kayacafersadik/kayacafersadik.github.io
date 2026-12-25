@@ -28,9 +28,8 @@ function ticker(label,cls,items){
   wrap.append(track);
   return wrap;
 }
-const host=document.getElementById('news-ticker');
-if(host){
-  if(SF_NEWS.length)host.append(ticker('Salesforce','sf',SF_NEWS));
-  if(SITE_NEWS.length)host.append(ticker('This site','site',SITE_NEWS));
-}
+const sfHost=document.getElementById('news-sf');
+if(sfHost&&SF_NEWS.length)sfHost.append(ticker('Salesforce','sf',SF_NEWS));
+const siteHost=document.getElementById('news-site');
+if(siteHost&&SITE_NEWS.length)siteHost.append(ticker('This site','site',SITE_NEWS));
 })();

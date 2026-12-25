@@ -148,7 +148,8 @@ a[href^="https://github.com/"]::before{content:"";display:inline-block;width:1em
 .g-blog .side.events{border-color:#04a777;box-shadow:0 10px 30px rgba(4,167,119,.12)}
 .g-blog .side.events a{display:inline-block;margin-top:6px;padding:8px 16px;border-radius:var(--r-pill);background:#04a777;color:#fff;font-weight:700;text-decoration:none}
 /* News tickers */
-.g-blog #news-ticker{display:flex;flex-direction:column;gap:8px;margin:0 0 20px}
+.g-blog #news-sf{margin:14px 0 18px}
+.g-blog #news-site{margin:28px 0 0}
 .g-blog .ticker{display:flex;align-items:center;border-radius:var(--r-m);overflow:hidden;background:rgba(128,140,170,.08);border:1px solid rgba(128,140,170,.18)}
 .g-blog .ticker-label{flex:0 0 auto;padding:8px 14px;font-weight:800;font-size:.78rem;letter-spacing:.02em;color:#fff;white-space:nowrap}
 .g-blog .ticker.sf .ticker-label{background:#0176d3}
@@ -162,3 +163,7 @@ a[href^="https://github.com/"]::before{content:"";display:inline-block;width:1em
 .g-blog .ticker-item.lv-update{color:#04a777}
 @keyframes ticker-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.g-blog .ticker-seq{animation:none}}
+/* Embedded third-party practice tool */
+.g-blog .embed{margin:12px 0 8px;border-radius:var(--r-l);overflow:hidden;border:1px solid rgba(128,140,170,.25);background:rgba(128,140,170,.06)}
+.g-blog .embed iframe{width:100%;height:480px;border:0;display:block;background:#fff}
+.g-blog .embed .meta{margin:0;padding:8px 14px;font-size:.78rem}
