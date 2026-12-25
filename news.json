@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-25",
+      "text": "v1.49.0 · Home: a back-to-top button, and the profile photo sits higher on wide screens.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-25",
       "text": "v1.48.0 · News tickers now update every morning from the Salesforce newsroom.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-25",
       "text": "v1.47.0 · Events: Türkiye, America and Europe sections with 2027 dates from the organizers' pages.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-25",
-      "text": "v1.46.0 · Home: the profile photo turns like a medallion and shows an illustrated avatar.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
