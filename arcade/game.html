@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body,#game{margin:0;width:100%;height:100%;background:#000}</style>
+<div id="game"></div>
+<script>
+  // The chosen file stays in this browser: it is handed to the emulator from memory and never uploaded.
+  const picked = parent.picked;
+  EJS_player = '#game';
+  EJS_volume = 0; // silent until the player turns sound on
+  EJS_startOnLoaded = false;
+  EJS_core = picked?.core ?? 'gb';
+  EJS_gameUrl = picked ? new File([picked.file], picked.name) : 'tobu.gb';
+  EJS_gameName = picked?.name ?? 'Tobu Tobu Girl';
+  EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+</script>
+<script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
