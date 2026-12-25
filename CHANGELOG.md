@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.44.0 — 2026-12-25
+
+- Two sample projects added to the AI section: Integration Chaos Lab and Loyalty Engagement Lab.
+
 ## 1.43.0 — 2026-12-25
 
 - Typing practice linked from every blog page's top nav.
