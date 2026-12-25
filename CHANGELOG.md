@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.52.0 — 2026-12-25
+
+- A banner for serious outages and urgent announcements on the home page and in the blog.
+
 ## 1.51.0 — 2026-12-25
 
 - AI news for developers, with topic filters, on the home page and in the blog, and a "Let's have a coffee" button.
