@@ -93,21 +93,6 @@ a[href^="https://github.com/"]::before{content:"";display:inline-block;width:1em
 .terminal-shell.max .terminal{width:auto!important;transform:none!important}.terminal-shell.max #grip{display:none}
 @media(max-width:650px){#grip{display:none}}
 /* Experience as a road: cards on alternate sides, one column on small screens */
-#experience .timeline{position:relative;display:flex;flex-direction:column;gap:14px;margin:0;padding:0;border:0}
-#experience .timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;border-radius:2px;background:repeating-linear-gradient(to bottom,var(--blue) 0 14px,transparent 14px 24px);opacity:.6}
-#experience .entry{position:relative;display:flex;flex-direction:column;align-self:flex-start;box-sizing:border-box;width:calc(50% - 36px);margin:0;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
-#experience .entry:nth-child(even){align-self:flex-end}
-#experience .entry .tag{order:-1;margin-bottom:6px}
-#experience .entry::before{content:"";position:absolute;top:22px;left:auto;right:-44px;width:10px;height:10px;border:3px solid var(--blue);border-radius:50%;background:var(--bg)}
-#experience .entry::after{content:"";position:absolute;top:29px;right:-28px;width:27px;height:2px;background:var(--blue);opacity:.6}
-#experience .entry:nth-child(even)::before{right:auto;left:-44px}
-#experience .entry:nth-child(even)::after{right:auto;left:-28px}
-@media(max-width:760px){
-#experience .timeline::before{left:9px}
-#experience .entry,#experience .entry:nth-child(even){align-self:stretch;width:auto;margin-left:34px}
-#experience .entry::before,#experience .entry:nth-child(even)::before{right:auto;left:-33px}
-#experience .entry::after,#experience .entry:nth-child(even)::after{right:auto;left:-17px;width:16px}
-}
 /* Long project titles on the detail pages */
 .story h1{line-height:1.15}
 /* Repository, community, site and book lists in the blog: tiles side by side */
@@ -173,3 +158,29 @@ a[href^="https://github.com/"]::before{content:"";display:inline-block;width:1em
 .g-blog .stock-chg.up{color:#04a777}
 .g-blog .stock-chg.down{color:#ff5d5d}
 .g-blog .stock-link{font-size:.82rem}
+
+/* Career road and topic colours */
+.t-int,#experience .entry:nth-of-type(2){--c:#22b8e6}
+.t-app,#experience .entry:nth-of-type(1){--c:#9b79ff}
+.t-esg,#experience .entry:nth-of-type(3){--c:#2fd0a5}
+.t-base,#experience .entry:nth-of-type(n+4){--c:#f2b84b}
+[data-theme=light] .t-int,[data-theme=light] #experience .entry:nth-of-type(2){--c:#006a92}
+[data-theme=light] .t-app,[data-theme=light] #experience .entry:nth-of-type(1){--c:#5b3cc4}
+[data-theme=light] .t-esg,[data-theme=light] #experience .entry:nth-of-type(3){--c:#0b6e55}
+[data-theme=light] .t-base,[data-theme=light] #experience .entry:nth-of-type(n+4){--c:#8a5a00}
+#experience .timeline{position:relative;display:flex;flex-direction:column;gap:14px;margin:0;padding:0;border:0}
+#experience .entry{position:relative;display:flex;flex-direction:column;align-self:flex-start;box-sizing:border-box;width:calc(50% - 72px);margin:0;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m)}
+#experience .entry:nth-of-type(even){align-self:flex-end}
+#experience .entry .tag{order:-1;align-self:flex-start;margin-bottom:8px}
+#experience .entry .tag,.proj .tag{display:inline-block;width:fit-content;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:var(--r-pill);padding:3px 10px}
+#experience .entry .pill,.proj .pill{color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.road{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.road path{fill:none;stroke-width:5;stroke-linecap:round}
+.road circle{fill:var(--bg);stroke-width:4}
+.proj{border-top:3px solid var(--c)}
+.flow{display:block;width:100%;max-width:300px;height:auto;margin:6px 0 4px}
+.flow rect{fill:none;stroke:var(--c)}
+.flow text{fill:var(--fg);font-size:11px;text-anchor:middle}
+.flow path{stroke:var(--c);stroke-width:2;stroke-dasharray:4 3}
+@media(max-width:900px){#experience .entry,#experience .entry:nth-of-type(even){align-self:stretch;width:auto;margin-left:52px}}
+#experience .entry::before,#experience .entry::after,#experience .timeline::before{content:none}
