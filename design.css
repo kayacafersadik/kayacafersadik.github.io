@@ -167,3 +167,9 @@ a[href^="https://github.com/"]::before{content:"";display:inline-block;width:1em
 .g-blog .embed{margin:12px 0 8px;border-radius:var(--r-l);overflow:hidden;border:1px solid rgba(128,140,170,.25);background:rgba(128,140,170,.06)}
 .g-blog .embed iframe{width:100%;height:480px;border:0;display:block;background:#fff}
 .g-blog .embed .meta{margin:0;padding:8px 14px;font-size:.78rem}
+/* CRM stock sidebar widget */
+.g-blog .side.stock{border-color:#0176d3}
+.g-blog .stock-row{font-size:1.1rem;margin:4px 0}
+.g-blog .stock-chg.up{color:#04a777}
+.g-blog .stock-chg.down{color:#ff5d5d}
+.g-blog .stock-link{font-size:.82rem}

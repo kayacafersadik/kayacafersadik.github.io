@@ -15,8 +15,19 @@ about.append(pic,el('strong','','Cafer Sadık Kaya'),el('p','','Salesforce devel
 topics=box('Topics','topics');
 const road=box('🗺️ New here, or changing role?');road.classList.add('road');road.append(el('p','','Pick a role and follow its Salesforce learning path, in Turkish and English.'),link('../learn/','Start the roadmap'));
 const events=box('🎟️ Events');events.classList.add('events');events.append(el('p','','Salesforce events in Türkiye — which ones are coming up, and which ones I went to.'),link('events.html','See events'));
+const stock=box('CRM stock');stock.classList.add('stock');stock.hidden=true;
+fetch('../stock.json').then(r=>r.ok?r.json():null).then(d=>{
+  if(!d||!d.price)return;
+  stock.hidden=false;
+  const chg=d.changePercent||0, up=chg>=0;
+  const row=el('p','stock-row');
+  row.append(el('strong','','$'+d.price.toFixed(2)),' ',el('span','stock-chg '+(up?'up':'down'),(up?'▲':'▼')+' '+Math.abs(chg)+'%'));
+  const meta=el('p','meta', (d.exchange||'NYSE')+' · '+d.symbol+' · updated '+new Date(d.updated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}));
+  stock.append(row,meta,link('https://www.google.com/finance/quote/CRM:NYSE','See more','stock-link'));
+}).catch(()=>{});
+
 const feed=box('Follow');feed.append(el('p','','New posts in your feed reader.'),link('feed.xml','RSS feed'));
-side.append(about,topics,road,events,feed);
+side.append(about,topics,road,events,stock,feed);
 const chips=document.getElementById('chips'),search=document.getElementById('search'),empty=document.getElementById('empty');
 const asked=new URLSearchParams(location.search).get('cat');let cat=CATEGORIES[asked]?asked:'';
 const draw=()=>{const q=search.value.trim().toLowerCase();

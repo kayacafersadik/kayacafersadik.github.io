@@ -6,6 +6,11 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.43.0 — 2026-12-25
+
+- Typing practice linked from every blog page's top nav.
+- A CRM stock-price widget in the blog sidebar, refreshed every few hours by a GitHub Action running server-side.
+
 ## 1.42.0 — 2026-12-25
 
 - News ticker order fixed: Salesforce's above the heading, this site's near the bottom.
