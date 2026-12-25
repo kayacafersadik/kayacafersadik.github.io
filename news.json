@@ -1,0 +1,54 @@
+{
+  "sf": [
+    {
+      "date": "2026-12-19",
+      "text": "The Three Shifts That Will Define Enterprise AI Next Year",
+      "url": "https://www.salesforce.com/news/linked-content/the-three-shifts-that-will-define-enterprise-ai-next-year/",
+      "level": "info"
+    },
+    {
+      "date": "2026-12-18",
+      "text": "Strong Opinions, Fast Iteration: What Squads That Ship Have in Common",
+      "url": "https://www.salesforce.com/news/stories/inside-rapid-iteration-squads/",
+      "level": "info"
+    },
+    {
+      "date": "2026-12-17",
+      "text": "How Salesforce AI Got Sellers Ready for 11 New Products in 36 Hours",
+      "url": "https://www.salesforce.com/news/stories/headless-ai-sales-readiness/",
+      "level": "info"
+    },
+    {
+      "date": "2026-12-16",
+      "text": "Agents at Work, at Home, and the Human Premium: Salesforce Leaders’ 2027 Predictions",
+      "url": "https://www.salesforce.com/news/stories/future-of-salesforce/",
+      "level": "info"
+    },
+    {
+      "date": "2026-12-16",
+      "text": "Salesforce Expands Marketing Cloud to Help CMOs Win with Humans and AI",
+      "url": "https://www.salesforce.com/news/stories/expanded-marketing-cloud-portfolio-ai-era/",
+      "level": "info"
+    }
+  ],
+  "site": [
+    {
+      "date": "2026-12-25",
+      "text": "v1.48.0 · News tickers now update every morning from the Salesforce newsroom.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-25",
+      "text": "v1.47.0 · Events: Türkiye, America and Europe sections with 2027 dates from the organizers' pages.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-25",
+      "text": "v1.46.0 · Home: the profile photo turns like a medallion and shows an illustrated avatar.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    }
+  ]
+}

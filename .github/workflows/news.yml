@@ -1,0 +1,42 @@
+name: Update news tickers
+
+on:
+  schedule:
+    - cron: '30 4 * * *' # 07:30 in Türkiye
+  push:
+    paths: [CHANGELOG.md]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: news
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch news
+        run: python3 .github/scripts/news.py
+
+      - name: Commit if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add news.json
+          if git diff --cached --quiet; then
+            echo "No change."
+          else
+            git commit -m "chore: update news tickers"
+            git pull --rebase
+            git push
+            # A push made with GITHUB_TOKEN does not start a Pages build.
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
