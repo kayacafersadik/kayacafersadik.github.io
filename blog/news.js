@@ -3,12 +3,14 @@
 // Each item: { date: 'YYYY-MM-DD', text, url, level } — level picks the color:
 // 'info' (default), 'update' (good news), 'urgent' (breaking / time-sensitive).
 const SF_NEWS = [
-  { date: '2026-08-31', text: 'Salesforce announced the Winter \u201927 release, including Slack Code', url: 'https://www.salesforce.com/news/stories/winter-2026-product-release-announcement/', level: 'info' },
-  { date: '2026-09-17', text: 'Dreamforce 2026 wrapped up in San Francisco (15\u201317 September)', url: 'https://www.salesforce.com/events/world-tour/', level: 'info' }
+  { date: '2026-12-03', text: 'Cyber Week 2026: how shoppers and brands used AI agents', url: 'https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/', level: 'info' },
+  { date: '2026-12-02', text: 'Salesforce and OpenAI introduced ChatGPTforce, bringing the CRM into ChatGPT', url: 'https://www.salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement/', level: 'info' },
+  { date: '2026-12-02', text: 'Salesforce reported its third quarter fiscal 2027 results', url: 'https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/', level: 'info' },
+  { date: '2026-12-01', text: 'Missionforce Foundry launched for government and regulated industries', url: 'https://www.salesforce.com/news/press-releases/2026/12/01/missionforce-foundry-launch/', level: 'info' }
 ];
 const SITE_NEWS = [
-  { date: '2026-12-25', text: 'v1.40.0 published: LICENSE, license page, consent banner for optional analytics', url: '../license.html', level: 'update' },
-  { date: '2026-12-25', text: 'New: an Events page for Salesforce events in T\u00fcrkiye', url: 'events.html', level: 'update' }
+  { date: '2026-12-25', text: 'Events page now covers T\u00fcrkiye, America and Europe', url: 'events.html', level: 'update' },
+  { date: '2026-12-25', text: 'The profile photo now flips to an illustrated avatar', url: '../index.html', level: 'update' }
 ];
 (()=>{
 // Item links are written relative to blog/, so resolve them from this script's folder.

@@ -14,7 +14,7 @@ const about=box('','about'),pic=el('img');pic.src='../mascot.svg';pic.alt='';pic
 about.append(pic,el('strong','','Cafer Sadık Kaya'),el('p','','Salesforce developer. I write about Salesforce and AI-assisted development.'),link('../','See my portfolio'));
 topics=box('Topics','topics');
 const road=box('🗺️ New here, or changing role?');road.classList.add('road');road.append(el('p','','Pick a role and follow its Salesforce learning path, in Turkish and English.'),link('../learn/','Start the roadmap'));
-const events=box('🎟️ Events');events.classList.add('events');events.append(el('p','','Salesforce events in Türkiye — which ones are coming up, and which ones I went to.'),link('events.html','See events'));
+const events=box('🎟️ Events');events.classList.add('events');events.append(el('p','','Salesforce events in Türkiye, America and Europe, and which ones I went to.'),link('events.html','See events'));
 const stock=box('CRM stock');stock.classList.add('stock');stock.hidden=true;
 fetch('../stock.json').then(r=>r.ok?r.json():null).then(d=>{
   if(!d||!d.price)return;
