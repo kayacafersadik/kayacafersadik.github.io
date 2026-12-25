@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-25",
+      "text": "v1.52.1 · Turkish text keeps Salesforce terms such as object, field and selector in English.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-25",
       "text": "v1.52.0 · A banner for serious outages and urgent announcements on the home page and in the blog.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-25",
       "text": "v1.51.0 · AI news for developers, with topic filters, on the home page and in the blog, and a \"Let's have a coffee\" button.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-25",
-      "text": "v1.50.0 · Home: the career section has a new title and more detail on frontend work, and a list of public projects.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
