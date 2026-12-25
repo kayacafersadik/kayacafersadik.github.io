@@ -143,3 +143,22 @@ a[href^="https://github.com/"]::before{content:"";display:inline-block;width:1em
 #consent-bar button[data-v="all"]{background:#0176d3;border-color:transparent;color:#fff}
 .legal button.consent-link{appearance:none;border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 @media(max-width:480px){#consent-bar{left:10px;right:10px;bottom:10px;padding:14px}}
+/* Events page */
+.g-blog .card.link .attended{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:var(--r-pill);background:rgba(4,167,119,.18);color:#04a777;font-weight:700;font-size:.78rem}
+.g-blog .side.events{border-color:#04a777;box-shadow:0 10px 30px rgba(4,167,119,.12)}
+.g-blog .side.events a{display:inline-block;margin-top:6px;padding:8px 16px;border-radius:var(--r-pill);background:#04a777;color:#fff;font-weight:700;text-decoration:none}
+/* News tickers */
+.g-blog #news-ticker{display:flex;flex-direction:column;gap:8px;margin:0 0 20px}
+.g-blog .ticker{display:flex;align-items:center;border-radius:var(--r-m);overflow:hidden;background:rgba(128,140,170,.08);border:1px solid rgba(128,140,170,.18)}
+.g-blog .ticker-label{flex:0 0 auto;padding:8px 14px;font-weight:800;font-size:.78rem;letter-spacing:.02em;color:#fff;white-space:nowrap}
+.g-blog .ticker.sf .ticker-label{background:#0176d3}
+.g-blog .ticker.site .ticker-label{background:#04a777}
+.g-blog .ticker-track{flex:1;overflow:hidden;position:relative;height:34px}
+.g-blog .ticker-seq{position:absolute;top:0;left:0;display:flex;align-items:center;height:100%;white-space:nowrap;animation:ticker-scroll 32s linear infinite}
+.g-blog .ticker:hover .ticker-seq{animation-play-state:paused}
+.g-blog .ticker-item{display:inline-flex;align-items:center;gap:6px;padding:0 24px;font-size:.85rem;text-decoration:none;color:inherit;border-right:1px solid rgba(128,140,170,.25)}
+.g-blog .ticker-item .ticker-date{opacity:.6;font-size:.75rem}
+.g-blog .ticker-item.lv-urgent{color:#ff5d5d;font-weight:700}
+.g-blog .ticker-item.lv-update{color:#04a777}
+@keyframes ticker-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.g-blog .ticker-seq{animation:none}}

@@ -6,6 +6,11 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.41.0 — 2026-12-25
+
+- New Events page: verified Salesforce events in Türkiye, with an "Attended" badge.
+- Two news tickers on the blog — Salesforce's own announcements, and this site's own updates.
+
 ## 1.40.0 — 2026-12-25
 
 - All-rights-reserved LICENSE and a bilingual license page, linked from every footer.

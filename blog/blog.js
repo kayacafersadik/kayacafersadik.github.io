@@ -14,8 +14,9 @@ const about=box('','about'),pic=el('img');pic.src='../mascot.svg';pic.alt='';pic
 about.append(pic,el('strong','','Cafer Sadık Kaya'),el('p','','Salesforce developer. I write about Salesforce and AI-assisted development.'),link('../','See my portfolio'));
 topics=box('Topics','topics');
 const road=box('🗺️ New here, or changing role?');road.classList.add('road');road.append(el('p','','Pick a role and follow its Salesforce learning path, in Turkish and English.'),link('../learn/','Start the roadmap'));
+const events=box('🎟️ Events');events.classList.add('events');events.append(el('p','','Salesforce events in Türkiye — which ones are coming up, and which ones I went to.'),link('events.html','See events'));
 const feed=box('Follow');feed.append(el('p','','New posts in your feed reader.'),link('feed.xml','RSS feed'));
-side.append(about,topics,road,feed);
+side.append(about,topics,road,events,feed);
 const chips=document.getElementById('chips'),search=document.getElementById('search'),empty=document.getElementById('empty');
 const asked=new URLSearchParams(location.search).get('cat');let cat=CATEGORIES[asked]?asked:'';
 const draw=()=>{const q=search.value.trim().toLowerCase();
