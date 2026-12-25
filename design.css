@@ -234,3 +234,7 @@ body{padding-top:var(--alert-h,0px)}
 .g-home .nav{top:calc(46px + var(--alert-h,0px))}
 .topnav{top:calc(10px + var(--alert-h,0px))}
 @media(max-width:650px){.g-home .nav{top:calc(44px + var(--alert-h,0px))}}
+
+/* top bar GitHub button: the shared link mark is its only icon */
+.nav a.iconbtn[href^="https://github.com/"]::before{margin:0;width:18px;height:18px}
+@media(max-width:450px){.nav .actions{gap:5px}.nav .iconbtn{width:34px;height:34px}.nav .brand b{display:none}}

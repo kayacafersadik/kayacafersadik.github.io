@@ -6,6 +6,11 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.53.0 — 2026-12-26
+
+- A GitHub button in the top bar of the home page and project pages.
+- Coffee Box, a small arcade page under `/arcade/`.
+
 ## 1.52.1 — 2026-12-25
 
 - Turkish text keeps Salesforce terms such as object, field and selector in English.
