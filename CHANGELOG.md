@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.51.0 — 2026-12-25
+
+- AI news for developers, with topic filters, on the home page and in the blog, and a "Let's have a coffee" button.
+
 ## 1.50.0 — 2026-12-25
 
 - Home: the career section has a new title and more detail on frontend work, and a list of public projects.

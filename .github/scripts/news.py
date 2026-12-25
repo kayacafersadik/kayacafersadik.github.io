@@ -1,5 +1,5 @@
-"""Writes news.json: Salesforce's newsroom feed plus this site's CHANGELOG. Run from the repository root."""
-import email.utils, json, re, sys, urllib.request
+"""Writes news.json: Salesforce's newsroom, developer-focused AI headlines and this site's CHANGELOG. Run from the repository root."""
+import datetime, email.utils, json, re, sys, urllib.request
 import xml.etree.ElementTree as ET
 
 FEED = 'https://www.salesforce.com/news/feed/'
@@ -17,19 +17,85 @@ def salesforce(xml, limit=5):
     items.sort(key=lambda pair: pair[0], reverse=True)
     return [entry for _, entry in items[:limit]]
 
+GITHUB = ('https://github.blog/', 'https://blog.github.com/')
+
+# Developer-focused AI headlines: (topic, source, feed, allowed link prefix, keyword filter or None, most items).
+AI_WORDS = r'\b(AI|LLMs?|agents?|agentic|agentforce|models?|Claude|GPT[-\w.]*|ChatGPT|Codex|Copilot|Gemini|MCP|inference|prompts?)\b'
+DEV_WORDS = r'\b(API|SDK|models?|GPT[-\w.]*|Codex|developers?|agents?|pricing|deprecat\w+|code|coding)\b'
+AI_SOURCES = [
+    ('tools', 'GitHub', 'https://github.blog/changelog/feed/', GITHUB, AI_WORDS, 3),
+    ('tools', 'GitHub', 'https://github.blog/ai-and-ml/feed/', GITHUB, None, 3),
+    ('tools', 'Claude Code', 'https://github.com/anthropics/claude-code/releases.atom', 'https://github.com/anthropics/claude-code/', None, 1),
+    ('models', 'OpenAI', 'https://openai.com/news/rss.xml', 'https://openai.com/', DEV_WORDS, 3),
+    ('models', 'Hugging Face', 'https://huggingface.co/blog/feed.xml', 'https://huggingface.co/', None, 3),
+    ('agents', 'MCP', 'https://blog.modelcontextprotocol.io/index.xml', 'https://blog.modelcontextprotocol.io/', None, 4),
+    # developer.salesforce.com refuses this reader, so the newsroom's AI stories stand in.
+    ('salesforce', 'Salesforce', FEED, SOURCE, AI_WORDS, 6),
+    ('industry', 'InfoQ', 'https://feed.infoq.com/ai-ml-data-eng/', 'https://www.infoq.com/', AI_WORDS, 3),
+    ('industry', 'Simon Willison', 'https://simonwillison.net/atom/everything/', 'https://simonwillison.net/', AI_WORDS, 3),
+]
+ATOM = '{http://www.w3.org/2005/Atom}'
+
+def entries(xml):
+    """(title, link, date) for every item of an RSS or Atom feed."""
+    root = ET.fromstring(xml)
+    for item in root.iter('item'):
+        when = item.findtext('pubDate')
+        if when:
+            yield item.findtext('title'), item.findtext('link'), email.utils.parsedate_to_datetime(when.strip()).date()
+    for entry in root.iter(ATOM + 'entry'):
+        links = [l for l in entry.findall(ATOM + 'link') if l.get('rel', 'alternate') == 'alternate']
+        when = entry.findtext(ATOM + 'published') or entry.findtext(ATOM + 'updated')
+        if links and when:
+            yield entry.findtext(ATOM + 'title'), links[0].get('href'), datetime.date.fromisoformat(when.strip()[:10])
+
+def headlines(xml, topic, source, prefix, words, most, today):
+    found = []
+    for title, link, date in entries(xml):
+        title, link = ' '.join((title or '').split()), (link or '').strip()
+        if not title or not link.startswith(prefix) or (today - date).days > 60:
+            continue
+        if words and not re.search(words, title, re.I):
+            continue
+        if source == 'Claude Code':
+            title = f'Claude Code {title} release notes'
+        found.append({'date': date.isoformat(), 'text': title[:160], 'url': link, 'topic': topic, 'source': source})
+    found.sort(key=lambda entry: entry['date'], reverse=True)
+    return found[:most]
+
+def fetch(url):
+    request = urllib.request.Request(url, headers={'User-Agent': 'portfolio-news-reader/1.0'})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return response.read(20_000_000)
+
+def ai_news(previous, get=fetch, today=None):
+    today = today or datetime.date.today()
+    out = []
+    for topic, source, url, prefix, words, most in AI_SOURCES:
+        try:
+            out += [dict(e, feed=url) for e in headlines(get(url), topic, source, prefix, words, most, today)]
+        except Exception as error:  # one broken feed must not empty its topic
+            print(f'warning: {url}: {error}', file=sys.stderr)
+            out += [e for e in previous if e.get('feed') == url]
+    unique = {e['url']: e for e in out}
+    return sorted(unique.values(), key=lambda entry: entry['date'], reverse=True)
+
 def site(changelog, limit=3):
     found = re.findall(r'^## (\d+\.\d+\.\d+) — (\d{4}-\d{2}-\d{2})\n\n- (.+)$', changelog, re.M)
     return [{'date': d, 'text': f'v{v} · {line.strip()}', 'url': 'CHANGELOG.md', 'level': 'update'} for v, d, line in found[:limit]]
 
 def main():
-    request = urllib.request.Request(FEED, headers={'User-Agent': 'Mozilla/5.0 (news ticker)'})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        news = salesforce(response.read())
+    news = salesforce(fetch(FEED))
     # An empty feed must not empty the ticker: fail and keep the file as it is.
     if not news:
         sys.exit('no items in the feed')
+    try:
+        with open('news.json', encoding='utf-8') as f:
+            previous = json.load(f).get('ai', [])
+    except (OSError, ValueError):
+        previous = []
     with open('CHANGELOG.md', encoding='utf-8') as f:
-        out = {'sf': news, 'site': site(f.read())}
+        out = {'sf': news, 'site': site(f.read()), 'ai': ai_news(previous)}
     with open('news.json', 'w', encoding='utf-8') as f:
         json.dump(out, f, indent=2, ensure_ascii=False)
         f.write('\n')
