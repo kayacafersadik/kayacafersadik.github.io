@@ -6,6 +6,11 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.65.3 — 2026-12-26
+
+- A "Page not found" page in English and Turkish instead of the GitHub default.
+- Added sitemap.xml and robots.txt, and canonical links on the pages that had none.
+
 ## 1.65.2 — 2026-12-26
 
 - Blog menu keeps its shape on phones when it wraps onto several lines.

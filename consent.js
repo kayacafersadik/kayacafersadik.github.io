@@ -19,7 +19,8 @@ function loadExtra(){
  gtag('js',new Date());gtag('config',GA_ID)
 }
 function apply(v){if(v==='all')loadExtra()}
-function privacyHref(){const d=location.pathname.split('/').filter(Boolean).length>0&&/\/(blog|learn)\//.test(location.pathname);return d?'../privacy.html':'privacy.html'}
+const PRIVACY=new URL('privacy.html',document.currentScript.src).href; // consent.js sits at the site root, so this works from any address
+function privacyHref(){return PRIVACY}
 function show(){
  if(document.getElementById('consent-bar'))return;
  const bar=document.createElement('div');bar.id='consent-bar';bar.setAttribute('role','dialog');bar.setAttribute('aria-label',T.pref);
