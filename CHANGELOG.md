@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.66.1 — 2026-12-26
+
+- AIforce post: added Slackforce, Salesforce in Teams and what is announced for later.
+
 ## 1.66.0 — 2026-12-26
 
 - Blog pages: menu, headings, filters and search boxes in English, Turkish, German, French and Spanish, with a language picker. The text of posts and pages stays in English.
