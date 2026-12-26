@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-26",
+      "text": "v1.63.0 · A page and a project card for Kilim, with two screenshots and five languages.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-26",
       "text": "v1.62.2 · The blog menu stays on one line, and the pictures in the post list are centred in their rows.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-26",
       "text": "v1.62.1 · The blog list and related posts show a small cover picture next to each post.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-26",
-      "text": "v1.62.0 · Each blog post has its own cover picture, also used when the post is shared.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
@@ -390,6 +390,14 @@
     },
     {
       "date": "2026-12-26",
+      "text": "Geminiforce Explained: How the Salesforce + Google Gemini Integration Actually Works",
+      "url": "https://www.youtube.com/watch?v=4jghzzLIhMU",
+      "source": "Apex Hours",
+      "kind": "video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UChTdRj6YfwqhR_WEFepkcJw"
+    },
+    {
+      "date": "2026-12-26",
       "text": "أشكال الـ Flowchart: 5 أشكال بس | شرح بالعربي في 40 ثانية",
       "url": "https://www.youtube.com/watch?v=4hyELKjgvl0",
       "source": "Code With Sally",
@@ -411,14 +419,6 @@
       "source": "Salesforce Break",
       "kind": "video",
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiAtLu2wQuejhOiAePxM2sw"
-    },
-    {
-      "date": "2026-12-23",
-      "text": "Geminiforce Explained: How the Salesforce + Google Gemini Integration Actually Works",
-      "url": "https://www.youtube.com/watch?v=4jghzzLIhMU",
-      "source": "Apex Hours",
-      "kind": "video",
-      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UChTdRj6YfwqhR_WEFepkcJw"
     },
     {
       "date": "2026-12-23",
