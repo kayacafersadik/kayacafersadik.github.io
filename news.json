@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-26",
+      "text": "v1.60.0 · The People page lists the newest videos and articles from its channels and blogs, collected daily from their public feeds.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-26",
       "text": "v1.59.0 · New People page in the blog: Salesforce people and channels, grouped by videos, blogs and open source, with their own links.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-26",
       "text": "v1.58.0 · The code window on the home page shows Quote to Approval 0.2.0: the current files, the new review classes, coverage from the latest test run and a preview that follows the new panel.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-26",
-      "text": "v1.57.0 · Quote to Approval 0.2.0 on its page: the new approval panel in the demo, a resend step for failed ERP sends, and figures from the latest test run.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
@@ -369,6 +369,64 @@
       "url": "https://arstechnica.com/gadgets/2026/12/unusual-helpers-helicopter-tree-trimmers-and-railway-robots-with-chainsaws/",
       "level": "info",
       "feed": "https://arstechnica.com/gadgets/feed/"
+    }
+  ],
+  "people": [
+    {
+      "date": "2026-12-26",
+      "text": "Salesforce Spring ’27 | Top 29 Flow Features You Must Know 🚀 | Live Demo & Examples",
+      "url": "https://www.youtube.com/watch?v=Pt1Rl8BOcuQ",
+      "source": "Salesforce Hunt",
+      "kind": "video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-M-Kfh2ugvpF5ZuEtrqCbw"
+    },
+    {
+      "date": "2026-12-25",
+      "text": "Salesforce Admins: SOAP login() Now Needs Use Any API Auth",
+      "url": "https://www.youtube.com/shorts/aSpOsfoLMa4",
+      "source": "Salesforce Hunt",
+      "kind": "video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-M-Kfh2ugvpF5ZuEtrqCbw"
+    },
+    {
+      "date": "2026-12-23",
+      "text": "Geminiforce Explained: How the Salesforce + Google Gemini Integration Actually Works",
+      "url": "https://www.youtube.com/watch?v=4jghzzLIhMU",
+      "source": "Apex Hours",
+      "kind": "video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UChTdRj6YfwqhR_WEFepkcJw"
+    },
+    {
+      "date": "2026-12-19",
+      "text": "Salesforce Hosted MCP Servers - Salesforce + Claude",
+      "url": "https://www.youtube.com/watch?v=cYMHT-jQ7sM",
+      "source": "Apex Hours",
+      "kind": "video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UChTdRj6YfwqhR_WEFepkcJw"
+    },
+    {
+      "date": "2026-12-18",
+      "text": "AIforce AMA: Connect Your Coding Agent to Salesforce with MCP",
+      "url": "https://www.youtube.com/watch?v=sYR5W5O7dDg",
+      "source": "Salesforce Developers",
+      "kind": "video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKORm8sxh3cheBpqs0akkhg"
+    },
+    {
+      "date": "2026-12-16",
+      "text": "Bring Math and Logic to HXL Widgets with Salesforce Formulas | AIforce in Action",
+      "url": "https://www.youtube.com/watch?v=o1Y3T67GSUo",
+      "source": "Salesforce Developers",
+      "kind": "video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKORm8sxh3cheBpqs0akkhg"
+    },
+    {
+      "date": "2026-11-25",
+      "text": "Five Years In Open Source",
+      "url": "https://www.jamessimone.net/blog/joys-of-apex/five-years-in-open-source/",
+      "source": "James Simone",
+      "kind": "article",
+      "feed": "https://www.jamessimone.net/rss.xml"
     }
   ]
 }
