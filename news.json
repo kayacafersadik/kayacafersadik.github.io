@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-26",
+      "text": "v1.60.1 · The news tickers scroll at a readable pace, however many items they hold.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-26",
       "text": "v1.60.0 · The People page lists the newest videos and articles from its channels and blogs, collected daily from their public feeds.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-26",
       "text": "v1.59.0 · New People page in the blog: Salesforce people and channels, grouped by videos, blogs and open source, with their own links.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-26",
-      "text": "v1.58.0 · The code window on the home page shows Quote to Approval 0.2.0: the current files, the new review classes, coverage from the latest test run and a preview that follows the new panel.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
