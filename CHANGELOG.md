@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.65.1 — 2026-12-26
+
+- Coffee Box arcade page: the cabinet no longer runs off the right edge on phones.
+
 ## 1.65.0 — 2026-12-26
 
 - A personal mark, a K made of a bar and a code bracket, is now the tab icon on every page and sits next to the name.
