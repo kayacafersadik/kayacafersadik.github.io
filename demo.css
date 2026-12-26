@@ -1,0 +1,30 @@
+/* Step-by-step demo built from real screenshots. Used by the project pages. */
+.demo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:22px;align-items:start;margin:18px 0}
+.demo-stage{position:sticky;top:96px;border:1px solid var(--line);border-radius:16px;padding:18px;background:linear-gradient(150deg,#0b5cab,#7fc0f5);aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}
+.demo-shot{grid-area:1/1;margin:0;position:relative;max-width:100%;max-height:100%;border-radius:8px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);background:#fff;transition:opacity .4s,visibility .4s}
+.demo-zoom{position:relative;transform-origin:var(--x) var(--y);transition:transform 1.4s ease .6s}
+.demo-shot img{display:block;width:100%;height:auto}
+.demo-shot.narrow{width:auto;height:100%}
+.demo-shot.narrow img{width:auto;height:100%;max-width:100%}
+.demo.js .demo-shot{opacity:0;visibility:hidden}
+.demo.js .demo-shot.on{opacity:1;visibility:visible}
+.demo.js .demo-shot.on .demo-zoom{transform:scale(var(--z))}
+.demo-cursor{position:absolute;left:50%;top:92%;width:22px;height:22px;transition:left 1.3s ease .5s,top 1.3s ease .5s;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4));pointer-events:none}
+.demo-shot.on .demo-cursor{left:var(--x);top:var(--y)}
+.demo ol.demo-steps{list-style:none;margin:0;padding:0;counter-reset:d}
+.demo ol.demo-steps li{counter-increment:d;padding:0;border-top:2px solid var(--line);position:relative}
+.demo ol.demo-steps li::before,.demo ol.demo-steps li::after{content:none}
+.demo-steps button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:12px 0;cursor:pointer}
+.demo-steps b{display:block;font-size:1rem}
+.demo-steps b::before{content:"0" counter(d) "  ";color:var(--blue);font-variant-numeric:tabular-nums}
+.demo-steps span{display:block;color:var(--muted);font-size:.9rem;line-height:1.5}
+.demo.js .demo-steps li:not(.on) span{display:none}
+.demo-steps li.on{border-top-color:transparent}
+.demo-steps li.on i{position:absolute;left:0;top:-2px;height:2px;width:100%;background:var(--blue);transform-origin:left;animation:demo-run 6s linear forwards}
+.demo.paused .demo-steps li.on i{animation-play-state:paused}
+@keyframes demo-run{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.demo-toggle{margin-top:12px}
+.demo-toggle .play,.demo.paused .demo-toggle .pause{display:none}
+.demo.paused .demo-toggle .play{display:inline}
+@media(max-width:760px){.demo{grid-template-columns:1fr}.demo-stage{position:static;aspect-ratio:4/3;padding:10px}}
+@media(prefers-reduced-motion:reduce){.demo-zoom,.demo-cursor,.demo-shot{transition:none!important}.demo.js .demo-shot.on .demo-zoom{transform:none}.demo-steps li.on i{animation:none}.demo-toggle{display:none}}
