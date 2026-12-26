@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-26",
+      "text": "v1.67.1 · AIforce post: the layer drawing is replaced by Salesforce's own platform diagram, with credit.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-26",
       "text": "v1.67.0 · AI News: a \"Featured\" card, first with The Economist's interview with Bill Gates.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-26",
       "text": "v1.66.2 · Blog menu: four main links, the rest under \"More\"; fits one line on desktop and two on phones.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-26",
-      "text": "v1.66.1 · AIforce post: added Slackforce, Salesforce in Teams and what is announced for later.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
