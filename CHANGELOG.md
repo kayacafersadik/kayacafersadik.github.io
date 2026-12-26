@@ -6,6 +6,11 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.64.2 — 2026-12-26
+
+- Sites: Learn LWC is now also listed under HTML, CSS, JavaScript and LWC.
+- Sites: the YouTube channels show their channel pictures instead of letters; four more cards got their site icons.
+
 ## 1.64.1 — 2026-12-26
 
 - Quote to Approval card, its page and the code window: 34 Apex tests (re-run today); and the known limit now says a failed quote is resent by an approver from the review panel.
