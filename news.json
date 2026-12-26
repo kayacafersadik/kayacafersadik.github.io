@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-26",
+      "text": "v1.58.0 · The code window on the home page shows Quote to Approval 0.2.0: the current files, the new review classes, coverage from the latest test run and a preview that follows the new panel.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-26",
       "text": "v1.57.0 · Quote to Approval 0.2.0 on its page: the new approval panel in the demo, a resend step for failed ERP sends, and figures from the latest test run.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-26",
       "text": "v1.56.0 · The ticker at the bottom of the home page is now a daily tech bulletin: AI and technology headlines from TechCrunch, MIT Technology Review and Ars Technica, in place of the site's own changelog.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-26",
-      "text": "v1.55.0 · Blog: December on Salesforce, on MCP agent registration, Builder Central and Quick Pages.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
