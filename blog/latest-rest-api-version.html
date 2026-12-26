@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Calling the newest REST API version with /latest | Cafer Sadık Kaya</title><meta name="description" content="A short address for scripts, and why production integrations should still pin a version."/>
+<meta property="og:title" content="Calling the newest REST API version with /latest"/><meta property="og:description" content="A short address for scripts, and why production integrations should still pin a version."/><meta property="og:image" content="https://kayacafersadik.github.io/og.png"/>
+<link rel="alternate" type="application/rss+xml" title="Cafer Sadık Kaya – Blog" href="feed.xml"/><link rel="stylesheet" href="blog.css"/><link rel="stylesheet" href="../design.css"><script src="../theme.js"></script></head><body class="g-blog"><main>
+<nav class="topnav"><a class="home" href="../" title="Cafer Sadık Kaya">← Portfolio</a><a href="./">📝 Blog</a><a href="../learn/">🗺️ Roadmap</a></nav><h1>Calling the newest REST API version with /latest</h1><p class="meta">26 December 2026 · Cafer Sadık Kaya</p>
+<p>Scripts that call the Salesforce REST API usually carry a version number in the address, and someone has to remember to raise it. <a href="https://www.linkedin.com/posts/cloudyrohit_salesforce-salesforcedevelopers-winter27-share-7542469558733873152-rsKh/" target="_blank" rel="noopener noreferrer">Rohit Kumar pointed out</a> that with Winter ’27 you can write <code>latest</code> instead.</p>
+<pre><code>/services/data/v68.0/sobjects/Account   # pinned
+/services/data/latest/sobjects/Account  # newest version of the org</code></pre>
+<p>Salesforce’s <a href="https://developer.salesforce.com/docs/platform/api-rest/guide/dome-versions.html" target="_blank" rel="noopener noreferrer">REST API guide</a> describes the alias in its list of versions.</p>
+<h2>What I checked</h2>
+<p>On my Developer Edition org, <code>/services/data/</code> lists a “Latest Release” entry with the address <code>/services/data/latest</code>, currently version 68.0. I did not check a production org, so confirm it on yours before you rely on it.</p>
+<h2>When I would use it</h2>
+<p>It suits exploration, sandboxes and small internal scripts. For a production integration I would do what Rohit advises too and keep the version pinned: with <code>latest</code>, behaviour can change at a release without any change in your code. Upgrade on purpose, after testing.</p>
+<p>Rohit also has a <a href="https://youtu.be/bwZZ0s-GnGE" target="_blank" rel="noopener noreferrer">hands-on video demo</a>. More people to follow are on the <a href="people.html">People</a> page.</p>
+<div id="more"></div>
+<a class="sub" id="subscribe" hidden target="_blank" rel="noopener noreferrer">Subscribe on LinkedIn ↗</a>
+</main><script src="../alert.js" defer></script><script src="posts.js"></script><script src="blog.js"></script><script>
+// Paste the LinkedIn newsletter URL here; the button stays hidden while it is empty.
+const NEWSLETTER_URL='';if(NEWSLETTER_URL){const a=document.getElementById('subscribe');a.href=NEWSLETTER_URL;a.hidden=false}
+</script><script data-goatcounter="https://kayacafersadik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../cloud.js"></script>
+<p class="legal"><a href="../privacy.html">Gizlilik · Privacy</a> · <a href="../license.html">License</a> · <button type="button" class="consent-link" onclick="window.openConsentChoices&&window.openConsentChoices()">Cookie choices</button></p><script src="../consent.js"></script></body></html>

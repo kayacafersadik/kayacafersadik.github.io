@@ -6,6 +6,11 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.59.0 — 2026-12-26
+
+- New People page in the blog: Salesforce people and channels, grouped by videos, blogs and open source, with their own links.
+- New post on calling the newest REST API version with `/latest`, checked on a Developer Edition org.
+
 ## 1.58.0 — 2026-12-26
 
 - The code window on the home page shows Quote to Approval 0.2.0: the current files, the new review classes, coverage from the latest test run and a preview that follows the new panel.
