@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-26",
+      "text": "v1.54.0 · Quote to Approval: a step-by-step demo built from real screenshots, who it is for, version, setup guide and what comes next. Figures updated to the current tests and components.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-26",
       "text": "v1.53.0 · A GitHub button in the top bar of the home page and project pages.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -43,15 +49,17 @@
       "text": "v1.52.1 · Turkish text keeps Salesforce terms such as object, field and selector in English.",
       "url": "CHANGELOG.md",
       "level": "update"
-    },
-    {
-      "date": "2026-12-25",
-      "text": "v1.52.0 · A banner for serious outages and urgent announcements on the home page and in the blog.",
-      "url": "CHANGELOG.md",
-      "level": "update"
     }
   ],
   "ai": [
+    {
+      "date": "2026-12-26",
+      "text": "Cloudflare Infire is a Rust Inference Engine Designed for More Efficient GPU Utilization",
+      "url": "https://www.infoq.com/news/2026/12/cloudflare-infire-rust-inference/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "topic": "industry",
+      "source": "InfoQ",
+      "feed": "https://feed.infoq.com/ai-ml-data-eng/"
+    },
     {
       "date": "2026-12-25",
       "text": "Hardwood 1.1 Evolves the AI-Native Parquet Reader Into a Parallel Writer for Local and S3 Storage",
@@ -80,14 +88,6 @@
       "date": "2026-12-24",
       "text": "OpenFrogNano-4B is a Tiny Coding Agents Built Using Loop RL Outperforming its Qwen3.5-4 Foundation",
       "url": "https://www.infoq.com/news/2026/12/openfrognano-4b-coding-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "topic": "industry",
-      "source": "InfoQ",
-      "feed": "https://feed.infoq.com/ai-ml-data-eng/"
-    },
-    {
-      "date": "2026-12-23",
-      "text": "QCon AI NY 2026: From One Agent to a Software Factory: Scaling AI Coding Agents Across Your Org",
-      "url": "https://www.infoq.com/news/2026/12/databricks-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
       "topic": "industry",
       "source": "InfoQ",
       "feed": "https://feed.infoq.com/ai-ml-data-eng/"
