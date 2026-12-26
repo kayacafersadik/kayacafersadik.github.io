@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.55.0 — 2026-12-26
+
+- Blog: December on Salesforce, on MCP agent registration, Builder Central and Quick Pages.
+
 ## 1.54.0 — 2026-12-26
 
 - Quote to Approval: a step-by-step demo built from real screenshots, who it is for, version, setup guide and what comes next. Figures updated to the current tests and components.

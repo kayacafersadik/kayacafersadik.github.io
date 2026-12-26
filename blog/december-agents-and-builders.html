@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>December on Salesforce: register your agents, and two new ways to build | Cafer Sadık Kaya</title><meta name="description" content="A date to note for MCP clients, Builder Central and Quick Pages, and a small fix worth copying."/>
+<meta property="og:title" content="December on Salesforce: register your agents, and two new ways to build"/><meta property="og:description" content="A date to note for MCP clients, Builder Central and Quick Pages, and a small fix worth copying."/><meta property="og:image" content="https://kayacafersadik.github.io/og.png"/>
+<link rel="alternate" type="application/rss+xml" title="Cafer Sadık Kaya – Blog" href="feed.xml"/><link rel="stylesheet" href="blog.css"/><link rel="stylesheet" href="../design.css"><script src="../theme.js"></script></head><body class="g-blog"><main>
+<nav class="topnav"><a class="home" href="../" title="Cafer Sadık Kaya">← Portfolio</a><a href="./">📝 Blog</a><a href="../learn/">🗺️ Roadmap</a></nav><h1>December on Salesforce: register your agents, and two new ways to build</h1><p class="meta">26 December 2026 · Cafer Sadık Kaya</p>
+<p>Three things from the last two weeks that change how I would plan agent and app work on Salesforce: one deadline, one release and one security fix.</p>
+<h2>MCP clients need a registered agent</h2>
+<p>If an MCP client reaches your org through an External Client App that you set up yourself, there is now a date on it. Salesforce’s <a href="https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/create-external-client-app.html" target="_blank" rel="noopener noreferrer">External Client App documentation</a> says existing apps with the MCP scope keep working until <b>8 December 2027</b>. After that, only registered agents can connect to hosted MCP servers. New setups should register the agent in the Headless Toolkit App, which creates the External Client App for you.</p>
+<p>A nearer date: the Headless 360 MCP Server (Beta) retires on <b>8 March 2027</b>. Its replacement, the <a href="https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html" target="_blank" rel="noopener noreferrer">Salesforce MCP Server</a>, requires a registered agent, so the old External Client App does not carry over.</p>
+<h2>Builder Central and Quick Pages are generally available</h2>
+<p>Salesforce <a href="https://www.salesforce.com/blog/ai-building-tools-salesforce-admins-developers/" target="_blank" rel="noopener noreferrer">announced both on 14 December</a>. Builder Central is a workspace where admins build apps and agents by describing them. Quick Pages gives a user an interactive view of live data, with charts, tables and actions, within the permissions that user already has; building a page does not change the org’s metadata.</p>
+<p>Builder Central has a free tier. Quick Pages has to be enabled in Setup and assigned with permission sets.</p>
+<h2>A fix worth copying into your own designs</h2>
+<p><a href="https://github.com/modelcontextprotocol/inspector/releases/tag/2.20.0" target="_blank" rel="noopener noreferrer">MCP Inspector 2.20.0</a> closes a security gap: a file download requested by an MCP App now needs approval in the same view that asked for it. If that view navigates away while the dialog is open, nothing is downloaded.</p>
+<p>The idea applies beyond the Inspector. An approval should belong to the thing the person was looking at when they gave it, not to whatever is on screen a moment later.</p>
+<h2>What I would check</h2>
+<ul><li>List the External Client Apps that carry the MCP scope, and who uses each one.</li><li>Before relying on a generated page, open it as two users with different access and compare what they see.</li><li>If your component asks for confirmation, change the record while the dialog is open and see what happens.</li></ul>
+<p class="meta">Written with AI assistance from a weekly research digest; claims checked against the linked sources.</p>
+<div id="more"></div>
+<a class="sub" id="subscribe" hidden target="_blank" rel="noopener noreferrer">Subscribe on LinkedIn ↗</a>
+</main><script src="../alert.js" defer></script><script src="posts.js"></script><script src="blog.js"></script><script>
+// Paste the LinkedIn newsletter URL here; the button stays hidden while it is empty.
+const NEWSLETTER_URL='';if(NEWSLETTER_URL){const a=document.getElementById('subscribe');a.href=NEWSLETTER_URL;a.hidden=false}
+</script><script data-goatcounter="https://kayacafersadik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../cloud.js"></script>
+<p class="legal"><a href="../privacy.html">Gizlilik · Privacy</a> · <a href="../license.html">License</a> · <button type="button" class="consent-link" onclick="window.openConsentChoices&&window.openConsentChoices()">Cookie choices</button></p><script src="../consent.js"></script></body></html>

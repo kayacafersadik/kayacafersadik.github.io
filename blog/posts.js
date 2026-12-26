@@ -1,6 +1,7 @@
 // One entry per post, newest first. A new post needs its HTML page and one line here, then: node scripts/feed.mjs
 const CATEGORIES={agents:'AI & Agents',salesforce:'Salesforce',building:'Building'};
 const POSTS=[
+{url:'december-agents-and-builders.html',date:'2026-12-26',cat:'salesforce',title:'December on Salesforce: register your agents, and two new ways to build',text:'A date to note for MCP clients, Builder Central and Quick Pages, and a small fix worth copying.',min:2},
 {url:'testing-agents.html',date:'2026-12-24',cat:'agents',title:'Test what your agent did, not only what it said',text:'A polite, correct-sounding answer can hide a wrong record update.',min:2},
 {url:'agent-identity-and-permissions.html',date:'2026-12-24',cat:'salesforce',title:'Whose permissions does your agent use?',text:'Personal agents, enterprise agents and what changed in December.',min:2},
 {url:'mcp-tools-on-salesforce.html',date:'2026-12-24',cat:'agents',title:'Giving agents tools: more is not always better',text:'What tool design costs, and where Salesforce fits.',min:2},
