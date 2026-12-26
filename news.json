@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-26",
+      "text": "v1.62.1 · The blog list and related posts show a small cover picture next to each post.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-26",
       "text": "v1.62.0 · Each blog post has its own cover picture, also used when the post is shared.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-26",
       "text": "v1.61.0 · The People page shows profile pictures and platform icons, with more channels and a new section for MVPs and Golden Hoodies.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-26",
-      "text": "v1.60.1 · The news tickers scroll at a readable pace, however many items they hold.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
