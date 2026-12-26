@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.65.0 — 2026-12-26
+
+- A personal mark, a K made of a bar and a code bracket, is now the tab icon on every page and sits next to the name.
+
 ## 1.64.2 — 2026-12-26
 
 - Sites: Learn LWC is now also listed under HTML, CSS, JavaScript and LWC.
