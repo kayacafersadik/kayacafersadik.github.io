@@ -6,6 +6,11 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.65.2 — 2026-12-26
+
+- Blog menu keeps its shape on phones when it wraps onto several lines.
+- Sites: removed DecodeForce, its address no longer works.
+
 ## 1.65.1 — 2026-12-26
 
 - Coffee Box arcade page: the cabinet no longer runs off the right edge on phones.
