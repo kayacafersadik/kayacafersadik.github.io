@@ -97,6 +97,7 @@ a[href^="https://github.com/"]::before{content:"";display:inline-block;width:1em
 .story h1{line-height:1.15}
 /* Repository, community, site and book lists in the blog: tiles side by side */
 .g-blog main.lists{width:min(1080px,100% - 32px)}.g-blog .topnav{flex-wrap:wrap}
+@media(min-width:651px){.g-blog .topnav{flex-wrap:nowrap;gap:clamp(6px,1.1vw,20px);overflow-x:auto;scrollbar-width:none}.g-blog .topnav>*{flex:none}}
 .g-blog .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .g-blog a.card.link{display:flex;flex-direction:column;margin:0;padding:16px}.g-blog a.card.link::before{display:none}
 .g-blog .card.link .badge{display:grid;place-items:center;width:44px;height:44px;margin-bottom:10px;border-radius:12px;background:linear-gradient(140deg,hsl(var(--h) 72% 46%),hsl(var(--h) 72% 32%));color:#fff;font-style:normal;font-weight:800;font-size:.95rem}

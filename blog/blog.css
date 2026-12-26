@@ -16,7 +16,7 @@ nav.top a{text-decoration:none;color:var(--muted)}nav.top a:first-child{margin-r
 #chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip{cursor:pointer;border:1px solid var(--line);background:none;color:var(--fg);border-radius:99px;padding:7px 14px;font:700 .82rem inherit}.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
 h2.month{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:34px 0 0;border-bottom:1px solid var(--line);padding-bottom:6px}
 .row{display:block;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}.row h3{margin:4px 0;font-size:1.12rem;line-height:1.35}.row:hover h3{color:var(--blue)}.row p{margin:0;color:var(--muted);font-size:.92rem}.row p.meta{font-size:.78rem}
-.row.post{display:flex;gap:16px;align-items:flex-start}.row.post>div{flex:1;min-width:0}.thumb{flex:none;width:132px;height:66px;object-fit:cover;border-radius:8px;margin-top:4px}@media(max-width:520px){.thumb{width:84px;height:42px}}
+.row.post{display:flex;gap:16px;align-items:center}.row.post>div{flex:1;min-width:0}.thumb{flex:none;width:132px;height:66px;object-fit:cover;border-radius:8px}@media(max-width:520px){.thumb{width:84px;height:42px}}
 .tag{display:inline-block;border-radius:99px;padding:1px 10px;font-weight:700;margin-right:4px;border:1px solid currentColor}.tag.agents{color:#9b7bea}.tag.salesforce{color:var(--blue)}.tag.building{color:#1f9d6b}
 #empty[hidden]{display:none}
 /* side column */
