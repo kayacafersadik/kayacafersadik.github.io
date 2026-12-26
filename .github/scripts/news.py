@@ -1,4 +1,4 @@
-"""Writes news.json: Salesforce's newsroom, developer-focused AI headlines and this site's CHANGELOG. Run from the repository root."""
+"""Writes news.json: Salesforce's newsroom, developer-focused AI headlines a daily tech bulletin and this site's CHANGELOG. Run from the repository root."""
 import datetime, email.utils, json, re, sys, urllib.request
 import xml.etree.ElementTree as ET
 
@@ -34,6 +34,13 @@ AI_SOURCES = [
     ('industry', 'InfoQ', 'https://feed.infoq.com/ai-ml-data-eng/', 'https://www.infoq.com/', AI_WORDS, 3),
     ('industry', 'Simon Willison', 'https://simonwillison.net/atom/everything/', 'https://simonwillison.net/', AI_WORDS, 3),
 ]
+# The daily tech bulletin: AI and general technology, a few from each source so none takes it over.
+TECH_SOURCES = [
+    ('TechCrunch', 'https://techcrunch.com/category/artificial-intelligence/feed/', 'https://techcrunch.com/'),
+    ('MIT Technology Review', 'https://www.technologyreview.com/topic/artificial-intelligence/feed/', 'https://www.technologyreview.com/'),
+    ('Ars Technica', 'https://arstechnica.com/gadgets/feed/', 'https://arstechnica.com/'),
+]
+NOT_NEWS = r'\b(deals?|coupons?|promo codes?|discount|sponsored|The Download)\b|% off'
 ATOM = '{http://www.w3.org/2005/Atom}'
 
 def entries(xml):
@@ -80,6 +87,21 @@ def ai_news(previous, get=fetch, today=None):
     unique = {e['url']: e for e in out}
     return sorted(unique.values(), key=lambda entry: entry['date'], reverse=True)
 
+def tech_news(previous, get=fetch, today=None):
+    today = today or datetime.date.today()
+    out = []
+    for source, url, prefix in TECH_SOURCES:
+        try:
+            found = [e for e in headlines(get(url), 'tech', source, prefix, None, 12, today)
+                     if (today - datetime.date.fromisoformat(e['date'])).days <= 7
+                     and not re.search(NOT_NEWS, e['text'], re.I)]
+            out += [{'date': e['date'], 'text': f"{source}: {e['text']}", 'url': e['url'], 'level': 'info', 'feed': url}
+                    for e in found[:4]]
+        except Exception as error:  # one broken feed must not empty the bulletin
+            print(f'warning: {url}: {error}', file=sys.stderr)
+            out += [e for e in previous if e.get('feed') == url]
+    return sorted(out, key=lambda entry: entry['date'], reverse=True)
+
 def site(changelog, limit=3):
     found = re.findall(r'^## (\d+\.\d+\.\d+) — (\d{4}-\d{2}-\d{2})\n\n- (.+)$', changelog, re.M)
     return [{'date': d, 'text': f'v{v} · {line.strip()}', 'url': 'CHANGELOG.md', 'level': 'update'} for v, d, line in found[:limit]]
@@ -91,11 +113,12 @@ def main():
         sys.exit('no items in the feed')
     try:
         with open('news.json', encoding='utf-8') as f:
-            previous = json.load(f).get('ai', [])
+            saved = json.load(f)
     except (OSError, ValueError):
-        previous = []
+        saved = {}
     with open('CHANGELOG.md', encoding='utf-8') as f:
-        out = {'sf': news, 'site': site(f.read()), 'ai': ai_news(previous)}
+        out = {'sf': news, 'site': site(f.read()), 'ai': ai_news(saved.get('ai', [])),
+               'tech': tech_news(saved.get('tech', []))}
     with open('news.json', 'w', encoding='utf-8') as f:
         json.dump(out, f, indent=2, ensure_ascii=False)
         f.write('\n')

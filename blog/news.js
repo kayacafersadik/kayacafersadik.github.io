@@ -1,4 +1,4 @@
-// Two separate news tickers: Salesforce's own announcements, and this site's own updates.
+// Two separate news tickers: Salesforce's own announcements, and a daily tech bulletin.
 // The items come from news.json at the site root, which a daily GitHub Action in the Pages repository writes.
 // Each item: { date: 'YYYY-MM-DD', text, url, level } — level picks the color:
 // 'info' (default), 'update' (good news), 'urgent' (breaking / time-sensitive).
@@ -26,6 +26,6 @@ const sfHost=document.getElementById('news-sf'),siteHost=document.getElementById
 const show=(host,label,cls,items)=>{if(host&&items&&items.length)host.append(ticker(label,cls,items))};
 if(sfHost||siteHost)fetch(new URL('news.json',base),{cache:'no-cache'})
   .then(r=>r.ok?r.json():Promise.reject(r.status))
-  .then(n=>{show(sfHost,'Salesforce','sf',n.sf);show(siteHost,'This site','site',n.site)})
+  .then(n=>{show(sfHost,'Salesforce','sf',n.sf);show(siteHost,'Tech bulletin','site',n.tech)})
   .catch(()=>{}); // no news file, no tickers
 })();

@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-26",
+      "text": "v1.56.0 · The ticker at the bottom of the home page is now a daily tech bulletin: AI and technology headlines from TechCrunch, MIT Technology Review and Ars Technica, in place of the site's own changelog.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-26",
       "text": "v1.55.0 · Blog: December on Salesforce, on MCP agent registration, Builder Central and Quick Pages.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-26",
       "text": "v1.54.0 · Quote to Approval: a step-by-step demo built from real screenshots, who it is for, version, setup guide and what comes next. Figures updated to the current tests and components.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-26",
-      "text": "v1.53.0 · A GitHub button in the top bar of the home page and project pages.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
@@ -283,6 +283,92 @@
       "topic": "agents",
       "source": "MCP",
       "feed": "https://blog.modelcontextprotocol.io/index.xml"
+    }
+  ],
+  "tech": [
+    {
+      "date": "2026-12-25",
+      "text": "TechCrunch: 2026 was the year AI pace-quitting became a thing",
+      "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+      "level": "info",
+      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+    },
+    {
+      "date": "2026-12-25",
+      "text": "Ars Technica: My smoke alarm expired like a carton of milk—your holiday gadgets don’t have to",
+      "url": "https://arstechnica.com/gadgets/2026/12/my-smoke-alarm-expired-like-a-carton-of-milk-your-holiday-gadgets-dont-have-to/",
+      "level": "info",
+      "feed": "https://arstechnica.com/gadgets/feed/"
+    },
+    {
+      "date": "2026-12-24",
+      "text": "TechCrunch: In defense of OpenAI’s anti-capitalist poet AI agents",
+      "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+      "level": "info",
+      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+    },
+    {
+      "date": "2026-12-24",
+      "text": "TechCrunch: Why tech made us feel insane this year",
+      "url": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
+      "level": "info",
+      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+    },
+    {
+      "date": "2026-12-24",
+      "text": "TechCrunch: Popular to-do app Things now works with ChatGPT and Claude",
+      "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+      "level": "info",
+      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+    },
+    {
+      "date": "2026-12-24",
+      "text": "MIT Technology Review: AI is giving people an extreme case of future shock",
+      "url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
+      "level": "info",
+      "feed": "https://www.technologyreview.com/topic/artificial-intelligence/feed/"
+    },
+    {
+      "date": "2026-12-24",
+      "text": "Ars Technica: The best tech of 2026 wasn't the stuff companies wanted me to buy",
+      "url": "https://arstechnica.com/gadgets/2026/12/what-2026-taught-me-about-doing-more-with-less/",
+      "level": "info",
+      "feed": "https://arstechnica.com/gadgets/feed/"
+    },
+    {
+      "date": "2026-12-23",
+      "text": "MIT Technology Review: See the data behind our investigation of deaths at the border",
+      "url": "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/",
+      "level": "info",
+      "feed": "https://www.technologyreview.com/topic/artificial-intelligence/feed/"
+    },
+    {
+      "date": "2026-12-23",
+      "text": "MIT Technology Review: Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it.",
+      "url": "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/",
+      "level": "info",
+      "feed": "https://www.technologyreview.com/topic/artificial-intelligence/feed/"
+    },
+    {
+      "date": "2026-12-23",
+      "text": "Ars Technica: Roku's home screen is recommending Fox apps following acquisition",
+      "url": "https://arstechnica.com/gadgets/2026/12/rokus-home-screen-is-recommending-fox-apps-following-acquisition/",
+      "level": "info",
+      "feed": "https://arstechnica.com/gadgets/feed/"
+    },
+    {
+      "date": "2026-12-22",
+      "text": "MIT Technology Review: AI in science: 5 existential questions, answered",
+      "url": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
+      "level": "info",
+      "feed": "https://www.technologyreview.com/topic/artificial-intelligence/feed/"
+    },
+    {
+      "date": "2026-12-22",
+      "text": "Ars Technica: Unusual helpers: Helicopter tree trimmers and railway robots with chainsaws",
+      "url": "https://arstechnica.com/gadgets/2026/12/unusual-helpers-helicopter-tree-trimmers-and-railway-robots-with-chainsaws/",
+      "level": "info",
+      "feed": "https://arstechnica.com/gadgets/feed/"
     }
   ]
 }
