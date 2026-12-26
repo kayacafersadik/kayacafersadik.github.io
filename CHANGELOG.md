@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.62.1 — 2026-12-26
+
+- The blog list and related posts show a small cover picture next to each post.
+
 ## 1.62.0 — 2026-12-26
 
 - Each blog post has its own cover picture, also used when the post is shared.

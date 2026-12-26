@@ -1,7 +1,7 @@
 (()=>{
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const day=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-const row=p=>{const a=el('a','row');a.href=p.url;const m=el('p','meta');m.append(el('span','tag '+p.cat,CATEGORIES[p.cat]),' '+day(p.date)+' · '+p.min+' min read');a.append(m,el('h3','',p.title),el('p','',p.text));return a};
+const row=p=>{const a=el('a','row post');a.href=p.url;const pic=el('img','thumb');pic.src='covers/'+p.url.replace('.html','')+'.svg';pic.alt='';pic.width=132;pic.height=66;pic.loading='lazy';pic.onerror=()=>pic.remove();const t=el('div'),m=el('p','meta');m.append(el('span','tag '+p.cat,CATEGORIES[p.cat]),' '+day(p.date)+' · '+p.min+' min read');t.append(m,el('h3','',p.title),el('p','',p.text));a.append(pic,t);return a};
 const main=document.querySelector('main'),list=document.getElementById('posts'),more=document.getElementById('more');
 // Everything under the menu becomes the reading column; the side column sits next to it.
 const side=el('aside','rail'),col=el('div','col'),grid=el('div','blog-grid');
