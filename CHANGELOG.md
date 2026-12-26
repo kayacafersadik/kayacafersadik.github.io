@@ -6,6 +6,12 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.66.2 — 2026-12-26
+
+- Blog menu: four main links, the rest under "More"; fits one line on desktop and two on phones.
+- Translations now also cover page introductions and the side column. Post text stays in English.
+- Turkish menu says "10 Parmak"; a hint for Turkish Q and F practice in the typing tool.
+
 ## 1.66.1 — 2026-12-26
 
 - AIforce post: added Slackforce, Salesforce in Teams and what is announced for later.

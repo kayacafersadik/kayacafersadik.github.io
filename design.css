@@ -257,3 +257,13 @@ body{padding-top:var(--alert-h,0px)}
 .g-blog .topnav #lang{height:34px;margin-left:auto;padding:0 8px;border-radius:var(--r-pill);border:1px solid var(--g-edge);background:var(--g-tile);color:inherit;font:700 .78rem/1 inherit;cursor:pointer}
 .g-blog .topnav:has(#lang){flex-wrap:wrap;overflow:visible;row-gap:8px}
 .g-blog #lang option{color:#151b2d;background:#fff}
+.g-blog .topnav .more{position:relative}
+.g-blog .topnav .more summary{cursor:pointer;list-style:none;font-size:.85rem;font-weight:700;color:var(--muted);padding:6px 4px}
+.g-blog .topnav .more summary::-webkit-details-marker{display:none}
+.g-blog .topnav .more summary::after{content:" ▾"}
+.g-blog .topnav .more.here summary{color:var(--blue)}
+.g-blog .topnav .more>div{position:absolute;top:calc(100% + 10px);left:0;z-index:20;display:grid;gap:2px;min-width:200px;padding:8px;border-radius:var(--r-m);background:var(--surface);border:1px solid var(--g-edge);box-shadow:var(--g-shadow)}
+.g-blog .topnav .more>div a{padding:8px 10px;white-space:nowrap}
+@media(max-width:650px){.g-blog .topnav .more{position:static}.g-blog .topnav .more>div{left:12px;right:12px;top:calc(100% + 6px)}}
+/* phone: the picker joins the first row, the other links take the second */
+@media(max-width:650px){.g-blog .topnav>a[href="ai.html"],.g-blog .topnav>a[href="events.html"],.g-blog .topnav>a[href="../learn/"]{order:1}}
