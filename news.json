@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-26",
+      "text": "v1.64.2 · Sites: Learn LWC is now also listed under HTML, CSS, JavaScript and LWC.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-26",
       "text": "v1.64.1 · Quote to Approval card, its page and the code window: 34 Apex tests (re-run today); and the known limit now says a failed quote is resent by an approver from the review panel.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-26",
       "text": "v1.64.0 · People now lists one-person channels, blogs and projects; teams and platforms moved to Sites, with new entries on both. Titles in other alphabets are no longer collected.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-26",
-      "text": "v1.63.0 · A page and a project card for Kilim, with two screenshots and five languages.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
