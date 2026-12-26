@@ -1,4 +1,5 @@
-"""Writes news.json: Salesforce's newsroom, developer-focused AI headlines a daily tech bulletin and this site's CHANGELOG. Run from the repository root."""
+"""Writes news.json: Salesforce's newsroom, developer-focused AI headlines, a daily tech bulletin, new posts and videos from
+the People page and this site's CHANGELOG. Run from the repository root."""
 import datetime, email.utils, json, re, sys, urllib.request
 import xml.etree.ElementTree as ET
 
@@ -41,6 +42,18 @@ TECH_SOURCES = [
     ('Ars Technica', 'https://arstechnica.com/gadgets/feed/', 'https://arstechnica.com/'),
 ]
 NOT_NEWS = r'\b(deals?|coupons?|promo codes?|discount|sponsored|The Download)\b|% off'
+# New videos and posts from the channels and blogs on blog/people.html: (name, kind, feed, allowed link prefix).
+YOUTUBE = 'https://www.youtube.com/feeds/videos.xml?channel_id='
+PEOPLE_SOURCES = [(name, 'video', YOUTUBE + channel, 'https://www.youtube.com/') for name, channel in [
+    ('Salesforce Hunt', 'UC-M-Kfh2ugvpF5ZuEtrqCbw'), ('Apex Hours', 'UChTdRj6YfwqhR_WEFepkcJw'),
+    ('Salesforce Developers', 'UCKORm8sxh3cheBpqs0akkhg'), ('SFDC Panther+', 'UC85z5G-wN1wthMNTOrmErBg'),
+    ('SFDCFacts Academy', 'UCMjPIPV4-WfywFcCkXnHr6w'),
+]] + [(name, 'article', site + path, site) for name, site, path in [
+    ('James Simone', 'https://www.jamessimone.net/', 'rss.xml'),
+    ('Andy in the Cloud', 'https://andyinthecloud.com/', 'feed/'),
+    ('Automation Champion', 'https://automationchampion.com/', 'feed/'),
+    ('UnofficialSF', 'https://unofficialsf.com/', 'feed/'),
+]]
 ATOM = '{http://www.w3.org/2005/Atom}'
 
 def entries(xml):
@@ -102,6 +115,18 @@ def tech_news(previous, get=fetch, today=None):
             out += [e for e in previous if e.get('feed') == url]
     return sorted(out, key=lambda entry: entry['date'], reverse=True)
 
+def people_news(previous, get=fetch, today=None, limit=12):
+    today = today or datetime.date.today()
+    out = []
+    for source, kind, url, prefix in PEOPLE_SOURCES:
+        try:
+            out += [{'date': e['date'], 'text': e['text'], 'url': e['url'], 'source': source, 'kind': kind, 'feed': url}
+                    for e in headlines(get(url), 'people', source, prefix, None, 2, today)]
+        except Exception as error:  # one broken feed must not drop its earlier entries
+            print(f'warning: {url}: {error}', file=sys.stderr)
+            out += [e for e in previous if e.get('feed') == url]
+    return sorted(out, key=lambda entry: entry['date'], reverse=True)[:limit]
+
 def site(changelog, limit=3):
     found = re.findall(r'^## (\d+\.\d+\.\d+) — (\d{4}-\d{2}-\d{2})\n\n- (.+)$', changelog, re.M)
     return [{'date': d, 'text': f'v{v} · {line.strip()}', 'url': 'CHANGELOG.md', 'level': 'update'} for v, d, line in found[:limit]]
@@ -118,7 +143,8 @@ def main():
         saved = {}
     with open('CHANGELOG.md', encoding='utf-8') as f:
         out = {'sf': news, 'site': site(f.read()), 'ai': ai_news(saved.get('ai', [])),
-               'tech': tech_news(saved.get('tech', []))}
+               'tech': tech_news(saved.get('tech', [])),
+               'people': people_news(saved.get('people', []))}
     with open('news.json', 'w', encoding='utf-8') as f:
         json.dump(out, f, indent=2, ensure_ascii=False)
         f.write('\n')
