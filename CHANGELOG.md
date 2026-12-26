@@ -6,6 +6,12 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.66.0 — 2026-12-26
+
+- Blog pages: menu, headings, filters and search boxes in English, Turkish, German, French and Spanish, with a language picker. The text of posts and pages stays in English.
+- New post: the Salesforce “force” announcements (Claude, ChatGPT, Gemini, Copilot, Grok) in one place.
+- The blog menu wraps onto a second line instead of scrolling sideways.
+
 ## 1.65.3 — 2026-12-26
 
 - A "Page not found" page in English and Turkish instead of the GitHub default.

@@ -254,3 +254,6 @@ body{padding-top:var(--alert-h,0px)}
 .g-blog .post-cover{display:block;width:100%;height:auto;border-radius:var(--r-m);margin:10px 0 22px}
 /* the blog menu wraps on phones: a rounded box instead of a pill */
 @media(max-width:650px){.g-blog .topnav{border-radius:22px;row-gap:8px;padding:12px 16px}}
+.g-blog .topnav #lang{height:34px;margin-left:auto;padding:0 8px;border-radius:var(--r-pill);border:1px solid var(--g-edge);background:var(--g-tile);color:inherit;font:700 .78rem/1 inherit;cursor:pointer}
+.g-blog .topnav:has(#lang){flex-wrap:wrap;overflow:visible;row-gap:8px}
+.g-blog #lang option{color:#151b2d;background:#fff}
