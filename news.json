@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-26",
+      "text": "v1.64.0 · People now lists one-person channels, blogs and projects; teams and platforms moved to Sites, with new entries on both. Titles in other alphabets are no longer collected.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-26",
       "text": "v1.63.0 · A page and a project card for Kilim, with two screenshots and five languages.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-26",
       "text": "v1.62.2 · The blog menu stays on one line, and the pictures in the post list are centred in their rows.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-26",
-      "text": "v1.62.1 · The blog list and related posts show a small cover picture next to each post.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
@@ -398,16 +398,16 @@
     },
     {
       "date": "2026-12-26",
-      "text": "أشكال الـ Flowchart: 5 أشكال بس | شرح بالعربي في 40 ثانية",
-      "url": "https://www.youtube.com/watch?v=4hyELKjgvl0",
+      "text": "Flowchart Symbols Explained: 5 Shapes in 40 Seconds",
+      "url": "https://www.youtube.com/watch?v=Ktcj3IWDeLw",
       "source": "Code With Sally",
       "kind": "video",
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmywptYXafX9aeck94wMj5w"
     },
     {
       "date": "2026-12-26",
-      "text": "Flowchart Symbols Explained: 5 Shapes in 40 Seconds",
-      "url": "https://www.youtube.com/watch?v=Ktcj3IWDeLw",
+      "text": "Pseudocode and Flowchart: 3 Ways to Plan Before You Code",
+      "url": "https://www.youtube.com/watch?v=a8aiWu_Ma3Y",
       "source": "Code With Sally",
       "kind": "video",
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmywptYXafX9aeck94wMj5w"
