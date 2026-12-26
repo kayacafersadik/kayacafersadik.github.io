@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-26",
+      "text": "v1.61.0 · The People page shows profile pictures and platform icons, with more channels and a new section for MVPs and Golden Hoodies.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-26",
       "text": "v1.60.1 · The news tickers scroll at a readable pace, however many items they hold.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-26",
       "text": "v1.60.0 · The People page lists the newest videos and articles from its channels and blogs, collected daily from their public feeds.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-26",
-      "text": "v1.59.0 · New People page in the blog: Salesforce people and channels, grouped by videos, blogs and open source, with their own links.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
@@ -381,6 +381,22 @@
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-M-Kfh2ugvpF5ZuEtrqCbw"
     },
     {
+      "date": "2026-12-26",
+      "text": "أشكال الـ Flowchart: 5 أشكال بس | شرح بالعربي في 40 ثانية",
+      "url": "https://www.youtube.com/watch?v=4hyELKjgvl0",
+      "source": "Code With Sally",
+      "kind": "video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmywptYXafX9aeck94wMj5w"
+    },
+    {
+      "date": "2026-12-26",
+      "text": "Flowchart Symbols Explained: 5 Shapes in 40 Seconds",
+      "url": "https://www.youtube.com/watch?v=Ktcj3IWDeLw",
+      "source": "Code With Sally",
+      "kind": "video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmywptYXafX9aeck94wMj5w"
+    },
+    {
       "date": "2026-12-25",
       "text": "Salesforce Admins: SOAP login() Now Needs Use Any API Auth",
       "url": "https://www.youtube.com/shorts/aSpOsfoLMa4",
@@ -389,12 +405,52 @@
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-M-Kfh2ugvpF5ZuEtrqCbw"
     },
     {
+      "date": "2026-12-25",
+      "text": "Salesforce Flow Maps vs Collection Filters: I Tested the Spring '27 Update",
+      "url": "https://www.youtube.com/watch?v=LEWmgVMbT0I",
+      "source": "Salesforce Break",
+      "kind": "video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiAtLu2wQuejhOiAePxM2sw"
+    },
+    {
       "date": "2026-12-23",
       "text": "Geminiforce Explained: How the Salesforce + Google Gemini Integration Actually Works",
       "url": "https://www.youtube.com/watch?v=4jghzzLIhMU",
       "source": "Apex Hours",
       "kind": "video",
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UChTdRj6YfwqhR_WEFepkcJw"
+    },
+    {
+      "date": "2026-12-23",
+      "text": "Leaders' Lab EP-01 Q&A #salesforce #leaderslab",
+      "url": "https://www.youtube.com/shorts/am9NSqmlkbk",
+      "source": "SFDC Girl",
+      "kind": "video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC93ur3FHMnzTObfckP9ketw"
+    },
+    {
+      "date": "2026-12-22",
+      "text": "Choosing Between Personal Agents vs. Enterprise Angents | AIforce in Action",
+      "url": "https://www.youtube.com/watch?v=gfMRoawteiQ",
+      "source": "Salesforce Architects",
+      "kind": "video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9OaSDoddWJ7Zwu83nANsCA"
+    },
+    {
+      "date": "2026-12-22",
+      "text": "Claude Joined Our Dev Team: AI in the Salesforce Pipeline | Leaders' Lab EP 01 ft. Mia Pacey",
+      "url": "https://www.youtube.com/watch?v=LUDoLEnukQw",
+      "source": "SFDC Girl",
+      "kind": "video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC93ur3FHMnzTObfckP9ketw"
+    },
+    {
+      "date": "2026-12-21",
+      "text": "How to Control What AI Agents Can Access in Salesforce: Agent Identity and Scope | AIforce in Action",
+      "url": "https://www.youtube.com/watch?v=olHexmwAyQg",
+      "source": "Salesforce Admins",
+      "kind": "video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJZ40ShB_oLStzaYT4m9WWQ"
     },
     {
       "date": "2026-12-19",
@@ -411,22 +467,6 @@
       "source": "Salesforce Developers",
       "kind": "video",
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKORm8sxh3cheBpqs0akkhg"
-    },
-    {
-      "date": "2026-12-16",
-      "text": "Bring Math and Logic to HXL Widgets with Salesforce Formulas | AIforce in Action",
-      "url": "https://www.youtube.com/watch?v=o1Y3T67GSUo",
-      "source": "Salesforce Developers",
-      "kind": "video",
-      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKORm8sxh3cheBpqs0akkhg"
-    },
-    {
-      "date": "2026-11-25",
-      "text": "Five Years In Open Source",
-      "url": "https://www.jamessimone.net/blog/joys-of-apex/five-years-in-open-source/",
-      "source": "James Simone",
-      "kind": "article",
-      "feed": "https://www.jamessimone.net/rss.xml"
     }
   ]
 }
