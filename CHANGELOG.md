@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.58.0 — 2026-12-26
+
+- The code window on the home page shows Quote to Approval 0.2.0: the current files, the new review classes, coverage from the latest test run and a preview that follows the new panel.
+
 ## 1.57.0 — 2026-12-26
 
 - Quote to Approval 0.2.0 on its page: the new approval panel in the demo, a resend step for failed ERP sends, and figures from the latest test run.

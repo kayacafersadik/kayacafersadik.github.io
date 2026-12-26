@@ -6,8 +6,8 @@ const FILES=[
 A sample project: a discount needs approval, the approved quote goes to the ERP.
 Made-up data. Nothing here runs against a real org.`},
 {dir:'classes',name:'QuoteApprovalService.cls',code:`/**
- * @description Approves a quote for a permitted user and publishes the
- *              event.
+ * @description Approves a quote and resends a failed one. The trigger
+ *              publishes the approval event.
  * @author      Cafer Sadık Kaya
  * @date        2026-12-25
  */
@@ -22,33 +22,191 @@ public with sharing class QuoteApprovalService {
         } catch (DmlException e) {
             throw new AuraHandledException('The quote could not be approved.');
         }
-        // The ERP is told through an event, so the user does not wait.
-        Database.SaveResult result = EventBus.publish(
-            new Quote_Approved__e(Quote_Id__c = quoteId)
-        );
-        if (!result.isSuccess()) {
-            throw new AuraHandledException('Approval was not published.');
+    }
+
+    /** Sends a quote to the ERP again after every attempt failed. */
+    @AuraEnabled
+    public static void retry(Id quoteId) {
+        if (!FeatureManagement.checkPermission('Approve_Quotes')) {
+            throw new AuraHandledException('You cannot resend quotes.');
         }
+        // Record access first; the status fields are read in system mode.
+        QuoteSelector.forReview(quoteId);
+        Quote q = QuoteSelector.tracking(quoteId);
+        if (q.Status != QuoteDomain.STATUS_APPROVED || q.ERP_Status__c != 'Failed') {
+            throw new AuraHandledException('There is nothing to resend.');
+        }
+        update as system new Quote(Id = quoteId, ERP_Status__c = 'Pending');
+        QuoteBulkHandler.publish(new List<Quote>{ q });
+    }
+}`},
+{dir:'classes',name:'QuoteReviewController.cls',code:`/**
+ * @description Everything the review panel shows about one quote.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-26
+ */
+public with sharing class QuoteReviewController {
+    private static final Set<String> CLOSED = new Set<String>{
+        'Approved', 'Rejected', 'Denied', 'Accepted'
+    };
+
+    public class Step {
+        @AuraEnabled public String label;
+        @AuraEnabled public String state;
+        @AuraEnabled public String words;
+        Step(String label, String state, String words) {
+            this.label = label;
+            this.state = state;
+            this.words = words;
+        }
+    }
+
+    public class Review {
+        @AuraEnabled public String quoteNumber;
+        @AuraEnabled public String accountName;
+        @AuraEnabled public String email;
+        @AuraEnabled public Decimal total;
+        @AuraEnabled public Decimal discount;
+        @AuraEnabled public Decimal discountLimit;
+        @AuraEnabled public Boolean overLimit;
+        @AuraEnabled public Boolean canApprove;
+        @AuraEnabled public Boolean canSend;
+        @AuraEnabled public Boolean canRetry;
+        @AuraEnabled public Boolean sending;
+        @AuraEnabled public Boolean failed;
+        @AuraEnabled public String errorMessage;
+        @AuraEnabled public Id errorLogId;
+        @AuraEnabled public List<Step> steps;
+    }
+
+    @AuraEnabled(cacheable=true)
+    public static Review getReview(Id quoteId) {
+        Quote q = QuoteSelector.forReview(quoteId);
+        Quote sent = QuoteSelector.tracking(quoteId);
+        Boolean approver = FeatureManagement.checkPermission('Approve_Quotes');
+        Boolean approved = q.Status == QuoteDomain.STATUS_APPROVED;
+
+        Review view = new Review();
+        view.quoteNumber = q.QuoteNumber;
+        view.accountName = q.Opportunity?.Account?.Name;
+        view.email = q.Email;
+        view.total = q.GrandTotal;
+        view.discount = q.Discount ?? 0;
+        view.discountLimit = QuoteConfig.discountLimit();
+        view.overLimit = view.discount > view.discountLimit;
+        view.canApprove = approver && !CLOSED.contains(q.Status);
+        view.canSend = approver && approved;
+        view.failed = approved && sent.ERP_Status__c == 'Failed';
+        view.sending = approved && sent.ERP_Status__c == 'Pending';
+        view.canRetry = approver && view.failed;
+        if (view.failed && approver) {
+            for (Error_Log__c log : ErrorLogSelector.latest(quoteId)) {
+                view.errorLogId = log.Id;
+                view.errorMessage = log.Message__c;
+            }
+        }
+        view.steps = steps(q.Status, sent);
+        return view;
+    }
+
+    @TestVisible
+    private static List<Step> steps(String status, Quote sent) {
+        Boolean rejected = status == 'Rejected' || status == 'Denied';
+        Boolean approved = status == QuoteDomain.STATUS_APPROVED;
+        Step approval = rejected
+            ? new Step('Approval', 'stopped', 'rejected')
+            : approved
+                ? new Step('Approval', 'done', 'approved')
+                : new Step('Approval', 'current', 'waiting for review');
+        Step erp = new Step('Sent to ERP', 'waiting', 'not started');
+        if (approved && sent.ERP_Status__c == 'Sent') {
+            erp = new Step('Sent to ERP', 'done', 'sent');
+        } else if (approved && sent.ERP_Status__c == 'Failed') {
+            erp = new Step('Sent to ERP', 'stopped', 'failed');
+        } else if (approved && sent.ERP_Status__c == 'Pending') {
+            erp = new Step('Sent to ERP', 'current', 'sending');
+        }
+        Step email = sent.PDF_Emailed_On__c == null
+            ? new Step('Emailed', 'waiting', 'not sent')
+            : new Step('Emailed', 'done', 'sent');
+        return new List<Step>{
+            new Step('Prepared', 'done', 'done'), approval, erp, email
+        };
     }
 }`},
 {dir:'classes',name:'QuoteBulkHandler.cls',code:`/**
- * @description Bulk safe: one query and one update for any batch size.
+ * @description Bulk safe: the same number of queries for any batch size.
  * @author      Cafer Sadık Kaya
  * @date        2026-12-25
  */
 public with sharing class QuoteBulkHandler {
-    public static void flagLargeDiscounts(List<Quote> quotes) {
-        Set<Id> oppIds = QuoteDomain.opportunitiesOverLimit(
-            quotes, QuoteConfig.discountLimit()
-        );
-        if (oppIds.isEmpty()) {
+    /** Blocks approval without the permission, on the button or by edit. */
+    public static void guardApproval(
+        List<Quote> quotes, Map<Id, SObject> oldById
+    ) {
+        List<Quote> approved = QuoteDomain.newlyApproved(quotes, oldById);
+        if (approved.isEmpty()) {
             return;
         }
-        List<Opportunity> opps = OpportunitySelector.byIds(oppIds);
-        for (Opportunity opp : opps) {
-            opp.Description = 'Discount review needed';
+        Boolean allowed = FeatureManagement.checkPermission('Approve_Quotes');
+        for (Quote q : approved) {
+            if (allowed) {
+                q.ERP_Status__c = 'Pending';
+            } else {
+                q.addError('You cannot approve quotes.');
+            }
         }
-        update as user opps;
+    }
+
+    /** The ERP is told through an event, so the user does not wait. */
+    public static void publishApproved(
+        List<Quote> quotes, Map<Id, SObject> oldById
+    ) {
+        publish(QuoteDomain.newlyApproved(quotes, oldById));
+    }
+
+    public static void publish(List<Quote> quotes) {
+        List<Quote_Approved__e> events = new List<Quote_Approved__e>();
+        for (Quote q : quotes) {
+            events.add(new Quote_Approved__e(Quote_Id__c = q.Id));
+        }
+        if (events.isEmpty()) {
+            return;
+        }
+        for (Database.SaveResult result : EventBus.publish(events)) {
+            if (!result.isSuccess()) {
+                ErrorLogger.error(
+                    'QuoteApproved', result.getErrors()[0].getMessage(), null, 0
+                );
+            }
+        }
+    }
+
+    /**
+     * Sets or clears the flag on each affected opportunity, from all of its
+     * quotes. The flag is derived, so it is written in system mode.
+     */
+    public static void reviewDiscounts(List<Quote> quotes) {
+        Set<Id> opportunityIds = new Set<Id>();
+        for (Quote q : quotes) {
+            opportunityIds.add(q.OpportunityId);
+        }
+        opportunityIds.remove(null);
+        if (opportunityIds.isEmpty()) {
+            return;
+        }
+        Set<Id> overLimit = QuoteSelector.opportunitiesOverDiscount(
+            opportunityIds, QuoteConfig.discountLimit()
+        );
+        List<Opportunity> changed = new List<Opportunity>();
+        for (Opportunity opp : OpportunitySelector.byIds(opportunityIds)) {
+            Boolean needed = overLimit.contains(opp.Id);
+            if (opp.Discount_Review_Needed__c != needed) {
+                opp.Discount_Review_Needed__c = needed;
+                changed.add(opp);
+            }
+        }
+        update as system changed;
     }
 }`},
 {dir:'classes',name:'QuoteDomain.cls',code:`/**
@@ -57,25 +215,30 @@ public with sharing class QuoteBulkHandler {
  * @date        2026-12-25
  */
 public with sharing class QuoteDomain {
-    public static Set<Id> opportunitiesOverLimit(
-        List<Quote> quotes, Decimal limitPercent
+    public static final String STATUS_APPROVED = 'Approved';
+
+    /** Quotes that become Approved in this change, by any route. */
+    public static List<Quote> newlyApproved(
+        List<Quote> quotes, Map<Id, SObject> oldById
     ) {
-        Set<Id> opportunityIds = new Set<Id>();
+        List<Quote> approved = new List<Quote>();
         for (Quote q : quotes) {
-            // Empty until the quote has lines with a discount.
-            if (q.Discount != null && q.Discount > limitPercent) {
-                opportunityIds.add(q.OpportunityId);
+            Quote before = (Quote) oldById?.get(q.Id);
+            if (q.Status == STATUS_APPROVED && before?.Status != STATUS_APPROVED) {
+                approved.add(q);
             }
         }
-        return opportunityIds;
+        return approved;
     }
 
+    /** Quotes whose discount is new or different. */
     public static List<Quote> withChangedDiscount(
         List<Quote> quotes, Map<Id, SObject> oldById
     ) {
         List<Quote> changed = new List<Quote>();
         for (Quote q : quotes) {
-            if (q.Discount != ((Quote) oldById.get(q.Id)).Discount) {
+            Quote before = (Quote) oldById?.get(q.Id);
+            if (q.Discount != before?.Discount) {
                 changed.add(q);
             }
         }
@@ -93,6 +256,39 @@ public inherited sharing class QuoteSelector {
     public static Quote forSync(Id quoteId) {
         return [
             SELECT Id, QuoteNumber, GrandTotal
+            FROM Quote WHERE Id = :quoteId
+            WITH SYSTEM_MODE
+        ];
+    }
+
+    public static Set<Id> opportunitiesOverDiscount(
+        Set<Id> opportunityIds, Decimal limitPercent
+    ) {
+        Set<Id> found = new Set<Id>();
+        for (Quote q : [
+            SELECT OpportunityId FROM Quote
+            WHERE OpportunityId IN :opportunityIds AND Discount > :limitPercent
+            WITH SYSTEM_MODE
+        ]) {
+            found.add(q.OpportunityId);
+        }
+        return found;
+    }
+
+    /** What the reviewer may see of the quote. */
+    public static Quote forReview(Id quoteId) {
+        return [
+            SELECT Id, QuoteNumber, Name, Status, GrandTotal, Discount, Email,
+                Opportunity.Account.Name
+            FROM Quote WHERE Id = :quoteId
+            WITH USER_MODE
+        ];
+    }
+
+    /** Fields the automation writes. Call only after a user mode read. */
+    public static Quote tracking(Id quoteId) {
+        return [
+            SELECT Id, Status, ERP_Status__c, PDF_Emailed_On__c
             FROM Quote WHERE Id = :quoteId
             WITH SYSTEM_MODE
         ];
@@ -132,9 +328,26 @@ public inherited sharing class QuoteSelector {
 public inherited sharing class OpportunitySelector {
     public static List<Opportunity> byIds(Set<Id> opportunityIds) {
         return [
-            SELECT Id, Description FROM Opportunity
+            SELECT Id, Discount_Review_Needed__c FROM Opportunity
             WHERE Id IN :opportunityIds
-            WITH USER_MODE
+            WITH SYSTEM_MODE
+        ];
+    }
+}`},
+{dir:'classes',name:'ErrorLogSelector.cls',code:`/**
+ * @description Error log queries. System mode: the caller checks access to
+ *              the quote and the permission first.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-26
+ */
+public inherited sharing class ErrorLogSelector {
+    public static List<Error_Log__c> latest(Id quoteId) {
+        return [
+            SELECT Id, Message__c FROM Error_Log__c
+            WHERE Quote__c = :quoteId
+            WITH SYSTEM_MODE
+            ORDER BY CreatedDate DESC
+            LIMIT 1
         ];
     }
 }`},
@@ -275,6 +488,7 @@ public without sharing class ErpQuoteJob
         }
         try {
             ErpQuoteService.send(quoteIds[0]);
+            ErpStatus.record(quoteIds[0], 'Sent');
         } catch (Exception e) {
             if (attempt < QuoteConfig.maxAttempts()) {
                 // Minutes; the platform allows ten at most.
@@ -313,6 +527,7 @@ public without sharing class ErpFailureLog {
      */
     public static void report(Id quoteId, String message, Integer attempts) {
         ErrorLogger.error('ErpQuoteJob', message, quoteId, attempts);
+        ErpStatus.record(quoteId, 'Failed');
         // A failed alert must not stop the quotes still waiting.
         try {
             alertApprovers(quoteId, attempts);
@@ -345,6 +560,27 @@ public without sharing class ErpFailureLog {
         alert.setTargetId(quoteId);
         alert.send(approvers);
         notified.addAll(approvers);
+    }
+}`},
+{dir:'classes',name:'ErpStatus.cls',code:`/**
+ * @description Records on the quote how the ERP send went. System mode: the
+ *              caller may be the Automated Process user.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-26
+ */
+public without sharing class ErpStatus {
+    public static void record(Id quoteId, String status) {
+        // Partial success: a status that cannot be saved must not stop
+        // the quotes still waiting.
+        Database.SaveResult saved = Database.update(
+            new Quote(Id = quoteId, ERP_Status__c = status),
+            false, AccessLevel.SYSTEM_MODE
+        );
+        if (!saved.isSuccess()) {
+            ErrorLogger.error(
+                'ErpStatus', saved.getErrors()[0].getMessage(), quoteId, 0
+            );
+        }
     }
 }`},
 {dir:'classes',name:'ErpQuoteFinalizer.cls',code:`/**
@@ -483,7 +719,7 @@ private class ErpQuoteServiceTest {
 
     @IsTest
     static void givesUpAfterTheThirdAttempt() {
-        TestDataFactory.makeApprover();
+        User approver = TestDataFactory.approver();
         Id quoteId = [SELECT Id FROM Quote].Id;
         Test.setMock(HttpCalloutMock.class, new Mock(500));
         Test.startTest();
@@ -497,7 +733,7 @@ private class ErpQuoteServiceTest {
         Assert.areEqual(quoteId, log.Quote__c);
         Assert.areEqual('ERP answered 500', log.Message__c);
         Assert.areEqual(3, log.Attempts__c);
-        Assert.isTrue(ErpFailureLog.notified.contains(UserInfo.getUserId()));
+        Assert.isTrue(ErpFailureLog.notified.contains(approver.Id));
     }
 
     @IsTest
@@ -517,24 +753,25 @@ private class ErpQuoteServiceTest {
     @IsTest
     static void refusesApprovalWithoutThePermission() {
         Id quoteId = [SELECT Id FROM Quote].Id;
-        try {
-            QuoteApprovalService.approve(quoteId);
-            Assert.fail('Expected a refusal');
-        } catch (AuraHandledException e) {
-            Assert.areNotEqual(
-                'Approved', [SELECT Status FROM Quote].Status
-            );
+        System.runAs(TestDataFactory.user()) {
+            try {
+                QuoteApprovalService.approve(quoteId);
+                Assert.fail('Expected a refusal');
+            } catch (AuraHandledException e) {
+                Assert.areNotEqual(
+                    'Approved', [SELECT Status FROM Quote].Status
+                );
+            }
         }
     }
 
     @IsTest
     static void approvesAndTellsTheErp() {
-        TestDataFactory.makeApprover();
+        User approver = TestDataFactory.approver();
         Id quoteId = [SELECT Id FROM Quote].Id;
         Test.setMock(HttpCalloutMock.class, new Mock(201));
         Test.startTest();
-        // A fresh context sees the permission assigned above.
-        System.runAs(new User(Id = UserInfo.getUserId())) {
+        System.runAs(approver) {
             QuoteApprovalService.approve(quoteId);
         }
         Test.stopTest();
@@ -599,7 +836,7 @@ public with sharing class QuotePdfService {
             String fileName = 'Quote-' + q.QuoteNumber + '.pdf';
             // Render before any DML: rendering counts as a callout.
             Blob pdf = render(quoteId);
-            insert new ContentVersion(
+            insert as user new ContentVersion(
                 Title = fileName,
                 PathOnClient = fileName,
                 VersionData = pdf,
@@ -614,6 +851,9 @@ public with sharing class QuotePdfService {
             email.setPlainTextBody('Please find your quote attached.');
             email.setFileAttachments(new List<Messaging.EmailFileAttachment>{ file });
             Messaging.sendEmail(new List<Messaging.SingleEmailMessage>{ email });
+            update as system new Quote(
+                Id = quoteId, PDF_Emailed_On__c = System.now()
+            );
         } catch (Exception e) {
             throw new AuraHandledException('The quote could not be sent.');
         }
@@ -643,9 +883,9 @@ private class QuotePdfServiceTest {
 
     @IsTest
     static void savesTheFileAndEmailsIt() {
-        TestDataFactory.makeApprover();
+        User approver = TestDataFactory.approver();
         Id quoteId = prepare('Approved', 'buyer@example.com');
-        System.runAs(new User(Id = UserInfo.getUserId())) {
+        System.runAs(approver) {
             Test.startTest();
             QuotePdfService.sendToCustomer(quoteId);
             Assert.areEqual(1, Limits.getEmailInvocations());
@@ -659,31 +899,38 @@ private class QuotePdfServiceTest {
 
     @IsTest
     static void refusesADraft() {
-        TestDataFactory.makeApprover();
-        assertRefused(prepare('Draft', 'buyer@example.com'));
+        assertRefused(
+            TestDataFactory.approver(), prepare('Draft', 'buyer@example.com')
+        );
     }
 
     @IsTest
     static void refusesWithoutAnAddress() {
-        TestDataFactory.makeApprover();
-        assertRefused(prepare('Approved', null));
+        assertRefused(
+            TestDataFactory.approver(), prepare('Approved', null)
+        );
     }
 
     @IsTest
     static void refusesWithoutThePermission() {
-        assertRefused(prepare('Approved', 'buyer@example.com'));
+        assertRefused(
+            TestDataFactory.user(), prepare('Approved', 'buyer@example.com')
+        );
     }
 
     static Id prepare(String status, String email) {
         Quote q = [SELECT Id FROM Quote];
         q.Status = status;
         q.Email = email;
+        // Set up the state without the approval guard.
+        TriggerHandler.bypass('QuoteTriggerHandler');
         update q;
+        TriggerHandler.clearBypass('QuoteTriggerHandler');
         return q.Id;
     }
 
-    static void assertRefused(Id quoteId) {
-        System.runAs(new User(Id = UserInfo.getUserId())) {
+    static void assertRefused(User who, Id quoteId) {
+        System.runAs(who) {
             try {
                 QuotePdfService.sendToCustomer(quoteId);
                 Assert.fail('Expected a refusal');
@@ -704,15 +951,15 @@ private class QuotePdfServiceTest {
 @IsTest
 private class QuoteDomainTest {
     @IsTest
-    static void picksOnlyDiscountsOverTheLimit() {
-        Id oppId = TestDataFactory.opportunity().Id;
-        Quote empty = new Quote(OpportunityId = oppId);
-
-        Set<Id> found = QuoteDomain.opportunitiesOverLimit(
-            new List<Quote>{ empty }, 15
+    static void countsAQuoteAsApprovedOnlyWhenItChanges() {
+        Quote open = new Quote(Status = 'Draft');
+        Quote done = new Quote(Status = 'Approved');
+        Assert.areEqual(
+            1, QuoteDomain.newlyApproved(new List<Quote>{ done }, null).size()
         );
-
-        Assert.isTrue(found.isEmpty(), 'No discount, nothing to review');
+        Assert.isTrue(
+            QuoteDomain.newlyApproved(new List<Quote>{ open }, null).isEmpty()
+        );
     }
 
     @IsTest
@@ -731,6 +978,125 @@ private class QuoteDomainTest {
 
         Assert.areEqual(20, QuoteConfig.discountLimit());
         Assert.areEqual(5, QuoteConfig.maxAttempts());
+    }
+}`},
+{dir:'classes',name:'QuoteReviewControllerTest.cls',code:`/**
+ * @description Tests for the review panel, the approval guard and resending.
+ * @author      Cafer Sadık Kaya
+ * @date        2026-12-26
+ */
+@IsTest
+private class QuoteReviewControllerTest {
+    @TestSetup
+    static void data() {
+        TestDataFactory.quotes(TestDataFactory.opportunity().Id, 1);
+    }
+
+    @IsTest
+    static void blocksAnApprovalByDirectEditWithoutThePermission() {
+        Id quoteId = [SELECT Id FROM Quote].Id;
+        System.runAs(TestDataFactory.user()) {
+            Database.SaveResult result = Database.update(
+                new Quote(Id = quoteId, Status = 'Approved'),
+                false, AccessLevel.SYSTEM_MODE
+            );
+            Assert.isFalse(result.isSuccess(), 'The edit must be refused');
+            Assert.areEqual(
+                'You cannot approve quotes.', result.getErrors()[0].getMessage()
+            );
+        }
+    }
+
+    @IsTest
+    static void tellsTheErpAboutAnApprovalByDirectEdit() {
+        User approver = TestDataFactory.approver();
+        Id quoteId = [SELECT Id FROM Quote].Id;
+        System.runAs(approver) {
+            update as system new Quote(Id = quoteId, Status = 'Approved');
+        }
+        Assert.areEqual('Pending', QuoteSelector.tracking(quoteId).ERP_Status__c);
+    }
+
+    @IsTest
+    static void offersApprovalOnlyToAnApproverOfAnOpenQuote() {
+        User approver = TestDataFactory.approver();
+        Id quoteId = [SELECT Id FROM Quote].Id;
+        System.runAs(approver) {
+            Assert.isTrue(QuoteReviewController.getReview(quoteId).canApprove);
+        }
+        update as system new Quote(Id = quoteId, Status = 'Denied');
+        System.runAs(approver) {
+            Assert.isFalse(QuoteReviewController.getReview(quoteId).canApprove);
+        }
+    }
+
+    @IsTest
+    static void showsTheFailureAndResends() {
+        User approver = TestDataFactory.approver();
+        Id quoteId = [SELECT Id FROM Quote].Id;
+        approveWithoutSending(quoteId);
+        ErpFailureLog.report(quoteId, 'ERP answered 500', 3);
+
+        System.runAs(approver) {
+            QuoteReviewController.Review view =
+                QuoteReviewController.getReview(quoteId);
+            Assert.isTrue(view.canRetry);
+            Assert.areEqual('ERP answered 500', view.errorMessage);
+            Assert.areEqual('stopped', view.steps[2].state);
+
+            QuoteApprovalService.retry(quoteId);
+        }
+        Assert.areEqual('Pending', QuoteSelector.tracking(quoteId).ERP_Status__c);
+    }
+
+    @IsTest
+    static void refusesToResendWhenNothingFailed() {
+        User approver = TestDataFactory.approver();
+        Id quoteId = [SELECT Id FROM Quote].Id;
+        System.runAs(approver) {
+            try {
+                QuoteApprovalService.retry(quoteId);
+                Assert.fail('Expected a refusal');
+            } catch (AuraHandledException e) {
+                Assert.isNotNull(e);
+            }
+        }
+    }
+
+    @IsTest
+    static void marksTheErpStepByWhatHappened() {
+        Assert.areEqual(
+            'done',
+            QuoteReviewController.steps(
+                'Approved', new Quote(ERP_Status__c = 'Sent')
+            )[2].state
+        );
+        Assert.areEqual(
+            'waiting',
+            QuoteReviewController.steps('Draft', new Quote())[2].state
+        );
+    }
+
+    @IsTest
+    static void clearsTheFlagWhenTheDiscountedQuoteGoes() {
+        Id quoteId = [SELECT Id FROM Quote].Id;
+        TestDataFactory.discountedLine(quoteId, 20);
+        Assert.isTrue(flag(), 'Over the limit');
+        delete as system new Quote(Id = quoteId);
+        Assert.isFalse(flag(), 'No quote is over the limit any more');
+    }
+
+    static Boolean flag() {
+        return [
+            SELECT Discount_Review_Needed__c FROM Opportunity
+            WITH SYSTEM_MODE
+        ].Discount_Review_Needed__c;
+    }
+
+    static void approveWithoutSending(Id quoteId) {
+        TriggerHandler.bypass('QuoteTriggerHandler');
+        update as system new Quote(Id = quoteId, Status = 'Approved');
+        TriggerHandler.clearBypass('QuoteTriggerHandler');
     }
 }`},
 {dir:'classes',name:'TestDataFactory.cls',code:`/**
@@ -782,17 +1148,40 @@ public class TestDataFactory {
         return person;
     }
 
-    public static void makeApprover() {
+    /**
+     * A new user with the running user's profile and no permission sets, so
+     * tests do not depend on what is assigned in the org.
+     */
+    public static User user() {
+        String unique = UserInfo.getOrganizationId() +
+            System.currentTimeMillis() + '' + Crypto.getRandomInteger();
+        User person = new User(
+            LastName = 'Test user', Alias = 'tuser',
+            Email = 'test.user@example.com',
+            Username = unique + '@example.com',
+            ProfileId = UserInfo.getProfileId(),
+            TimeZoneSidKey = 'GMT', LocaleSidKey = 'en_US',
+            LanguageLocaleKey = 'en_US', EmailEncodingKey = 'UTF-8'
+        );
+        // Setup objects and records cannot mix without runAs.
+        System.runAs(new User(Id = UserInfo.getUserId())) {
+            insert person;
+        }
+        return person;
+    }
+
+    /** A new user who may approve quotes. */
+    public static User approver() {
+        User person = user();
         Id permissionSet = [
             SELECT Id FROM PermissionSet WHERE Name = 'Quote_Approver'
         ].Id;
-        // Setup objects and records cannot mix without runAs.
         System.runAs(new User(Id = UserInfo.getUserId())) {
             insert new PermissionSetAssignment(
-                AssigneeId = UserInfo.getUserId(),
-                PermissionSetId = permissionSet
+                AssigneeId = person.Id, PermissionSetId = permissionSet
             );
         }
+        return person;
     }
 }`},
 {dir:'classes',name:'QuotePortalControllerTest.cls',code:`/**
@@ -809,7 +1198,9 @@ private class QuotePortalControllerTest {
         List<Quote> quotes = TestDataFactory.quotes(opp.Id, 2);
         quotes[0].ContactId = customer.Id;
         quotes[0].Status = 'Approved';
+        TriggerHandler.bypass('QuoteTriggerHandler');
         update quotes;
+        TriggerHandler.clearBypass('QuoteTriggerHandler');
     }
 
     @IsTest
@@ -893,6 +1284,9 @@ public virtual class TriggerHandler {
             when AFTER_UPDATE {
                 afterUpdate();
             }
+            when AFTER_DELETE {
+                afterDelete();
+            }
         }
     }
 
@@ -904,25 +1298,46 @@ public virtual class TriggerHandler {
     }
     protected virtual void afterUpdate() {
     }
+    protected virtual void afterDelete() {
+    }
 }`},
 {dir:'classes',name:'QuoteTriggerHandler.cls',code:`/**
- * @description Says what happens on Quote changes. The work itself is in the
- *              bulk handler.
+ * @description Says what happens on Quote changes. Approval is guarded here,
+ *              so an inline edit follows the same rules as the button.
  * @author      Cafer Sadık Kaya
  * @date        2026-12-25
  */
 public with sharing class QuoteTriggerHandler extends TriggerHandler {
+    protected override void beforeInsert() {
+        QuoteBulkHandler.guardApproval((List<Quote>) Trigger.new, null);
+    }
+
+    protected override void beforeUpdate() {
+        QuoteBulkHandler.guardApproval(
+            (List<Quote>) Trigger.new, Trigger.oldMap
+        );
+    }
+
     protected override void afterInsert() {
-        QuoteBulkHandler.flagLargeDiscounts((List<Quote>) Trigger.new);
+        QuoteBulkHandler.publishApproved((List<Quote>) Trigger.new, null);
+        QuoteBulkHandler.reviewDiscounts(
+            QuoteDomain.withChangedDiscount((List<Quote>) Trigger.new, null)
+        );
     }
 
     protected override void afterUpdate() {
-        // Only quotes whose discount just changed.
-        QuoteBulkHandler.flagLargeDiscounts(
+        QuoteBulkHandler.publishApproved(
+            (List<Quote>) Trigger.new, Trigger.oldMap
+        );
+        QuoteBulkHandler.reviewDiscounts(
             QuoteDomain.withChangedDiscount(
                 (List<Quote>) Trigger.new, Trigger.oldMap
             )
         );
+    }
+
+    protected override void afterDelete() {
+        QuoteBulkHandler.reviewDiscounts((List<Quote>) Trigger.old);
     }
 }`},
 {dir:'classes',name:'QuoteApprovedTriggerHandler.cls',code:`/**
@@ -951,23 +1366,26 @@ private class TriggerHandlerTest {
     @IsTest
     static void skipsABypassedHandler() {
         TriggerHandler.bypass('QuoteTriggerHandler');
-        Assert.isNull(descriptionAfterDiscount(20), 'Bypassed');
+        Assert.isFalse(flagAfterDiscount(20), 'Bypassed');
         TriggerHandler.clearBypass('QuoteTriggerHandler');
-        Assert.areEqual('Discount review needed', descriptionAfterDiscount(20));
+        Assert.isTrue(flagAfterDiscount(20), '20% needs a review');
     }
 
     @IsTest
     static void flagsOnlyADiscountOverTheLimit() {
-        Assert.isNull(descriptionAfterDiscount(10), '10% is within the limit');
-        Assert.areEqual('Discount review needed', descriptionAfterDiscount(20));
+        Assert.isFalse(flagAfterDiscount(10), '10% is within the limit');
+        Assert.isTrue(flagAfterDiscount(20), '20% needs a review');
     }
 
-    static String descriptionAfterDiscount(Decimal percent) {
+    static Boolean flagAfterDiscount(Decimal percent) {
         Opportunity opp = TestDataFactory.opportunity();
         Quote q = TestDataFactory.quotes(opp.Id, 1)[0];
         TestDataFactory.discountedLine(q.Id, percent);
-        return [SELECT Description FROM Opportunity WHERE Id = :opp.Id]
-            .Description;
+        return [
+            SELECT Discount_Review_Needed__c FROM Opportunity
+            WHERE Id = :opp.Id
+            WITH SYSTEM_MODE
+        ].Discount_Review_Needed__c;
     }
 }`},
 {dir:'classes',name:'QuoteStatusAction.cls',code:`/**
@@ -1012,7 +1430,9 @@ public with sharing class QuoteStatusAction {
  * @author      Cafer Sadık Kaya
  * @date        2026-12-25
  */
-trigger QuoteTrigger on Quote (after insert, after update) {
+trigger QuoteTrigger on Quote (
+    before insert, before update, after insert, after update, after delete
+) {
     new QuoteTriggerHandler().run();
 }`},
 {dir:'triggers',name:'QuoteApprovedTrigger.trigger',code:`/**
@@ -1175,7 +1595,7 @@ export default class QuoteTimeline extends LightningElement {
         return (this.steps || []).map((step) => ({
             ...step,
             css: 'step ' + step.state,
-            words: WORDS[step.state]
+            words: step.words ?? WORDS[step.state]
         }));
     }
 }`},
@@ -1218,92 +1638,167 @@ ol {
     <isExposed>false</isExposed>
 </LightningComponentBundle>`},
 {dir:'lwc/reviewWorkspace',name:'reviewWorkspace.js',code:`/**
- * @description Record page component: approve a quote and email its PDF.
+ * @description Record page component: review a quote, approve it, follow it
+ *              to the ERP and email its PDF.
  * @author      Cafer Sadık Kaya
  * @date        2026-12-25
  */
 import { LightningElement, api, wire } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
+import LightningConfirm from 'lightning/confirm';
 import { publish, MessageContext } from 'lightning/messageService';
 import {
     getRecord,
-    getFieldValue,
     notifyRecordUpdateAvailable
 } from 'lightning/uiRecordApi';
+import { refreshApex } from '@salesforce/apex';
 import QUOTE_CHANGED from '@salesforce/messageChannel/QuoteChanged__c';
-import STATUS from '@salesforce/schema/Quote.Status';
+import MODIFIED from '@salesforce/schema/Quote.LastModifiedDate';
+import getReview from '@salesforce/apex/QuoteReviewController.getReview';
 import approve from '@salesforce/apex/QuoteApprovalService.approve';
+import retry from '@salesforce/apex/QuoteApprovalService.retry';
 import sendToCustomer from '@salesforce/apex/QuotePdfService.sendToCustomer';
 
 export default class ReviewWorkspace
     extends NavigationMixin(LightningElement) {
     @api recordId;
     busy = false;
+    review = {};
 
     @wire(MessageContext) messageContext;
-    @wire(getRecord, { recordId: '$recordId', fields: [STATUS] })
-    quote;
 
-    get status() {
-        return getFieldValue(this.quote.data, STATUS);
+    @wire(getReview, { quoteId: '$recordId' })
+    wiredReview(result) {
+        this.review = result;
     }
-    get isPending() {
-        return this.status !== 'Approved';
+
+    // An edit on the record page must show in the panel too.
+    @wire(getRecord, { recordId: '$recordId', fields: [MODIFIED] })
+    wiredRecord({ data }) {
+        if (data && this.review.data) {
+            refreshApex(this.review);
+        }
     }
-    get isApproved() {
-        return this.status === 'Approved';
+
+    get view() {
+        return this.review.data;
+    }
+
+    get emailDisabled() {
+        return this.busy || !this.view?.email;
+    }
+
+    get emailHint() {
+        return this.view?.email
+            ? 'Send to ' + this.view.email
+            : 'Add an email address to the quote first';
     }
 
     async handleApprove() {
+        const warning = this.view.overLimit
+            ? \` The discount is over the \${this.view.discountLimit}% limit.\`
+            : '';
+        const confirmed = await LightningConfirm.open({
+            label: 'Approve quote',
+            message:
+                \`Approve quote \${this.view.quoteNumber} and send it to the \` +
+                \`ERP?\${warning}\`
+        });
+        if (confirmed) {
+            await this.run(approve, 'Quote approved', 'Approval failed');
+        }
+    }
+
+    async handleRetry() {
+        await this.run(retry, 'Sending again', 'Could not resend');
+    }
+
+    async handleSend() {
+        const confirmed = await LightningConfirm.open({
+            label: 'Email PDF',
+            message: \`Email the quote PDF to \${this.view.email}?\`
+        });
+        if (confirmed) {
+            await this.run(
+                sendToCustomer, 'PDF saved and emailed', 'Sending failed'
+            );
+        }
+    }
+
+    async run(action, success, failure) {
         this.busy = true;
         try {
-            await approve({ quoteId: this.recordId });
+            await action({ quoteId: this.recordId });
             // Tell the record page its data changed.
             await notifyRecordUpdateAvailable(
                 [{ recordId: this.recordId }]
             );
+            await this.refresh();
             publish(this.messageContext, QUOTE_CHANGED, {
                 recordId: this.recordId
             });
-            this.toast('Quote approved', 'success');
+            this.toast(success, 'success');
         } catch (error) {
-            this.toast(error.body?.message ?? 'Approval failed', 'error');
+            this.toast(error.body?.message ?? failure, 'error');
         } finally {
             this.busy = false;
         }
     }
 
-    async handleSend() {
-        this.busy = true;
-        try {
-            await sendToCustomer({ quoteId: this.recordId });
-            this.toast('PDF saved and emailed', 'success');
-        } catch (error) {
-            this.toast(error.body?.message ?? 'Sending failed', 'error');
-        } finally {
-            this.busy = false;
-        }
+    refresh() {
+        return refreshApex(this.review);
+    }
+
+    openLog() {
+        this[NavigationMixin.Navigate]({
+            type: 'standard__recordPage',
+            attributes: {
+                recordId: this.view.errorLogId,
+                actionName: 'view'
+            }
+        });
     }
 
     toast(title, variant) {
         this.dispatchEvent(new ShowToastEvent({ title, variant }));
     }
-
-    openQuote() {
-        this[NavigationMixin.Navigate]({
-            type: 'standard__recordPage',
-            attributes: { recordId: this.recordId, actionName: 'view' }
-        });
-    }
 }`},
 {dir:'lwc/reviewWorkspace',name:'reviewWorkspace.html',code:`<template>
-    <lightning-card title="Review" icon-name="standard:quotes">
-        <div class="slds-p-around_medium">
-            <template lwc:if={quote.data}>
-                <p>{status}</p>
+    <lightning-card title="Approval" icon-name="standard:quotes">
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={view}>
+                <p class="slds-text-color_weak">
+                    Quote {view.quoteNumber} · {view.accountName}
+                </p>
+                <p class="slds-text-heading_large">
+                    <lightning-formatted-number value={view.total}
+                        format-style="currency"></lightning-formatted-number>
+                </p>
+                <c-quote-timeline steps={view.steps}></c-quote-timeline>
+                <template lwc:if={view.overLimit}>
+                    <p class="note warning" data-id="discount" role="status">
+                        Discount {view.discount}% is over the
+                        {view.discountLimit}% limit.
+                    </p>
+                </template>
+                <template lwc:if={view.failed}>
+                    <div class="note error" data-id="failure" role="alert">
+                        <p>The quote did not reach the ERP.</p>
+                        <p>{view.errorMessage}</p>
+                        <template lwc:if={view.errorLogId}>
+                            <button type="button" class="slds-button"
+                                onclick={openLog}>View error log</button>
+                        </template>
+                    </div>
+                </template>
+                <template lwc:if={view.sending}>
+                    <p class="note" role="status">
+                        Sending to the ERP. A failed send is retried.
+                    </p>
+                </template>
             </template>
-            <template lwc:elseif={quote.error}>
+            <template lwc:elseif={review.error}>
                 <p class="slds-text-color_error">
                     The quote could not be loaded.
                 </p>
@@ -1314,21 +1809,44 @@ export default class ReviewWorkspace
             </template>
         </div>
         <div slot="footer">
-            <template lwc:if={isPending}>
-                <lightning-button variant="brand" label="Approve"
-                    disabled={busy} onclick={handleApprove}>
-                </lightning-button>
+            <template lwc:if={view}>
+                <template lwc:if={view.canApprove}>
+                    <lightning-button variant="brand" label="Approve"
+                        data-id="approve" disabled={busy} onclick={handleApprove}>
+                    </lightning-button>
+                </template>
+                <template lwc:if={view.canRetry}>
+                    <lightning-button variant="brand" label="Send to ERP again"
+                        data-id="retry" disabled={busy} onclick={handleRetry}>
+                    </lightning-button>
+                </template>
+                <template lwc:if={view.canSend}>
+                    <lightning-button label="Email PDF" data-id="email"
+                        class="slds-m-left_x-small" disabled={emailDisabled}
+                        title={emailHint} onclick={handleSend}>
+                    </lightning-button>
+                </template>
+                <template lwc:if={view.sending}>
+                    <lightning-button label="Refresh" class="slds-m-left_x-small"
+                        disabled={busy} onclick={refresh}>
+                    </lightning-button>
+                </template>
             </template>
-            <template lwc:if={isApproved}>
-                <lightning-button variant="brand" label="Email PDF"
-                    disabled={busy} onclick={handleSend}>
-                </lightning-button>
-            </template>
-            <lightning-button label="Open quote" onclick={openQuote}>
-            </lightning-button>
         </div>
     </lightning-card>
 </template>`},
+{dir:'lwc/reviewWorkspace',name:'reviewWorkspace.css',code:`.note {
+    margin: 0 0 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-left: 4px solid var(--slds-g-color-accent-1, #0176d3);
+    background: var(--slds-g-color-surface-container-1, #f3f3f3);
+}
+.warning {
+    border-color: var(--slds-g-color-warning-1, #a86403);
+}
+.error {
+    border-color: var(--slds-g-color-error-1, #ea001e);
+}`},
 {dir:'lwc/reviewWorkspace',name:'reviewWorkspace.js-meta.xml',code:`<?xml version="1.0" encoding="UTF-8"?>
 <LightningComponentBundle
     xmlns="http://soap.sforce.com/2006/04/metadata">
@@ -1350,23 +1868,101 @@ export default class ReviewWorkspace
  */
 import { createElement } from 'lwc';
 import ReviewWorkspace from 'c/reviewWorkspace';
+import getReview from '@salesforce/apex/QuoteReviewController.getReview';
+import approve from '@salesforce/apex/QuoteApprovalService.approve';
+import LightningConfirm from 'lightning/confirm';
+
+jest.mock(
+    '@salesforce/apex/QuoteReviewController.getReview',
+    () => {
+        const { createApexTestWireAdapter } =
+            require('@salesforce/sfdx-lwc-jest');
+        return { default: createApexTestWireAdapter(jest.fn()) };
+    },
+    { virtual: true }
+);
+jest.mock(
+    '@salesforce/apex/QuoteApprovalService.approve',
+    () => ({ default: jest.fn() }),
+    { virtual: true }
+);
+
+const OPEN = {
+    quoteNumber: '00000001',
+    total: 100,
+    discount: 0,
+    discountLimit: 15,
+    overLimit: false,
+    canApprove: true,
+    steps: []
+};
+
+function render(data) {
+    const element = createElement('c-review-workspace', {
+        is: ReviewWorkspace
+    });
+    element.recordId = '0Q0000000000001';
+    document.body.appendChild(element);
+    if (data) {
+        getReview.emit(data);
+    }
+    return element;
+}
+
+const find = (element, id) =>
+    element.shadowRoot.querySelector(\`[data-id="\${id}"]\`);
+const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 describe('c-review-workspace', () => {
     afterEach(() => {
         while (document.body.firstChild) {
             document.body.removeChild(document.body.firstChild);
         }
+        jest.clearAllMocks();
     });
 
     it('shows a spinner while the quote loads', () => {
-        const element = createElement('c-review-workspace', {
-            is: ReviewWorkspace
-        });
-        document.body.appendChild(element);
+        const element = render();
+        expect(
+            element.shadowRoot.querySelector('lightning-spinner')
+        ).not.toBeNull();
+        expect(find(element, 'approve')).toBeNull();
+    });
 
-        const spinner =
-            element.shadowRoot.querySelector('lightning-spinner');
-        expect(spinner).not.toBeNull();
+    it('warns about a discount over the limit', async () => {
+        const element = render({ ...OPEN, discount: 20, overLimit: true });
+        await settle();
+        expect(find(element, 'discount').textContent).toContain('20');
+    });
+
+    it('shows an ERP failure with a way to resend', async () => {
+        const element = render({
+            ...OPEN,
+            canApprove: false,
+            failed: true,
+            canRetry: true,
+            errorMessage: 'ERP answered 500'
+        });
+        await settle();
+        expect(find(element, 'failure').textContent).toContain('500');
+        expect(find(element, 'retry')).not.toBeNull();
+        expect(find(element, 'approve')).toBeNull();
+    });
+
+    it('approves only after the user confirms', async () => {
+        LightningConfirm.open = jest.fn().mockResolvedValue(false);
+        const element = render(OPEN);
+        await settle();
+        find(element, 'approve').click();
+        await settle();
+        expect(approve).not.toHaveBeenCalled();
+
+        LightningConfirm.open.mockResolvedValue(true);
+        find(element, 'approve').click();
+        await settle();
+        expect(approve).toHaveBeenCalledWith({
+            quoteId: '0Q0000000000001'
+        });
     });
 });`},
 {dir:'uiBundles/accountApp/src',name:'AccountList.tsx',code:`// Multi-Framework: React, running on Salesforce.
@@ -1469,6 +2065,10 @@ System.debug(Limits.getQueries());`},
         <apexClass>QuotePdfService</apexClass>
         <enabled>true</enabled>
     </classAccesses>
+    <classAccesses>
+        <apexClass>QuoteReviewController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <pageAccesses>
         <apexPage>QuoteDocument</apexPage>
         <enabled>true</enabled>
@@ -1495,6 +2095,21 @@ System.debug(Limits.getQueries());`},
     <fieldPermissions>
         <editable>false</editable>
         <field>Error_Log__c.Quote__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Quote.ERP_Status__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Quote.PDF_Emailed_On__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Opportunity.Discount_Review_Needed__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <objectPermissions>
@@ -1564,8 +2179,8 @@ return out+esc(text.slice(last))}
 let current=0,typingTimer=0;const codeEl=$('#code-content'),gutter=$('#gutter'),tree=$('#explorer'),view=$('#view'),tabs=$('#file-tab'),shell=$('.terminal-shell');
 const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const press=(cls,text,fn)=>{const b=make('button',cls,text);b.type='button';b.onclick=fn;return b};
-// Per-line coverage from the Apex test run in the dev org on 2026-12-25: [covered, not covered].
-const COVERAGE={"QuoteBulkHandler.cls":[[7,8,9,11,12,14,15,16,18],[]],"ErpQuoteService.cls":[[9,10,11,13,14,15,17,18,19,20,22,23,24],[]],"QuoteApprovalService.cls":[[9,10,11,13,14,19,20,22],[15,16,23]],"ErpQuoteJob.cls":[[12,13,14,17,19,20,22,23,24,25,27,28,29,31,33,35,38,39,40,41],[42]],"QuoteStatusAction.cls":[[19,20,21,22,24,26,27,29,30,31,32,33,35],[]],"QuoteApprovedTrigger.trigger":[[7],[]],"QuoteTrigger.trigger":[[7],[]],"QuotePdfService.cls":[[9,10,11,13,14,15,17,18,21,22,24,25,26,27,28,29,31,32,33,34,35,36,37,38,39,45,47,48],[40,41,50,51,52]],"QuoteSelector.cls":[[9,10,12,17,18,20,25,26,28,35,36,38],[]],"OpportunitySelector.cls":[[7,8,10],[]],"ErpQuoteFinalizer.cls":[[11,12,13,16,17,23,24,25],[18]],"QuoteConfig.cls":[[9,10,12,13,16,17],[]],"ErrorLogger.cls":[[8,11,12,13,14,15,16,18,20],[]],"QuoteDomain.cls":[[7,10,11,13,14,17,20,23,24,25,26,29],[]],"QuoteApprovedTriggerHandler.cls":[[8,9,10,11,13],[]],"QuoteTriggerHandler.cls":[[8,9,12,14,15,16],[]],"TriggerHandler.cls":[[8,10,11,14,15,18,19,20,22,23,26,29,30,32,33],[24,27,38,40,42,44]],"ErpFailureLog.cls":[[8,15,16,18,19,25,26,27,32,33,35,36,38,39,43,44,45,46,47,48],[20,21]],"QuotePortalController.cls":[[8,9,17,18,19,34,35,36,37,38,40,41,42,43,44,45,46,47,48,49,51,56,57,58,59,60,64,68,69,70,71,72,73,74,75,76,78,79,80,85,86,87,89,91,93],[]]};let covering=false;
+// Per-line coverage from the Apex test run in the dev org on 2026-12-26: [covered, not covered].
+const COVERAGE={"QuoteBulkHandler.cls":[[8,11,12,13,15,16,17,18,20,26,29,32,33,34,35,37,38,40,41,53,54,55,56,58,59,60,62,63,65,66,67,68,69,70,73],[42,43]],"ErpQuoteService.cls":[[9,10,11,13,14,15,17,18,19,20,22,23,24],[]],"QuoteApprovalService.cls":[[9,10,11,13,14,22,23,27,28,29,30,32,33],[15,16,24]],"ErpQuoteJob.cls":[[12,13,14,17,19,20,22,23,24,25,26,28,29,30,32,34,36,39,40,41,42],[43]],"QuoteStatusAction.cls":[[19,20,21,22,24,26,27,29,30,31,32,33,35],[]],"QuoteApprovedTrigger.trigger":[[7],[]],"QuoteTrigger.trigger":[[9],[]],"QuotePdfService.cls":[[9,10,11,13,14,15,17,18,21,22,24,25,26,27,28,29,31,32,33,34,35,36,37,38,39,40,41,48,50,51],[43,44,53,54,55]],"QuoteSelector.cls":[[9,10,12,17,20,21,23,25,26,28,32,33,36,42,43,45,50,51,53,58,59,61,68,69,71],[]],"OpportunitySelector.cls":[[7,8,10],[]],"ErpQuoteFinalizer.cls":[[11,12,13,16,17,23,24,25],[18]],"QuoteConfig.cls":[[9,10,12,13,16,17],[]],"ErrorLogger.cls":[[8,11,12,13,14,15,16,18,20],[]],"QuoteDomain.cls":[[10,13,14,15,16,17,20,24,27,28,29,30,31,34],[]],"QuoteApprovedTriggerHandler.cls":[[8,9,10,11,13],[]],"QuoteTriggerHandler.cls":[[8,9,12,13,14,18,19,20,21,25,26,27,29,30,31,36,37],[]],"TriggerHandler.cls":[[8,10,11,14,15,18,19,20,22,23,24,26,27,29,30,32,33,35,36],[41,43,45,47,49]],"ErpFailureLog.cls":[[8,15,16,17,19,20,26,27,28,33,34,36,39,40,44,45,46,47,48,49],[21,22,37]],"QuotePortalController.cls":[[8,9,17,18,19,34,35,36,37,38,40,41,42,43,44,45,46,47,48,49,51,56,57,58,59,60,64,68,69,70,71,72,73,74,75,76,78,79,80,85,86,87,89,91,93],[]],"ErrorLogSelector.cls":[[8,9,11],[]],"ErpStatus.cls":[[8,11,12,13,15],[16,17]],"QuoteReviewController.cls":[[7,8,15,16,17,18,41,42,43,44,45,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,66,67,71,72,73,74,75,76,77,78,79,80,81,82,83,84,87,88,90,91],[85,89]]};let covering=false;
 // Code, with folding: a line ending in "{" folds up to the "}" at the same indent.
 const folded=new Set();
 // Cut highlighted HTML into lines, closing and reopening a colour that runs over several.
@@ -1636,10 +2251,10 @@ else body.append(make('h4','','Support'),make('p','','Case 00001002 · Working �
 site.append(nav,body);return [g,site,make('p','vinfo','LWCs appear here when their targets include lightningCommunity__Page.')]}
 // README: what the project is, and which file shows what.
 const openFile=name=>{source=false;show(FILES.findIndex(f=>f.name===name),false)};
-const MAP=[['Apex service and permissions','QuoteApprovalService.cls'],['Bulk safe trigger logic','QuoteBulkHandler.cls'],['Platform event subscriber','QuoteApprovedTrigger.trigger'],['Queueable with retry','ErpQuoteJob.cls'],['Selector layer','QuoteSelector.cls'],['Domain rules','QuoteDomain.cls'],['Central error logging','ErrorLogger.cls'],['Queueable Finalizer','ErpQuoteFinalizer.cls'],['Custom Metadata limits','QuoteConfig.cls'],['Test data factory','TestDataFactory.cls'],['Customer portal service','QuotePortalController.cls'],['Portal LWC: quotes and PDF','quotePortal.js'],['Quote timeline LWC','quoteTimeline.js'],['Error log and alert','ErpFailureLog.cls'],['REST callout, Named Credential','ErpQuoteService.cls'],['Tests with a callout mock','ErpQuoteServiceTest.cls'],['LWC: record data, toast, navigation, message channel','reviewWorkspace.js'],['Jest test for the component','reviewWorkspace.test.js'],['Flow','Discount_Approval.flow-meta.xml'],['Agentforce action','QuoteStatusAction.cls'],['React on Multi-Framework','AccountList.tsx'],['Documents with Visualforce','QuoteDocument.page'],['Customer portal','Customer_Portal1.digitalExperience-meta.xml'],['Who can do what','Quote_Approver.permissionset-meta.xml'],['CI/CD pipeline','validate.yml']];
+const MAP=[['Apex service and permissions','QuoteApprovalService.cls'],['Data for the review panel','QuoteReviewController.cls'],['Bulk safe trigger logic','QuoteBulkHandler.cls'],['Platform event subscriber','QuoteApprovedTrigger.trigger'],['Queueable with retry','ErpQuoteJob.cls'],['Selector layer','QuoteSelector.cls'],['Domain rules','QuoteDomain.cls'],['Central error logging','ErrorLogger.cls'],['Queueable Finalizer','ErpQuoteFinalizer.cls'],['Custom Metadata limits','QuoteConfig.cls'],['Test data factory','TestDataFactory.cls'],['Customer portal service','QuotePortalController.cls'],['Portal LWC: quotes and PDF','quotePortal.js'],['Quote timeline LWC','quoteTimeline.js'],['Error log and alert','ErpFailureLog.cls'],['REST callout, Named Credential','ErpQuoteService.cls'],['Tests with a callout mock','ErpQuoteServiceTest.cls'],['LWC: record data, toast, navigation, message channel','reviewWorkspace.js'],['Jest test for the component','reviewWorkspace.test.js'],['Flow','Discount_Approval.flow-meta.xml'],['Agentforce action','QuoteStatusAction.cls'],['React on Multi-Framework','AccountList.tsx'],['Documents with Visualforce','QuoteDocument.page'],['Customer portal','Customer_Portal1.digitalExperience-meta.xml'],['Who can do what','Quote_Approver.permissionset-meta.xml'],['CI/CD pipeline','validate.yml']];
 function readmeView(){const list=make('ul','vmap');MAP.forEach(([what,name])=>{const li=make('li');li.append(make('span','',what),press('vlink',name.startsWith('Customer_Portal')?'Customer_Portal1':name,()=>openFile(name)));list.append(li)});
-const tiles=make('div','dtiles');[['46','components deployed'],['23','Apex tests pass'],['93%','code coverage']].forEach(([n,t])=>{const d=make('div');d.append(make('b','',n),make('span','',t));tiles.append(d)});
-const flow=make('ol','dflow');[['Salesforce','A quote gets a discount over 15%','The trigger flags the opportunity for review.','QuoteBulkHandler.cls'],['Approver','Approves on the record page','Only a user with the custom permission can.','reviewWorkspace.js'],['Platform event','Quote_Approved__e is published','The screen does not wait for the ERP.','QuoteApprovedTrigger.trigger'],['Queueable','Sends the quote to the ERP','Three attempts, then an error log and an alert.','ErpQuoteJob.cls'],['ERP (simulated)','Receives it through a Named Credential','No password is kept in the code.','ErpQuoteService.cls']].forEach(([tag,title,text,file],i)=>{const li=make('li','d'+i);li.append(make('small','',tag),make('strong','',title),make('span','',text),press('vlink',file,()=>openFile(file)));flow.append(li)});
+const tiles=make('div','dtiles');[['54','components deployed'],['30','Apex tests pass'],['93%','code coverage']].forEach(([n,t])=>{const d=make('div');d.append(make('b','',n),make('span','',t));tiles.append(d)});
+const flow=make('ol','dflow');[['Salesforce','A quote gets a discount over 15%','The trigger checks a review box on the opportunity.','QuoteBulkHandler.cls'],['Approver','Approves on the record page','Only a user with the custom permission can, also by editing the field.','reviewWorkspace.js'],['Platform event','Quote_Approved__e is published','The screen does not wait for the ERP.','QuoteApprovedTrigger.trigger'],['Queueable','Sends the quote to the ERP','Three attempts, then an error log, an alert and a resend button.','ErpQuoteJob.cls'],['ERP (simulated)','Receives it through a Named Credential','No password is kept in the code.','ErpQuoteService.cls']].forEach(([tag,title,text,file],i)=>{const li=make('li','d'+i);li.append(make('small','',tag),make('strong','',title),make('span','',text),press('vlink',file,()=>openFile(file)));flow.append(li)});
 const side=make('p','','Also: an approved quote can be emailed to the customer as a PDF ('),link=press('vlink','QuotePdfService.cls',()=>openFile('QuotePdfService.cls'));side.append(link,').');
 return [make('h4','','Quote to approval'),make('p','','Sales teams approve discounts in chat messages and re-type quotes into the ERP. This sample project puts both inside Salesforce.'),tiles,make('h5','','How it works'),flow,side,make('h5','','What each file shows'),list,make('p','vinfo','Made-up data. Deployed and tested in a Developer Edition org; the ERP is only simulated. The Flow, React and Experience Site files are illustrations and are not in the GitHub repository.')]}
 // Test results and pipeline runs are staged, and say so.
@@ -1647,8 +2262,8 @@ return [make('h4','','Quote to approval'),make('p','','Sales teams approve disco
 const ring=(title,total)=>{const box=make('div','ringbox'),dial=make('div','ring'),num=make('b'),state=make('em');dial.append(num);box.append(dial,make('span','',title),state);
 const set=(done,failed=0)=>{dial.style.setProperty('--p',done/total*100+'%');dial.classList.toggle('bad',failed>0);num.textContent=done+'/'+total;state.textContent=failed?failed+' failed':done===total?'Succeeded':done?'In progress':'Pending';state.className=failed?'bad':done===total?'ok':''};set(0);return {box,set,total}};
 const stage=(label,rows,note,dials=[])=>{const out=make('ul','vrun-list'),rings=make('div','rings'),all=dials.map(([t,n])=>ring(t,n)),go=press('vrun','▶ '+label,()=>{go.disabled=true;out.replaceChildren();all.forEach(r=>r.set(0));let i=0;(function next(){if(!out.isConnected&&i)return;if(i===rows.length){go.disabled=false;return}out.append(make('li','',rows[i++]));all.forEach(r=>r.set(Math.round(r.total*i/rows.length)));setTimeout(next,reduced.matches?0:600)})()});all.forEach(r=>rings.append(r.box));return [go,...(all.length?[rings]:[]),out,make('p','vinfo',note)]};
-const testsView=()=>stage('Run tests',['✓ sendsTheQuote','✓ throwsWhenTheErpFails','✓ givesUpAfterTheThirdAttempt','✓ doesNotLogWhileARetryIsLeft','✓ refusesApprovalWithoutThePermission','✓ approvesAndTellsTheErp','✓ tellsTheAgentTheStatus','✓ handlesTwoHundredQuotes','✓ logsAndMovesOnWhenTheJobDies','9 passed in this class'],'Replay of a real run in a Developer Edition org on 2026-12-25 (project: 23 tests, 93% coverage). Use “Show source” for the test class.',[['Apex tests in this class',9]]);
-const pipelineView=()=>stage('Run on a pull request',['✓ Checkout','✓ Install Salesforce CLI','✓ Log in to UAT with a stored secret','✓ Validate deployment and run local tests','Ready to merge'],'Simulated run; the totals are those of the real deployment on 2026-12-25. Use “Show source” for the workflow file.',[['Components',46],['Apex tests',23]]);
+const testsView=()=>stage('Run tests',['✓ sendsTheQuote','✓ throwsWhenTheErpFails','✓ givesUpAfterTheThirdAttempt','✓ doesNotLogWhileARetryIsLeft','✓ refusesApprovalWithoutThePermission','✓ approvesAndTellsTheErp','✓ tellsTheAgentTheStatus','✓ handlesTwoHundredQuotes','✓ logsAndMovesOnWhenTheJobDies','9 passed in this class'],'Replay of a real run in a Developer Edition org on 2026-12-26 (project: 30 tests, 93% coverage). Use “Show source” for the test class.',[['Apex tests in this class',9]]);
+const pipelineView=()=>stage('Run on a pull request',['✓ Checkout','✓ Install Salesforce CLI','✓ Log in to UAT with a stored secret','✓ Validate deployment and run local tests','Ready to merge'],'Simulated run; the totals are those of the real deployment on 2026-12-26. Use “Show source” for the workflow file.',[['Components',54],['Apex tests',30]]);
 const ROLE={who:'Sales rep'};
 const ACCESS={'Sales rep':[['See own quotes',1],['Change the discount',1],['Approve a quote',0],['See the ERP credential',0]],'Approver':[['See the team’s quotes',1],['Change the discount',1],['Approve a quote',1],['See the ERP credential',0]],'Portal customer':[['See their own quotes',1],['See other customers’ quotes',0],['Approve a quote',0],['See the discount history',0]]};
 function accessView(){const g=make('div','lstates'),list=make('ul','vrun-list');Object.keys(ACCESS).forEach(k=>{const b=press('',k,()=>{ROLE.who=k;render(accessView)});b.setAttribute('aria-pressed',String(ROLE.who===k));g.append(b)});
@@ -1656,16 +2271,19 @@ ACCESS[ROLE.who].forEach(([what,ok])=>list.append(make('li',ok?'':'no',(ok?'✓ 
 return [g,list,make('p','vinfo','The design of this sample: sharing decides which records, the permission set decides who may approve.')]}
 const VIEWS={readme:readmeView,tests:testsView,pipeline:pipelineView,access:accessView,flow:flowView,soql:soqlView,bulk:bulkView,docs:docsView,site:siteView};
 // Live preview of the LWC beside its code. It follows the title typed in the .html file.
-const preview=$('#preview'),PREVIEW={state:'data',title:'Review',form:'desk',status:'Ready for review'};
+const preview=$('#preview'),PREVIEW={state:'data',title:'Approval',form:'desk',status:'Ready for review'};
 const setTitle=v=>{const h=FILES.find(x=>x.name==='reviewWorkspace.html');h.code=h.code.replace(/title="[^"]*"/,()=>'title="'+v.replace(/["<>]/g,'')+'"');if(FILES[current]===h)drawCode(h.code,true)};
 function drawPreview(){const screen=make('div','lscreen '+PREVIEW.form),head=make('div','lrecord'),card=make('div','lcard'),title=make('div','lhead',PREVIEW.title),body=make('div','lbody'),toast=make('p','ltoast');toast.hidden=true;toast.setAttribute('role','status');
 head.append(make('small','','Quote'),make('strong','','00000001 · Sample renewal'),make('span','','Total 18,000 · Discount 20%'));card.append(title,body);
 const decide=(status,message)=>{PREVIEW.state='load';drawPreview();setTimeout(()=>{PREVIEW.state='data';PREVIEW.status=status;drawPreview(message)},reduced.matches?0:900)};
-if(PREVIEW.state==='data'){const acts=make('div','lacts');if(PREVIEW.status==='Ready for review')acts.append(press('primary','Approve',()=>decide('Approved','Quote approved.')),press('','Reject',()=>decide('Sent back','Quote sent back to the owner.')));else acts.append(press('','Reset',()=>{PREVIEW.status='Ready for review';drawPreview()}));
-body.append(make('p','lbadge',PREVIEW.status),make('p','','Discount is above 15%, so a person decides.'),acts)}
+if(PREVIEW.state==='data'){const acts=make('div','lacts'),draft=PREVIEW.status==='Ready for review',failed=PREVIEW.status==='ERP send failed';
+if(draft)acts.append(press('primary','Approve',()=>decide('Sending to the ERP','Quote approved.')));
+else if(failed)acts.append(press('primary','Send to ERP again',()=>decide('Sending to the ERP','Sending again.')));
+else acts.append(press('','Refresh',()=>decide('ERP send failed','The send failed after three attempts.')));
+if(!draft)acts.append(press('','Reset',()=>{PREVIEW.status='Ready for review';drawPreview()}));
+body.append(make('p','lbadge',PREVIEW.status),make('p','',draft?'Discount 20% is over the 15% limit.':failed?'The quote did not reach the ERP.':'A failed send is retried.'),acts)}
 else if(PREVIEW.state==='load')body.append(make('div','lspin'));
 else body.append(make('p','lnote','The quote could not be loaded.'));
-if(PREVIEW.state!=='load'){const foot=make('div','lacts');foot.append(press('','Open quote',()=>{toast.textContent='NavigationMixin would open the quote record.';toast.hidden=false}));card.append(foot)}
 screen.append(head,card,toast);
 const group=(items,key)=>{const g=make('div','lstates');items.forEach(([k,label])=>{const b=press('',label,()=>{PREVIEW[key]=k;drawPreview()});b.setAttribute('aria-pressed',String(PREVIEW[key]===k));g.append(b)});return g};
 const input=make('input');input.value=PREVIEW.title;input.maxLength=40;input.oninput=()=>{PREVIEW.title=input.value;title.textContent=input.value;setTitle(input.value)};
