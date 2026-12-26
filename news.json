@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-26",
+      "text": "v1.66.1 · AIforce post: added Slackforce, Salesforce in Teams and what is announced for later.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-26",
       "text": "v1.66.0 · Blog pages: menu, headings, filters and search boxes in English, Turkish, German, French and Spanish, with a language picker. The text of posts and pages stays in English.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-26",
       "text": "v1.65.3 · A \"Page not found\" page in English and Turkish instead of the GitHub default.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-26",
-      "text": "v1.65.2 · Blog menu keeps its shape on phones when it wraps onto several lines.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
