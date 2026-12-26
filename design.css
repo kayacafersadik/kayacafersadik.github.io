@@ -267,3 +267,7 @@ body{padding-top:var(--alert-h,0px)}
 @media(max-width:650px){.g-blog .topnav .more{position:static}.g-blog .topnav .more>div{left:12px;right:12px;top:calc(100% + 6px)}}
 /* phone: the picker joins the first row, the other links take the second */
 @media(max-width:650px){.g-blog .topnav>a[href="ai.html"],.g-blog .topnav>a[href="events.html"],.g-blog .topnav>a[href="../learn/"]{order:1}}
+.g-blog .card.featured{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:22px;align-items:start}
+.g-blog .card.featured img{display:block;width:100%;height:auto;border-radius:12px}
+.g-blog .card.featured h3{margin:0 0 8px}.g-blog .card.featured p{margin:0 0 10px}
+@media(max-width:650px){.g-blog .card.featured{grid-template-columns:minmax(0,1fr)}}

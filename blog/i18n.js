@@ -86,6 +86,8 @@ const D=new Map([
 ["RSS feed", "RSS akışı", "RSS-Feed", "Flux RSS", "Feed RSS"],
 ["Previous post", "Önceki yazı", "Vorheriger Beitrag", "Article précédent", "Entrada anterior"],
 ["Next post", "Sonraki yazı", "Nächster Beitrag", "Article suivant", "Entrada siguiente"]
+,
+["Featured","Öne çıkanlar","Im Fokus","À la une","Destacado"]
 ].map(r=>[r[0],r]));
 const main=document.querySelector('main'),nav=document.querySelector('.topnav');
 if(!main||!nav)return;
