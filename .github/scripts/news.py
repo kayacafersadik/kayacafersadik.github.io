@@ -1,6 +1,6 @@
 """Writes news.json: Salesforce's newsroom, developer-focused AI headlines, a daily tech bulletin, new posts and videos from
 the People page and this site's CHANGELOG. Run from the repository root."""
-import datetime, email.utils, json, re, sys, urllib.request
+import datetime, email.utils, json, re, sys, unicodedata, urllib.request
 import xml.etree.ElementTree as ET
 
 FEED = 'https://www.salesforce.com/news/feed/'
@@ -118,16 +118,22 @@ def tech_news(previous, get=fetch, today=None):
             out += [e for e in previous if e.get('feed') == url]
     return sorted(out, key=lambda entry: entry['date'], reverse=True)
 
+def readable(title):
+    """The pages are in English: a title written mostly in another script is left out."""
+    letters = [c for c in title if c.isalpha()]
+    latin = sum(unicodedata.name(c, '').startswith('LATIN') for c in letters)
+    return latin >= 0.8 * len(letters)
+
 def people_news(previous, get=fetch, today=None, limit=12):
     today = today or datetime.date.today()
     out = []
     for source, kind, url, prefix in PEOPLE_SOURCES:
         try:
             out += [{'date': e['date'], 'text': e['text'], 'url': e['url'], 'source': source, 'kind': kind, 'feed': url}
-                    for e in headlines(get(url), 'people', source, prefix, None, 2, today)]
+                    for e in [e for e in headlines(get(url), 'people', source, prefix, None, 15, today) if readable(e['text'])][:2]]
         except Exception as error:  # one broken feed must not drop its earlier entries
             print(f'warning: {url}: {error}', file=sys.stderr)
-            out += [e for e in previous if e.get('feed') == url]
+            out += [e for e in previous if e.get('feed') == url and readable(e['text'])]
     return sorted(out, key=lambda entry: entry['date'], reverse=True)[:limit]
 
 def site(changelog, limit=3):

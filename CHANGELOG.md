@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.64.0 — 2026-12-26
+
+- People now lists one-person channels, blogs and projects; teams and platforms moved to Sites, with new entries on both. Titles in other alphabets are no longer collected.
+
 ## 1.63.0 — 2026-12-26
 
 - A page and a project card for Kilim, with two screenshots and five languages.
