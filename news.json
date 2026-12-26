@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-26",
+      "text": "v1.65.1 · Coffee Box arcade page: the cabinet no longer runs off the right edge on phones.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-26",
       "text": "v1.65.0 · A personal mark, a K made of a bar and a code bracket, is now the tab icon on every page and sits next to the name.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-26",
       "text": "v1.64.2 · Sites: Learn LWC is now also listed under HTML, CSS, JavaScript and LWC.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-26",
-      "text": "v1.64.1 · Quote to Approval card, its page and the code window: 34 Apex tests (re-run today); and the known limit now says a failed quote is resent by an approver from the review panel.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
