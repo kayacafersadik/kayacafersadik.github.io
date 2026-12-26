@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-26",
+      "text": "v1.67.0 · AI News: a \"Featured\" card, first with The Economist's interview with Bill Gates.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-26",
       "text": "v1.66.2 · Blog menu: four main links, the rest under \"More\"; fits one line on desktop and two on phones.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-26",
       "text": "v1.66.1 · AIforce post: added Slackforce, Salesforce in Teams and what is announced for later.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-26",
-      "text": "v1.66.0 · Blog pages: menu, headings, filters and search boxes in English, Turkish, German, French and Spanish, with a language picker. The text of posts and pages stays in English.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
@@ -287,6 +287,13 @@
   ],
   "tech": [
     {
+      "date": "2026-12-26",
+      "text": "TechCrunch: Study finds AI chatbots abandon safe medical advice when users push back",
+      "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+      "level": "info",
+      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+    },
+    {
       "date": "2026-12-25",
       "text": "TechCrunch: 2026 was the year AI pace-quitting became a thing",
       "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
@@ -311,13 +318,6 @@
       "date": "2026-12-24",
       "text": "TechCrunch: Why tech made us feel insane this year",
       "url": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
-      "level": "info",
-      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
-    },
-    {
-      "date": "2026-12-24",
-      "text": "TechCrunch: Popular to-do app Things now works with ChatGPT and Claude",
-      "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
       "level": "info",
       "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
     },
