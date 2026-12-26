@@ -48,6 +48,9 @@ PEOPLE_SOURCES = [(name, 'video', YOUTUBE + channel, 'https://www.youtube.com/')
     ('Salesforce Hunt', 'UC-M-Kfh2ugvpF5ZuEtrqCbw'), ('Apex Hours', 'UChTdRj6YfwqhR_WEFepkcJw'),
     ('Salesforce Developers', 'UCKORm8sxh3cheBpqs0akkhg'), ('SFDC Panther+', 'UC85z5G-wN1wthMNTOrmErBg'),
     ('SFDCFacts Academy', 'UCMjPIPV4-WfywFcCkXnHr6w'),
+    ('Salesforce Architects', 'UC9OaSDoddWJ7Zwu83nANsCA'), ('Salesforce Admins', 'UCJZ40ShB_oLStzaYT4m9WWQ'),
+    ('Code With Sally', 'UCmywptYXafX9aeck94wMj5w'), ('SFDC Girl', 'UC93ur3FHMnzTObfckP9ketw'),
+    ('Salesforce Break', 'UCiAtLu2wQuejhOiAePxM2sw'),
 ]] + [(name, 'article', site + path, site) for name, site, path in [
     ('James Simone', 'https://www.jamessimone.net/', 'rss.xml'),
     ('Andy in the Cloud', 'https://andyinthecloud.com/', 'feed/'),

@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.61.0 — 2026-12-26
+
+- The People page shows profile pictures and platform icons, with more channels and a new section for MVPs and Golden Hoodies.
+
 ## 1.60.1 — 2026-12-26
 
 - The news tickers scroll at a readable pace, however many items they hold.
