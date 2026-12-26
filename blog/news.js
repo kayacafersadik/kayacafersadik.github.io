@@ -6,6 +6,8 @@
 // news.json and its relative links belong to the site root, one folder above this script.
 const base=new URL('../',document.currentScript.src);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+// Scroll speed in pixels per second: the same reading pace however many items there are.
+const SPEED=45;
 const day=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 function ticker(label,cls,items){
   const wrap=el('div','ticker '+cls);
@@ -18,7 +20,13 @@ function ticker(label,cls,items){
     a.append(el('span','ticker-date',day(it.date)),' '+it.text);
     seq.append(a);
   });
-  track.append(seq,seq.cloneNode(true));
+  const copy=seq.cloneNode(true);
+  track.append(seq,copy);
+  // Also runs again when fonts load or the window changes size.
+  new ResizeObserver(()=>{
+    const time=seq.offsetWidth/SPEED+'s';
+    seq.style.animationDuration=copy.style.animationDuration=time;
+  }).observe(seq);
   wrap.append(track);
   return wrap;
 }

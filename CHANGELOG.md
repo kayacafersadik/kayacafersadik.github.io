@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.60.1 — 2026-12-26
+
+- The news tickers scroll at a readable pace, however many items they hold.
+
 ## 1.60.0 — 2026-12-26
 
 - The People page lists the newest videos and articles from its channels and blogs, collected daily from their public feeds.
