@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-26",
+      "text": "v1.55.0 · Blog: December on Salesforce, on MCP agent registration, Builder Central and Quick Pages.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-26",
       "text": "v1.54.0 · Quote to Approval: a step-by-step demo built from real screenshots, who it is for, version, setup guide and what comes next. Figures updated to the current tests and components.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-26",
       "text": "v1.53.0 · A GitHub button in the top bar of the home page and project pages.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-25",
-      "text": "v1.52.1 · Turkish text keeps Salesforce terms such as object, field and selector in English.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
