@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-26",
+      "text": "v1.65.3 · A \"Page not found\" page in English and Turkish instead of the GitHub default.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-26",
       "text": "v1.65.2 · Blog menu keeps its shape on phones when it wraps onto several lines.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-26",
       "text": "v1.65.1 · Coffee Box arcade page: the cabinet no longer runs off the right edge on phones.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-26",
-      "text": "v1.65.0 · A personal mark, a K made of a bar and a code bracket, is now the tab icon on every page and sits next to the name.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
