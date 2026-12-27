@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.69.2 — 2026-12-28
+
+- Useful sites: CampLWC added to practice and challenges.
+
 ## 1.69.1 — 2026-12-27
 
 - AI news page: the same topic drawings beside every headline.
