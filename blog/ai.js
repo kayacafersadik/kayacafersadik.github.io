@@ -5,6 +5,14 @@ const host=document.getElementById('ai-news');if(!host)return;
 const base=new URL('../',document.currentScript.src);
 const home=host.dataset.mode==='home';
 const TOPICS=['tools','models','agents','salesforce','industry'];
+// Small drawings for the home list, one per topic: our own art, so nothing is loaded from the news sites.
+const ART={
+tools:'<path d="M24 16 14 24l10 8M40 16l10 8-10 8M35 12l-6 24"/>',
+models:'<rect x="22" y="14" width="20" height="20" rx="4"/><path d="M27 14V8M37 14V8M27 40v-6M37 40v-6M22 19h-6M22 29h-6M48 19h-6M48 29h-6"/>',
+agents:'<circle cx="32" cy="13" r="5"/><circle cx="19" cy="35" r="5"/><circle cx="45" cy="35" r="5"/><path d="m29 17-7 14M35 17l7 14M24 35h16"/>',
+salesforce:'<path d="M23 35a9 9 0 0 1-1-18 11 11 0 0 1 20 1 8.5 8.5 0 0 1 0 17z"/>',
+industry:'<rect x="17" y="17" width="30" height="21" rx="4"/><path d="M26 17v-4h12v4M17 26h30"/>'};
+const art=t=>{const s=el('span','ai-thumb ai-'+t);s.setAttribute('aria-hidden','true');s.innerHTML='<svg viewBox="0 0 64 48">'+(ART[t]||ART.industry)+'</svg>';return s};
 const WORDS={
 en:{title:'AI news for developers',all:'All',tools:'Coding tools',models:'Models & APIs',agents:'Agents & protocols',salesforce:'Salesforce',industry:'Industry & career',more:'All AI news ↗',note:'Headlines are in English and collected automatically each morning.'},
 tr:{title:'Geliştiriciler için AI haberleri',all:'Tümü',tools:'Kodlama araçları',models:'Modeller ve API’ler',agents:'Ajanlar ve protokoller',salesforce:'Salesforce',industry:'Sektör ve meslek',more:'Tüm AI haberleri ↗',note:'Başlıklar İngilizcedir ve her sabah otomatik toplanır.'},
@@ -31,7 +39,10 @@ function draw(){
   for(const i of shown){
     const li=el('li'),a=el('a','',i.text);a.href=i.url;a.target='_blank';a.rel='noopener noreferrer';a.lang='en';
     const day=new Date(i.date+'T12:00:00').toLocaleDateString(locale,{day:'numeric',month:'short'});
-    li.append(el('span','ai-meta',day+' · '+i.source+' · '+(w[i.topic]||i.topic)),a);list.append(li);
+    const meta=el('span','ai-meta',day+' · '+i.source+' · '+(w[i.topic]||i.topic));
+    if(home){const text=el('div');text.append(meta,a);li.className='ai-pic';li.append(art(i.topic),text)}
+    else li.append(meta,a);
+    list.append(li);
   }
   host.append(chips,list,el('p','note',w.note));
   if(home){const m=el('a','small-link',w.more);m.href=new URL('blog/ai.html',base).href;host.append(m)}
