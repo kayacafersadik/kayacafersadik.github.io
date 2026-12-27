@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.69.1 — 2026-12-27
+
+- AI news page: the same topic drawings beside every headline.
+
 ## 1.69.0 — 2026-12-27
 
 - Home page AI news: a small drawing per topic beside each headline.

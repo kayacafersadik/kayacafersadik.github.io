@@ -5,7 +5,7 @@ const host=document.getElementById('ai-news');if(!host)return;
 const base=new URL('../',document.currentScript.src);
 const home=host.dataset.mode==='home';
 const TOPICS=['tools','models','agents','salesforce','industry'];
-// Small drawings for the home list, one per topic: our own art, so nothing is loaded from the news sites.
+// Small drawings for the headline lists, one per topic: our own art, so nothing is loaded from the news sites.
 const ART={
 tools:'<path d="M24 16 14 24l10 8M40 16l10 8-10 8M35 12l-6 24"/>',
 models:'<rect x="22" y="14" width="20" height="20" rx="4"/><path d="M27 14V8M37 14V8M27 40v-6M37 40v-6M22 19h-6M22 29h-6M48 19h-6M48 29h-6"/>',
@@ -40,8 +40,7 @@ function draw(){
     const li=el('li'),a=el('a','',i.text);a.href=i.url;a.target='_blank';a.rel='noopener noreferrer';a.lang='en';
     const day=new Date(i.date+'T12:00:00').toLocaleDateString(locale,{day:'numeric',month:'short'});
     const meta=el('span','ai-meta',day+' · '+i.source+' · '+(w[i.topic]||i.topic));
-    if(home){const text=el('div');text.append(meta,a);li.className='ai-pic';li.append(art(i.topic),text)}
-    else li.append(meta,a);
+    const text=el('div');text.append(meta,a);li.className='ai-pic';li.append(art(i.topic),text);
     list.append(li);
   }
   host.append(chips,list,el('p','note',w.note));
