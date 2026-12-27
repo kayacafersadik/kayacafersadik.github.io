@@ -33,6 +33,12 @@
   ],
   "site": [
     {
+      "date": "2026-12-28",
+      "text": "v1.69.2 · Useful sites: CampLWC added to practice and challenges.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
       "date": "2026-12-27",
       "text": "v1.69.1 · AI news page: the same topic drawings beside every headline.",
       "url": "CHANGELOG.md",
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-27",
       "text": "v1.69.0 · Home page AI news: a small drawing per topic beside each headline.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-27",
-      "text": "v1.68.1 · Flags beside the language codes (codes only on Windows).",
       "url": "CHANGELOG.md",
       "level": "update"
     }
@@ -287,6 +287,20 @@
   ],
   "tech": [
     {
+      "date": "2026-12-27",
+      "text": "TechCrunch: Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
+      "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+      "level": "info",
+      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+    },
+    {
+      "date": "2026-12-27",
+      "text": "TechCrunch: Asia-Pacific ends 2026 on high cyber alert",
+      "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+      "level": "info",
+      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+    },
+    {
       "date": "2026-12-26",
       "text": "TechCrunch: North Korean crypto hacks are reportedly powered by AI and social engineering",
       "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
@@ -302,24 +316,10 @@
     },
     {
       "date": "2026-12-25",
-      "text": "TechCrunch: 2026 was the year AI pace-quitting became a thing",
-      "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
-      "level": "info",
-      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
-    },
-    {
-      "date": "2026-12-25",
       "text": "Ars Technica: My smoke alarm expired like a carton of milk—your holiday gadgets don’t have to",
       "url": "https://arstechnica.com/gadgets/2026/12/my-smoke-alarm-expired-like-a-carton-of-milk-your-holiday-gadgets-dont-have-to/",
       "level": "info",
       "feed": "https://arstechnica.com/gadgets/feed/"
-    },
-    {
-      "date": "2026-12-24",
-      "text": "TechCrunch: In defense of OpenAI’s anti-capitalist poet AI agents",
-      "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
-      "level": "info",
-      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
     },
     {
       "date": "2026-12-24",
@@ -374,19 +374,35 @@
   "people": [
     {
       "date": "2026-12-27",
-      "text": "Salesforce Spring ’27 | Top 29 Flow Features You Must Know 🚀 | Live Demo & Examples",
-      "url": "https://www.youtube.com/watch?v=Pt1Rl8BOcuQ",
+      "text": "Wrong Instance URL? Salesforce Will Block Your API Calls",
+      "url": "https://www.youtube.com/watch?v=vQvh4JrDS80",
       "source": "Salesforce Hunt",
       "kind": "video",
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-M-Kfh2ugvpF5ZuEtrqCbw"
     },
     {
-      "date": "2026-12-26",
-      "text": "Salesforce Developers: 100+ Agent Skills in Winter '27",
-      "url": "https://www.youtube.com/shorts/ckauWewsqJk",
+      "date": "2026-12-27",
+      "text": "Salesforce Admins: Group Flow Elements in Winter '27",
+      "url": "https://www.youtube.com/shorts/_Z1eKu7uDYw",
       "source": "Salesforce Hunt",
       "kind": "video",
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-M-Kfh2ugvpF5ZuEtrqCbw"
+    },
+    {
+      "date": "2026-12-27",
+      "text": "JSON Has No Date Type: Fix Invalid Format in Salesforce Apex",
+      "url": "https://www.youtube.com/shorts/mQChGRfLBj4",
+      "source": "Code With Sally",
+      "kind": "video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmywptYXafX9aeck94wMj5w"
+    },
+    {
+      "date": "2026-12-27",
+      "text": "Stop Using Loops Inside Loops in Salesforce Flows",
+      "url": "https://www.youtube.com/shorts/yyCzqyWaYr8",
+      "source": "Salesforce Break",
+      "kind": "video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiAtLu2wQuejhOiAePxM2sw"
     },
     {
       "date": "2026-12-26",
@@ -400,14 +416,6 @@
       "date": "2026-12-26",
       "text": "Flowchart Symbols Explained: 5 Shapes in 40 Seconds",
       "url": "https://www.youtube.com/watch?v=Ktcj3IWDeLw",
-      "source": "Code With Sally",
-      "kind": "video",
-      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmywptYXafX9aeck94wMj5w"
-    },
-    {
-      "date": "2026-12-26",
-      "text": "Pseudocode and Flowchart: 3 Ways to Plan Before You Code",
-      "url": "https://www.youtube.com/watch?v=a8aiWu_Ma3Y",
       "source": "Code With Sally",
       "kind": "video",
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmywptYXafX9aeck94wMj5w"
@@ -459,14 +467,6 @@
       "source": "Apex Hours",
       "kind": "video",
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UChTdRj6YfwqhR_WEFepkcJw"
-    },
-    {
-      "date": "2026-12-18",
-      "text": "AIforce AMA: Connect Your Coding Agent to Salesforce with MCP",
-      "url": "https://www.youtube.com/watch?v=sYR5W5O7dDg",
-      "source": "Salesforce Developers",
-      "kind": "video",
-      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKORm8sxh3cheBpqs0akkhg"
     }
   ]
 }
