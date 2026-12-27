@@ -33,6 +33,12 @@
   ],
   "site": [
     {
+      "date": "2026-12-27",
+      "text": "v1.68.0 · Five more languages: Hindi, Chinese (Simplified), Japanese, Indonesian and Arabic. Arabic reads right to left. Fonts, line height and line breaking follow the language. Post text stays in English.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
       "date": "2026-12-26",
       "text": "v1.67.1 · AIforce post: the layer drawing is replaced by Salesforce's own platform diagram, with credit.",
       "url": "CHANGELOG.md",
@@ -43,15 +49,17 @@
       "text": "v1.67.0 · AI News: a \"Featured\" card, first with The Economist's interview with Bill Gates.",
       "url": "CHANGELOG.md",
       "level": "update"
-    },
-    {
-      "date": "2026-12-26",
-      "text": "v1.66.2 · Blog menu: four main links, the rest under \"More\"; fits one line on desktop and two on phones.",
-      "url": "CHANGELOG.md",
-      "level": "update"
     }
   ],
   "ai": [
+    {
+      "date": "2026-12-26",
+      "text": "Netflix at QCon AI NY 2026: One Infrastructure, Every Model",
+      "url": "https://www.infoq.com/news/2026/12/netflix-ml-inference-platform/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "topic": "industry",
+      "source": "InfoQ",
+      "feed": "https://feed.infoq.com/ai-ml-data-eng/"
+    },
     {
       "date": "2026-12-26",
       "text": "Cloudflare Infire is a Rust Inference Engine Designed for More Efficient GPU Utilization",
@@ -83,14 +91,6 @@
       "topic": "tools",
       "source": "Claude Code",
       "feed": "https://github.com/anthropics/claude-code/releases.atom"
-    },
-    {
-      "date": "2026-12-24",
-      "text": "OpenFrogNano-4B is a Tiny Coding Agents Built Using Loop RL Outperforming its Qwen3.5-4 Foundation",
-      "url": "https://www.infoq.com/news/2026/12/openfrognano-4b-coding-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "topic": "industry",
-      "source": "InfoQ",
-      "feed": "https://feed.infoq.com/ai-ml-data-eng/"
     },
     {
       "date": "2026-12-22",
@@ -288,6 +288,13 @@
   "tech": [
     {
       "date": "2026-12-26",
+      "text": "TechCrunch: North Korean crypto hacks are reportedly powered by AI and social engineering",
+      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+      "level": "info",
+      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+    },
+    {
+      "date": "2026-12-26",
       "text": "TechCrunch: Study finds AI chatbots abandon safe medical advice when users push back",
       "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
       "level": "info",
@@ -311,13 +318,6 @@
       "date": "2026-12-24",
       "text": "TechCrunch: In defense of OpenAI’s anti-capitalist poet AI agents",
       "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
-      "level": "info",
-      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
-    },
-    {
-      "date": "2026-12-24",
-      "text": "TechCrunch: Why tech made us feel insane this year",
-      "url": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
       "level": "info",
       "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
     },
