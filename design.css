@@ -285,7 +285,8 @@ html:lang(ar) :is(h1,h2,h3,.eyebrow,.tag,.links a,.btn){letter-spacing:0;text-tr
 html:lang(ar) :is(em,i,cite){font-style:normal}
 html[dir=rtl] :is(.terminal,pre,code,.ticker,[lang="en"]){direction:ltr}
 html[dir=rtl] [lang="en"]{text-align:left}
-html[dir=rtl] .topnav a:first-child{margin-right:0;margin-left:auto}
+html[dir=rtl] .topnav>a:first-child{margin-right:0;margin-left:auto}
+html[dir=rtl] .topnav .more a{margin:0;text-align:start}
 html[dir=rtl] .g-blog .topnav #lang{margin-left:0;margin-right:auto}
 html[dir=rtl] .g-blog .topnav .more>div{left:auto;right:0}
 html[dir=rtl] .agent-tab{right:auto;left:0;border-radius:0 10px 10px 0}
@@ -293,3 +294,23 @@ html[dir=rtl] .agent{right:auto;left:0}
 html[dir=rtl] .totop{right:auto;left:18px}
 /* Translated headings and notes inside English containers take their direction from their own text. */
 html[dir=rtl] [lang="en"] :is(h1,h2,h3,p,li){unicode-bidi:plaintext;text-align:start}
+/* Arabic: the simulation's highlight, its log and the card diagrams. */
+@media(min-width:721px){html[dir=rtl] .sx-lens{left:auto;right:6px;transform:translateX(calc(var(--i,0)*-100%))}}
+html[dir=rtl] .sx-term{direction:ltr;text-align:left}
+html[dir=rtl] svg.flow{transform:scaleX(-1)}
+html[dir=rtl] svg.flow text{transform:scaleX(-1);transform-box:fill-box;transform-origin:center}
+/* Narrow screens: room for the menu button, a small agent button, an opaque menu. */
+@media(max-width:600px){html .agent-tab{top:auto;bottom:74px;writing-mode:horizontal-tb;width:44px;height:44px;padding:0;font-size:0;border-radius:12px 0 0 12px}
+html .agent-tab::before{content:"✦";font-size:18px}
+html[dir=rtl] .agent-tab{border-radius:0 12px 12px 0}}
+@media(max-width:420px){html .nav{gap:6px;padding-inline:8px}html .nav .brand{font-size:.84rem}}
+html body .mobile{background:var(--bg)!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+/* Project pages have no menu button: their links wrap onto a second row on phones. */
+@media(max-width:900px){html .nav:not(:has(#menu-toggle)){flex-wrap:wrap}
+html .nav:not(:has(#menu-toggle)) .links{display:flex;order:9;width:100%;overflow-x:auto;gap:14px;white-space:nowrap}}
+/* Translated headings inside English containers read right to left, also when they start with an English word. */
+html[dir=rtl] [lang="en"] [lang="ar"]{direction:rtl;text-align:right}
+@media(max-width:900px){html .nav:not(:has(#menu-toggle)) .links{scrollbar-width:none}
+html .nav:not(:has(#menu-toggle))~main{margin-top:40px}}
+/* The large line drawings on the project pages read from the right. */
+html[dir=rtl] svg[viewBox="0 0 640 160"]{transform:scaleX(-1)}

@@ -11,6 +11,11 @@ const copy=(v,i)=>typeof v==='string'?(D[v]?D[v][i]:v):Array.isArray(v)?v.map(x=
 // Arabic reads right to left. The direction follows the page language, whichever script sets it.
 const root=document.documentElement,direction=()=>{root.dir=root.lang==='ar'?'rtl':'ltr'};
 new MutationObserver(direction).observe(root,{attributeFilter:['lang']});
+// Flags beside the language codes. Windows has no flag emoji (it would show the two letters twice), so it keeps the codes.
+if(!/Windows/.test(navigator.userAgent))addEventListener('DOMContentLoaded',()=>{
+const F={en:'🇬🇧',tr:'🇹🇷',de:'🇩🇪',fr:'🇫🇷',es:'🇪🇸',hi:'🇮🇳',zh:'🇨🇳',ja:'🇯🇵',id:'🇮🇩',ar:'🇸🇦'};
+for(const o of document.querySelectorAll('#lang option'))if(F[o.value])o.textContent=F[o.value]+' '+o.textContent;
+});
 window.LANG_MORE={codes:CODES,zones:ZONES,row,
   tables(t){CODES.forEach((c,i)=>t[c]=copy(t.en,i));return t},
   lists(v){if(Array.isArray(v)){if(v.length===5&&v.every(x=>typeof x==='string'))v.push(...row(v[0]));else v.forEach(x=>this.lists(x))}else if(v&&typeof v==='object')Object.values(v).forEach(x=>this.lists(x))}};

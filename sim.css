@@ -55,5 +55,5 @@ background:radial-gradient(55% 45% at 8% 4%,#0a6fd0 0,transparent 70%),radial-gr
 .sx-pick{grid-template-columns:1fr;border-radius:24px}.sx-pick button{padding:8px 10px}.sx-lens{width:auto;right:6px;bottom:auto;height:calc((100% - 12px)/3);border-radius:19px;transform:translateY(calc(var(--i,0)*100%))}}
 
 /* the agent's recommendation, set apart from its question */
-#sim .sx-msg.ai.tip{border-left:3px solid #f2b705;background:#fff8e1;color:#3d2f00}
+#sim .sx-msg.ai.tip{border-inline-start:3px solid #f2b705;background:#fff8e1;color:#3d2f00}
 #sim .sx-msg.ai.tip b{color:#7a5a00}

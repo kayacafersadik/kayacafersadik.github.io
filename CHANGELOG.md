@@ -6,6 +6,13 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.68.1 — 2026-12-27
+
+- Flags beside the language codes (codes only on Windows).
+- Phones: the menu button stays on screen, the agent button no longer covers text, project pages have their menu, the open menu is opaque.
+- Dark theme: the lower news ticker is readable.
+- Arabic: simulation highlight, flow diagrams, drawings, headings and drop-down menus read right to left.
+
 ## 1.68.0 — 2026-12-27
 
 - Five more languages: Hindi, Chinese (Simplified), Japanese, Indonesian and Arabic. Arabic reads right to left. Fonts, line height and line breaking follow the language. Post text stays in English.
