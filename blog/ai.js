@@ -13,6 +13,7 @@ fr:{title:'Actualités IA pour développeurs',all:'Tout',tools:'Outils de code',
 es:{title:'Noticias de IA para desarrolladores',all:'Todo',tools:'Herramientas de código',models:'Modelos y API',agents:'Agentes y protocolos',salesforce:'Salesforce',industry:'Sector y profesión',more:'Todas las noticias de IA ↗',note:'Los titulares están en inglés y se recogen automáticamente cada mañana.'}};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 let items=[],topic='';
+LANG_MORE.tables(WORDS);
 function draw(){
   const w=WORDS[document.documentElement.lang.slice(0,2)]||WORDS.en;
   const locale=document.documentElement.lang||'en';

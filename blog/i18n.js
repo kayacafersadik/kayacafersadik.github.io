@@ -1,6 +1,6 @@
-// Blog pages: menu, headings and filter controls in the home page's five languages. Post and page text stays English.
+// Blog pages: menu, headings and filter controls in the home page's languages. Post and page text stays English.
 (()=>{'use strict';
-const LANGS=['en','tr','de','fr','es'];
+const LANGS=['en','tr','de','fr','es','hi','zh','ja','id','ar'];
 const D=new Map([
 ['Portfolio','Portfolyo','Portfolio','Portfolio','Portafolio'],
 ['Blog','Blog','Blog','Blog','Blog'],
@@ -88,7 +88,7 @@ const D=new Map([
 ["Next post", "Sonraki yazı", "Nächster Beitrag", "Article suivant", "Entrada siguiente"]
 ,
 ["Featured","Öne çıkanlar","Im Fokus","À la une","Destacado"]
-].map(r=>[r[0],r]));
+].map(r=>[r[0],[...r,...LANG_MORE.row(r[0])]]));
 const main=document.querySelector('main'),nav=document.querySelector('.topnav');
 if(!main||!nav)return;
 let lang='en';
@@ -124,7 +124,7 @@ nav.append(sel);
 // Same order as the home page: ?lang, the saved choice, then the device's time zone and browser language.
 let saved=null;try{saved=localStorage.getItem('lang')}catch{}
 const asked=new URLSearchParams(location.search).get('lang');
-const ZONES={tr:['Europe/Istanbul','Asia/Istanbul'],de:['Europe/Berlin','Europe/Vienna','Europe/Zurich'],fr:['Europe/Paris'],es:['Europe/Madrid','Atlantic/Canary']};
+const ZONES={tr:['Europe/Istanbul','Asia/Istanbul'],de:['Europe/Berlin','Europe/Vienna','Europe/Zurich'],fr:['Europe/Paris'],es:['Europe/Madrid','Atlantic/Canary'],...LANG_MORE.zones};
 function guess(){let z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch{}const own=(navigator.language||'en').slice(0,2).toLowerCase();
   if(z==='Europe/Zurich'&&LANGS.includes(own))return own;return Object.keys(ZONES).find(l=>ZONES[l].includes(z))||own}
 function apply(l){lang=LANGS.includes(l)?l:'en';sel.value=lang;

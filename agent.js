@@ -24,6 +24,7 @@ document.head.append(style);
 const tab=make('button','agent-tab'),panel=make('aside','agent'),head=make('header'),name=make('strong'),x=make('button','','×'),note=make('p','note'),log=make('div','agent-log'),qs=make('div','agent-qs');
 tab.type=x.type='button';tab.setAttribute('aria-expanded','false');panel.hidden=true;log.setAttribute('aria-live','polite');
 head.append(name,x);panel.append(head,note,log,qs);document.body.append(tab,panel);
+LANG_MORE.tables(T);
 const lang=()=>T[document.documentElement.lang]||T.en;
 function fill(){const t=lang();tab.textContent='✦ '+t.open;name.textContent='✦ '+t.title;x.setAttribute('aria-label',t.close);panel.setAttribute('aria-label',t.title);note.textContent=t.note;log.replaceChildren(make('p','',t.hi));
 qs.replaceChildren(...t.q.map(([q,a,to])=>{const b=make('button','',q);b.type='button';b.onclick=()=>{const reply=make('p','',a),link=make('a','',t.go);link.href=to;link.onclick=()=>{if(innerWidth<700)set(false)};reply.append(link);log.append(make('p','me',q),reply);log.scrollTop=log.scrollHeight};return b}))}

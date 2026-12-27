@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.68.0 — 2026-12-27
+
+- Five more languages: Hindi, Chinese (Simplified), Japanese, Indonesian and Arabic. Arabic reads right to left. Fonts, line height and line breaking follow the language. Post text stays in English.
+
 ## 1.67.1 — 2026-12-26
 
 - AIforce post: the layer drawing is replaced by Salesforce's own platform diagram, with credit.

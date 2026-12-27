@@ -271,3 +271,25 @@ body{padding-top:var(--alert-h,0px)}
 .g-blog .card.featured img{display:block;width:100%;height:auto;border-radius:12px}
 .g-blog .card.featured h3{margin:0 0 8px}.g-blog .card.featured p{margin:0 0 10px}
 @media(max-width:650px){.g-blog .card.featured{grid-template-columns:minmax(0,1fr)}}
+/* Reading habits per language: fonts, line height and breaking; no letter spacing or slant in these scripts. */
+html:lang(hi) body{font-family:system-ui,"Kohinoor Devanagari","Nirmala UI","Noto Sans Devanagari",sans-serif;line-height:1.75}
+html:lang(zh) body{font-family:system-ui,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.75;line-break:strict}
+html:lang(ja) body{font-family:system-ui,"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;line-height:1.8;line-break:strict;word-break:auto-phrase}
+html:is(:lang(hi),:lang(zh),:lang(ja)) :is(h1,h2,h3,.eyebrow,.tag,.links a,.btn){letter-spacing:0;text-transform:none}
+html:is(:lang(hi),:lang(zh),:lang(ja)) :is(em,i,cite){font-style:normal}
+/* The sample code and post texts stay English. */
+html [lang="en"]:is(main,.code,.explorer,.view,.preview){letter-spacing:normal}
+/* Arabic: the page mirrors; code, the sample editor and English post text stay left to right. */
+html:lang(ar) body{font-family:system-ui,"SF Arabic","Geeza Pro","Segoe UI","Noto Sans Arabic",sans-serif;line-height:1.85}
+html:lang(ar) :is(h1,h2,h3,.eyebrow,.tag,.links a,.btn){letter-spacing:0;text-transform:none}
+html:lang(ar) :is(em,i,cite){font-style:normal}
+html[dir=rtl] :is(.terminal,pre,code,.ticker,[lang="en"]){direction:ltr}
+html[dir=rtl] [lang="en"]{text-align:left}
+html[dir=rtl] .topnav a:first-child{margin-right:0;margin-left:auto}
+html[dir=rtl] .g-blog .topnav #lang{margin-left:0;margin-right:auto}
+html[dir=rtl] .g-blog .topnav .more>div{left:auto;right:0}
+html[dir=rtl] .agent-tab{right:auto;left:0;border-radius:0 10px 10px 0}
+html[dir=rtl] .agent{right:auto;left:0}
+html[dir=rtl] .totop{right:auto;left:18px}
+/* Translated headings and notes inside English containers take their direction from their own text. */
+html[dir=rtl] [lang="en"] :is(h1,h2,h3,p,li){unicode-bidi:plaintext;text-align:start}

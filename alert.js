@@ -9,6 +9,7 @@ tr:{critical:'Kritik',warning:'Önemli',outage:'ciddi arıza',details:'Ayrıntı
 de:{critical:'Kritisch',warning:'Wichtig',outage:'schwere Störung',details:'Details',close:'Schließen'},
 fr:{critical:'Critique',warning:'Important',outage:'incident grave',details:'Détails',close:'Fermer'},
 es:{critical:'Crítico',warning:'Importante',outage:'incidencia grave',details:'Detalles',close:'Cerrar'}};
+window.LANG_MORE&&LANG_MORE.tables(TEXT);
 const json=url=>fetch(url,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.status));
 const link=u=>/^https:\/\//.test(u||'')?u:'';
 // Atlassian-style status pages (GitHub, Claude).

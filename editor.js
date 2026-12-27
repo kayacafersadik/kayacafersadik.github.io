@@ -2320,6 +2320,7 @@ $('#coverage').onclick=e=>{covering=!covering;e.currentTarget.setAttribute('aria
 if(!COVERAGE[FILES[current].name]){const n=FILES.findIndex(f=>f.name==='QuoteApprovalService.cls');opened.includes(n)||opened.push(n);source=true;show(n,false)}else{source=true;show(current,false)}};
 // The open-org button: this window is only a demo.
 const DEMO={en:'This is only a demo — no org is opened.',tr:'Bu yalnızca bir demo — org açılmıyor.',de:'Nur eine Demo — es wird keine Org geöffnet.',fr:'Ceci n’est qu’une démo — aucune org n’est ouverte.',es:'Es solo una demo: no se abre ninguna org.'};
+LANG_MORE.tables(DEMO);
 let toastTimer=0;$('#open-org').onclick=()=>{const t=$('#toast');t.textContent=DEMO[document.documentElement.lang]||DEMO.en;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3500)};
 // Drag the bottom right corner to resize the window; double-click restores it.
 const grip=$('#grip'),editor=$('.editor'),sized=on=>shell.classList.toggle('sized',on);

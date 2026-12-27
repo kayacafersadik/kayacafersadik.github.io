@@ -1,6 +1,6 @@
 // Concept demo: a scripted story, no model or system behind it. Every text is [en,tr,de,fr,es].
 (()=>{'use strict';
-const L=['en','tr','de','fr','es'],root=document.getElementById('sim');if(!root)return;
+const L=['en','tr','de','fr','es','hi','zh','ja','id','ar'],root=document.getElementById('sim');if(!root)return;
 const S={
 tip:['💡 My suggestion','💡 Önerim','💡 Mein Vorschlag','💡 Ma suggestion','💡 Mi sugerencia'],
 badge:['Concept demo','Konsept demo','Konzeptdemo','Démo conceptuelle','Demo conceptual'],
@@ -150,6 +150,7 @@ e4:['A contract with no date','Tarihsiz bir sözleşme','Vertrag ohne Datum','Un
 e5:['A contract renews itself','Bir sözleşme kendiliğinden yenileniyor','Vertrag verlängert sich selbst','Un contrat se reconduit','Un contrato se renueva solo'],
 e6:['Another reminder','Bir hatırlatma daha','Noch eine Erinnerung','Encore un rappel','Otro aviso']}
 ];
+LANG_MORE.lists(S);LANG_MORE.lists(SC);
 const WEEK=[null,null,0,1,2,3,null];
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 let lang='en',sc=0,focusNext=false,phase='surface',at=0,day=0,picks=[null,null,null,null],stage=-1,queue=[],items=[],drawn=0,drawnLang='',timer=0;
