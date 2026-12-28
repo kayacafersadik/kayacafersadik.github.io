@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-28",
+      "text": "v1.69.3 · Integration Reliability Agent card: now a working prototype in a development org.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-28",
       "text": "v1.69.2 · Useful sites: CampLWC added to practice and challenges.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-27",
       "text": "v1.69.1 · AI news page: the same topic drawings beside every headline.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-27",
-      "text": "v1.69.0 · Home page AI news: a small drawing per topic beside each headline.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
@@ -288,6 +288,13 @@
   "tech": [
     {
       "date": "2026-12-27",
+      "text": "TechCrunch: Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
+      "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+      "level": "info",
+      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+    },
+    {
+      "date": "2026-12-27",
       "text": "TechCrunch: Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
       "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
       "level": "info",
@@ -304,13 +311,6 @@
       "date": "2026-12-26",
       "text": "TechCrunch: North Korean crypto hacks are reportedly powered by AI and social engineering",
       "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
-      "level": "info",
-      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
-    },
-    {
-      "date": "2026-12-26",
-      "text": "TechCrunch: Study finds AI chatbots abandon safe medical advice when users push back",
-      "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
       "level": "info",
       "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
     },
