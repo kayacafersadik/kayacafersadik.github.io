@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-28",
+      "text": "v1.74.0 · Home page: one \"My projects\" section with a side menu (professional, sample and open source, AI agents, R&D). Each project appears once.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-28",
       "text": "v1.73.0 · A detail page for each experience card (Dragin, XPR Soft, Cogen, Technolab), linked from the cards, in all ten languages.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-28",
       "text": "v1.72.0 · New blog post: Salesforce Authenticator retires in 2027, with our own cover.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-28",
-      "text": "v1.71.0 · Blog menu: \"More\" is now \"Useful info\", with an icon and the same type as the other items.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
@@ -78,7 +78,7 @@
     },
     {
       "date": "2026-12-25",
-      "text": "Hardwood 1.1 Evolves the AI-Native Parquet Reader Into a Parallel Writer for Local and S3 Storage",
+      "text": "Hardwood 1.1 Evolves the AI-Native Parquet Reader into a Parallel Writer for Local and S3 Storage",
       "url": "https://www.infoq.com/news/2026/12/java-parquet-writer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
       "topic": "industry",
       "source": "InfoQ",
