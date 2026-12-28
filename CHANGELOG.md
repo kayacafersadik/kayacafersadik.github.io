@@ -6,6 +6,15 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.74.0 — 2026-12-28
+
+- Home page: one "My projects" section with a side menu (professional, sample and open source, AI agents, R&D). Each project appears once.
+- Professional project cards have illustrative pictures (no client data); the opportunity review card now describes its calculations and chained automations.
+- R&D: the agent-team concept is named Iceberg, with its demo open in the tab.
+- Technologies moved to icon tiles in the footer. Some logos are from Devicon (MIT), credited on the license page.
+- The blog card shows the newest post with its cover and links to the post. AI news is no longer on the home page (it stays on the blog).
+- New texts in all ten languages.
+
 ## 1.73.0 — 2026-12-28
 
 - A detail page for each experience card (Dragin, XPR Soft, Cogen, Technolab), linked from the cards, in all ten languages.
