@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-28",
+      "text": "v1.75.1 · Java, Python and Playwright tiles use the Devicon logos (MIT).",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-28",
       "text": "v1.75.0 · Java, Python and Playwright (QA testing) added to the technology tiles.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-28",
       "text": "v1.74.0 · Home page: one \"My projects\" section with a side menu (professional, sample and open source, AI agents, R&D). Each project appears once.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-28",
-      "text": "v1.73.0 · A detail page for each experience card (Dragin, XPR Soft, Cogen, Technolab), linked from the cards, in all ten languages.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
