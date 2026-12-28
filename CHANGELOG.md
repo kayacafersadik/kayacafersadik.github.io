@@ -6,6 +6,11 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.71.0 — 2026-12-28
+
+- Blog menu: "More" is now "Useful info", with an icon and the same type as the other items.
+- Typing practice moved from the bottom of the Sites page to its own page.
+
 ## 1.70.0 — 2026-12-28
 
 - New project page: Integration Reliability Agent, linked from its card, in ten languages.

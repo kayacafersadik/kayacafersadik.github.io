@@ -263,7 +263,7 @@ body{padding-top:var(--alert-h,0px)}
 .g-blog .topnav:has(#lang){flex-wrap:wrap;overflow:visible;row-gap:8px}
 .g-blog #lang option{color:#151b2d;background:#fff}
 .g-blog .topnav .more{position:relative}
-.g-blog .topnav .more summary{cursor:pointer;list-style:none;font-size:.85rem;font-weight:700;color:var(--muted);padding:6px 4px}
+.g-blog .topnav .more summary{cursor:pointer;list-style:none;font-weight:700;color:var(--muted);padding:6px 0;white-space:nowrap}
 .g-blog .topnav .more summary::-webkit-details-marker{display:none}
 .g-blog .topnav .more summary::after{content:" ▾"}
 .g-blog .topnav .more.here summary{color:var(--blue)}

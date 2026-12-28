@@ -63,7 +63,9 @@ const D=new Map([
 ['Cookie choices','Çerez tercihleri','Cookie-Einstellungen','Choix des cookies','Preferencias de cookies'],
 ['Language','Dil','Sprache','Langue','Idioma']
 ,
-["More", "Diğer", "Mehr", "Plus", "Más"],
+["Loaded live from keybr.com — open in its own tab if it doesn't load here.", "keybr.com’dan canlı yüklenir; burada açılmazsa kendi sekmesinde aç.", "Wird live von keybr.com geladen. Falls es hier nicht lädt, in eigenem Tab öffnen.", "Chargé en direct depuis keybr.com ; s’il ne s’affiche pas ici, ouvre-le dans un onglet.", "Se carga en directo desde keybr.com; si no aparece aquí, ábrelo en su propia pestaña."],
+["Useful info", "Faydalı Bilgiler", "Nützliches", "Infos utiles", "Información útil"],
+["Practise touch typing in the browser.", "10 parmak yazmayı tarayıcıda çalış.", "Zehnfingerschreiben im Browser üben.", "Entraîne-toi à la frappe dans le navigateur.", "Practica mecanografía en el navegador."],
 ["Notes on Salesforce and AI-assisted development, every other week.", "İki haftada bir, Salesforce ve AI destekli geliştirme üzerine notlar.", "Alle zwei Wochen Notizen zu Salesforce und KI-gestützter Entwicklung.", "Tous les quinze jours, des notes sur Salesforce et le développement assisté par IA.", "Cada dos semanas, notas sobre Salesforce y desarrollo asistido por IA."],
 ["No post matches. Try another word or category.", "Eşleşen yazı yok. Başka bir kelime ya da kategori dene.", "Kein passender Beitrag. Versuche ein anderes Wort oder eine andere Kategorie.", "Aucun article ne correspond. Essaie un autre mot ou une autre catégorie.", "Ninguna entrada coincide. Prueba otra palabra o categoría."],
 ["Salesforce repositories worth a look. Stars and dates were read from GitHub on 25 December 2026. A listing is not a security review: read the code and the licence before you use it.", "Göz atmaya değer Salesforce repoları. Yıldız ve tarihler 25 Aralık 2026’da GitHub’dan alındı. Listede olmak güvenlik incelemesi değildir: kullanmadan önce kodu ve lisansı oku.", "Sehenswerte Salesforce-Repositories. Sterne und Daten wurden am 25. Dezember 2026 von GitHub gelesen. Ein Eintrag ist keine Sicherheitsprüfung: Lies Code und Lizenz vor der Nutzung.", "Des dépôts Salesforce à découvrir. Étoiles et dates relevées sur GitHub le 25 décembre 2026. Figurer ici n’est pas un audit de sécurité : lis le code et la licence avant de l’utiliser.", "Repositorios de Salesforce que merecen un vistazo. Estrellas y fechas leídas de GitHub el 25 de diciembre de 2026. Aparecer aquí no es una revisión de seguridad: lee el código y la licencia antes de usarlo."],
@@ -113,8 +115,8 @@ function draw(){
   document.title=title.split(' | ').map(tr).join(' | ');
 }
 // The long menu keeps the four main links; the rest open under "More".
-const extra=[...nav.querySelectorAll('a')].filter(a=>/^(repos|communities|people|sites|books)\.html/.test(a.getAttribute('href')));
-if(extra.length){const more=document.createElement('details'),head=document.createElement('summary'),list=document.createElement('div');more.className='more';head.textContent='More';
+const extra=[...nav.querySelectorAll('a')].filter(a=>/^(repos|communities|people|sites|books|typing)\.html/.test(a.getAttribute('href')));
+if(extra.length){const more=document.createElement('details'),head=document.createElement('summary'),list=document.createElement('div');more.className='more';head.textContent='💡 Useful info';
   extra[0].before(more);list.append(...extra);more.append(head,list);if(list.querySelector('[aria-current]'))more.classList.add('here');
   addEventListener('click',e=>{if(!more.contains(e.target))more.open=false});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&more.open){more.open=false;head.focus()}})}
