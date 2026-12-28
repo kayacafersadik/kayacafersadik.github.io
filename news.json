@@ -33,6 +33,12 @@
   ],
   "site": [
     {
+      "date": "2026-12-29",
+      "text": "v1.78.0 · Project cards slide (arrows, dots, drag, play and pause) at one fixed size, each with a small product-screen picture in ten languages and icons on its tags.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
       "date": "2026-12-28",
       "text": "v1.77.0 · Events page redesigned: search, filters by time, type and place, month headings, date tiles and status tags, with text in the chosen language.",
       "url": "CHANGELOG.md",
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-28",
       "text": "v1.76.0 · A CV page with a print layout, linked from the contact section, and an email link.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-28",
-      "text": "v1.75.2 · Fix: the Python tile showed the JavaScript logo in 1.75.1.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
@@ -288,6 +288,13 @@
   "tech": [
     {
       "date": "2026-12-28",
+      "text": "TechCrunch: Can a word-guessing game keep AI under control?",
+      "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+      "level": "info",
+      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+    },
+    {
+      "date": "2026-12-28",
       "text": "TechCrunch: When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
       "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
       "level": "info",
@@ -304,13 +311,6 @@
       "date": "2026-12-27",
       "text": "TechCrunch: Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
       "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
-      "level": "info",
-      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
-    },
-    {
-      "date": "2026-12-27",
-      "text": "TechCrunch: Asia-Pacific ends 2026 on high cyber alert",
-      "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
       "level": "info",
       "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
     },
