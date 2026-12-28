@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-28",
+      "text": "v1.71.0 · Blog menu: \"More\" is now \"Useful info\", with an icon and the same type as the other items.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-28",
       "text": "v1.70.0 · New project page: Integration Reliability Agent, linked from its card, in ten languages.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-28",
       "text": "v1.69.3 · Integration Reliability Agent card: now a working prototype in a development org.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-28",
-      "text": "v1.69.2 · Useful sites: CampLWC added to practice and challenges.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
