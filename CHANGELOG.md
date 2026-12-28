@@ -6,6 +6,11 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.72.0 — 2026-12-28
+
+- New blog post: Salesforce Authenticator retires in 2027, with our own cover.
+- Code blocks in posts scroll instead of widening the page on phones.
+
 ## 1.71.0 — 2026-12-28
 
 - Blog menu: "More" is now "Useful info", with an icon and the same type as the other items.
