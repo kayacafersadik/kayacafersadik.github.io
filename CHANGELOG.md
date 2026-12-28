@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.75.0 — 2026-12-28
+
+- Java, Python and Playwright (QA testing) added to the technology tiles.
+
 ## 1.74.0 — 2026-12-28
 
 - Home page: one "My projects" section with a side menu (professional, sample and open source, AI agents, R&D). Each project appears once.
