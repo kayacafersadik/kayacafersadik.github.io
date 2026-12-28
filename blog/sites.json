@@ -829,6 +829,25 @@
    ],
    "icon": "plug",
    "hue": 320
+  },
+  {
+   "area": "Artificial intelligence",
+   "title": "Useful skills",
+   "notes": "<p>Read a skill before you install it: it can run commands and read your data.</p>",
+   "sites": [
+    {
+     "name": "AIforce public artifacts",
+     "url": "https://appexchange.salesforce.com/collections/aiforce-claude-artifacts",
+     "text": "Salesforce’s AgentExchange collection of skills for Claude that build designs, documents and dashboards from Salesforce data. Download a skill, open it in Claude and share the result with your team.",
+     "words": "skill skiller claude ai yapay zeka aiforce artifact dashboard döküman tasarım agentexchange",
+     "letters": "AP",
+     "hue": 120,
+     "icon": "../icons/appexchange.salesforce.com.png",
+     "added": "2026-12-29"
+    }
+   ],
+   "icon": "spark",
+   "hue": 285
   }
  ]
 }

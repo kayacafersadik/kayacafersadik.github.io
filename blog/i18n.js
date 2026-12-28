@@ -2,6 +2,8 @@
 (()=>{'use strict';
 const LANGS=['en','tr','de','fr','es','hi','zh','ja','id','ar'];
 const D=new Map([
+['Useful skills','Faydalı skill’ler','Nützliche Skills','Skills utiles','Skills útiles'],
+['Artificial intelligence','Yapay zekâ','Künstliche Intelligenz','Intelligence artificielle','Inteligencia artificial'],
 ['Testing','Test','Testen','Tests','Pruebas'],
 ['Open all','Hepsini aç','Alle öffnen','Tout ouvrir','Abrir todo'],
 ['Close all','Hepsini kapat','Alle schließen','Tout fermer','Cerrar todo'],
