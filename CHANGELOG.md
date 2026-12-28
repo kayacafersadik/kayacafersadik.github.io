@@ -6,6 +6,13 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.76.0 — 2026-12-28
+
+- A CV page with a print layout, linked from the contact section, and an email link.
+- Contact buttons in two rows with icons; technology tiles grouped into five areas.
+- The opportunity review page tells the same story as its card; the hero panel is labelled as a sample project.
+- The cookie choices link is styled like the other footer links.
+
 ## 1.75.2 — 2026-12-28
 
 - Fix: the Python tile showed the JavaScript logo in 1.75.1.
