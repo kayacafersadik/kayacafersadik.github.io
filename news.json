@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-29",
+      "text": "v1.81.0 · The home page shows four strengths under the introduction: 20+ production releases, 250+ QA test rounds, e-signature product ownership, client issues and hotfixes.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-29",
       "text": "v1.80.0 · The three project pages match the Dragin page: project switcher, a large picture stage, the flow in three numbered steps and fact cards; the Zoom page gains \"How it flows\".",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-29",
       "text": "v1.79.0 · The Dragin experience page is rebuilt: four tabs, each opening one work as a large picture stage with what changed, the problem and what was done; testing is shown as five numbered steps.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-29",
-      "text": "v1.78.0 · Project cards slide (arrows, dots, drag, play and pause) at one fixed size, each with a small product-screen picture in ten languages and icons on its tags.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
