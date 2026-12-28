@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.73.0 — 2026-12-28
+
+- A detail page for each experience card (Dragin, XPR Soft, Cogen, Technolab), linked from the cards, in all ten languages.
+
 ## 1.72.0 — 2026-12-28
 
 - New blog post: Salesforce Authenticator retires in 2027, with our own cover.
