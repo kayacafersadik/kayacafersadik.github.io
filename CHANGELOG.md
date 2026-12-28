@@ -6,6 +6,12 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.69.3 — 2026-12-28
+
+- Integration Reliability Agent card: now a working prototype in a development org.
+- Kilim texts: version 0.5.0, related list and record screen parts, 220 Jest tests.
+- License note names Kilim beside the LWC selector.
+
 ## 1.69.2 — 2026-12-28
 
 - Useful sites: CampLWC added to practice and challenges.
