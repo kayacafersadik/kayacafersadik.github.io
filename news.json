@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-29",
+      "text": "v1.84.0 · New Artificial intelligence area on the sites page, with a Useful skills section.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-29",
       "text": "v1.83.0 · New Testing section on the sites page, with an article on the software testing life cycle.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-29",
       "text": "v1.82.1 · Learn LWC is listed once, under Practice and challenges.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-29",
-      "text": "v1.82.0 · The sites page is built from a data file (blog/sites.json) and grouped into two areas: Salesforce and General software.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
