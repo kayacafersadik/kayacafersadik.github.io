@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.75.2 — 2026-12-28
+
+- Fix: the Python tile showed the JavaScript logo in 1.75.1.
+
 ## 1.75.1 — 2026-12-28
 
 - Java, Python and Playwright tiles use the Devicon logos (MIT).
