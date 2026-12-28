@@ -511,6 +511,25 @@
   },
   {
    "area": "General software",
+   "title": "Testing",
+   "notes": "",
+   "sites": [
+    {
+     "name": "Software Testing Life Cycle",
+     "url": "https://www.geeksforgeeks.org/software-testing/software-testing-life-cycle-stlc/",
+     "text": "A GeeksforGeeks article on how testing is run, phase by phase, with entry and exit criteria and how it differs from the development cycle. A good first read before planning tests.",
+     "words": "test testing yazılım testi nasıl yapılır stlc qa aşamalar test planı test senaryosu geeksforgeeks",
+     "letters": "GE",
+     "hue": 280,
+     "icon": "../icons/www.geeksforgeeks.org.png",
+     "added": "2026-12-29"
+    }
+   ],
+   "icon": "check",
+   "hue": 60
+  },
+  {
+   "area": "General software",
    "title": "HTML, CSS, JavaScript and LWC",
    "notes": "<p>Start with MDN and javascript.info, then move to the LWC guide.</p>",
    "sites": [

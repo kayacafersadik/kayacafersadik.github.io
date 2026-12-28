@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.83.0 — 2026-12-29
+
+- New Testing section on the sites page, with an article on the software testing life cycle.
+
 ## 1.82.1 — 2026-12-29
 
 - Learn LWC is listed once, under Practice and challenges.

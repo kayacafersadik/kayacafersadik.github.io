@@ -2,6 +2,7 @@
 (()=>{'use strict';
 const LANGS=['en','tr','de','fr','es','hi','zh','ja','id','ar'];
 const D=new Map([
+['Testing','Test','Testen','Tests','Pruebas'],
 ['Open all','Hepsini aç','Alle öffnen','Tout ouvrir','Abrir todo'],
 ['Close all','Hepsini kapat','Alle schließen','Tout fermer','Cerrar todo'],
 ['Sites worth bookmarking, sorted by area.','Yer imine eklemeye değer siteler, alanlara ayrılmış.','Lesezeichenwürdige Seiten, nach Bereich sortiert.','Des sites à garder en favori, classés par domaine.','Sitios para guardar, ordenados por área.'],
