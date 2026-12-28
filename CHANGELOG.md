@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.70.0 — 2026-12-28
+
+- New project page: Integration Reliability Agent, linked from its card, in ten languages.
+
 ## 1.69.3 — 2026-12-28
 
 - Integration Reliability Agent card: now a working prototype in a development org.
