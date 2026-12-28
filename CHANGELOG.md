@@ -6,6 +6,12 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.80.0 — 2026-12-29
+
+- The three project pages match the Dragin page: project switcher, a large picture stage, the flow in three numbered steps and fact cards; the Zoom page gains "How it flows".
+- The Opportunity work is called "Opportunity editing and calculation screen" on the card, the page and the tab title.
+- The "Sample project: does not exist yet" box is removed.
+
 ## 1.79.0 — 2026-12-29
 
 - The Dragin experience page is rebuilt: four tabs, each opening one work as a large picture stage with what changed, the problem and what was done; testing is shown as five numbered steps.
