@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><link rel="canonical" href="https://kayacafersadik.github.io/blog/what-is-mcp.html"/><link rel="icon" type="image/svg+xml" href="../favicon.svg"><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>What is MCP? One connector instead of many | Cafer Sadık Kaya</title><meta name="description" content="How an assistant connects to the tools you already use."/>
+<meta property="og:title" content="What is MCP? One connector instead of many"/><meta property="og:description" content="How an assistant connects to the tools you already use."/><meta property="og:image" content="https://kayacafersadik.github.io/blog/covers/what-is-mcp.jpg"/>
+<link rel="alternate" type="application/rss+xml" title="Cafer Sadık Kaya – Blog" href="feed.xml"/><link rel="stylesheet" href="blog.css"/><link rel="stylesheet" href="../design.css"><script src="../lang-data.js"></script><script src="../theme.js"></script></head><body class="g-blog"><main>
+<nav class="topnav"><a class="home" href="../" title="Cafer Sadık Kaya">← Portfolio</a><a href="./">📝 Blog</a><a href="../learn/">🗺️ Roadmap</a></nav><h1>What is MCP? One connector instead of many</h1><p class="meta">28 December 2026 · Cafer Sadık Kaya · AI basics, part 3 of 5</p>
+<img class="post-cover" src="covers/what-is-mcp.jpg" alt="A robot at a desk, connected to CRM, database, files and Git through MCP" width="1200" height="675">
+<p>This is part of a short series on the building blocks behind today’s AI tools, in plain language: <a href="what-is-an-llm.html">language models</a>, <a href="what-is-rag.html">retrieval</a>, the Model Context Protocol (MCP), <a href="what-are-agent-skills.html">skills</a> and <a href="what-is-an-ai-agent.html">agents</a>. This one is about MCP.</p>
+<h2>How applications usually talk</h2>
+<p>Most software connects through APIs. A web app, a mobile app or a partner’s system sends an HTTP request to a known address and gets data back, often as JSON. In larger systems an <strong>API gateway</strong> stands in front, checks the request and routes it to the right service.</p>
+<p><img src="what-is-mcp-api-diagram.svg" width="800" height="650" style="display:block;width:100%;height:auto;max-width:660px;margin:auto;border-radius:18px" alt="A web app, a mobile app and a partner system call an API gateway, which routes requests to orders, customers and payments services."></p>
+<p>This works well and is not going away. Its assumption is that a developer reads each contract in advance and writes the calls into the app.</p>
+<h2>What changes with AI assistants</h2>
+<p>A language model can only work with what it is given. To let an assistant read your CRM or search your files, someone has to connect the two. With three AI apps and four tools, writing every pair by hand means twelve integrations.</p>
+<p><img src="what-is-mcp-diagram.svg" width="800" height="1288" style="display:block;width:100%;height:auto;max-width:660px;margin:auto;border-radius:18px" alt="Without MCP, three apps need twelve integrations to reach four tools. With MCP they need seven connections."></p>
+<h2>What MCP is</h2>
+<p>MCP is <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener noreferrer">an open standard for connecting AI applications to external systems</a>. A tool is wrapped once as an <strong>MCP server</strong>. An app that speaks the protocol (the <strong>host</strong>) opens an <strong>MCP client</strong> for each server it uses.</p>
+<p>A server can offer <a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener noreferrer">three kinds of things</a>:</p>
+<ul><li><strong>Tools</strong>: actions the assistant can call, such as “search accounts”.</li><li><strong>Resources</strong>: data it can read, such as a file or a record.</li><li><strong>Prompts</strong>: reusable templates for common tasks.</li></ul>
+<p>The client does not need this list in advance. It asks the server, with calls such as <code>tools/list</code>, and then uses what it finds. Messages are JSON-RPC 2.0, sent over standard input/output for a local server or over HTTP for a remote one.</p>
+<p>In the <a href="https://modelcontextprotocol.io/specification/2026-07-28" target="_blank" rel="noopener noreferrer">2026-07-28 specification</a> the protocol is stateless: each request carries the information the server needs, so older explanations that start with a connection handshake are out of date.</p>
+<h2>MCP does not replace APIs</h2>
+<p>Many MCP servers are a thin layer over an API that already exists. The API still does the work. MCP describes that work in a way an AI application can discover and call without custom code for each app.</p>
+<p>If your own program calls one service in a fixed way, call the API directly. MCP earns its place when an assistant has to choose among tools, or when several apps need the same tool.</p>
+<h2>How I use it</h2>
+<p>I run a small memory server of my own. Different coding agents connect to it and read the same project notes, so I can stop in one and continue in another.</p>
+<h2>Inside one request</h2>
+<p><img src="what-is-mcp-flow.svg" width="800" height="1294" style="display:block;width:100%;height:auto;max-width:660px;margin:auto;border-radius:18px" alt="The steps of one MCP request: connect, discover, choose, call and answer."></p>
+<h3>What a server can offer</h3>
+<ul><li><strong>Tools:</strong> actions the model can ask to run, each with a name, a description and an input schema.</li><li><strong>Resources:</strong> data the app can read and add as context.</li><li><strong>Prompts:</strong> ready-made templates the user can pick.</li></ul>
+<h3>Local or remote</h3>
+<p>A <strong>stdio</strong> server runs on your machine as a child process. A <strong>Streamable HTTP</strong> server runs elsewhere and serves many users, so it needs authorization; the specification describes an OAuth based flow. Details are in the <a href="https://modelcontextprotocol.io/specification/2026-07-28" target="_blank" rel="noopener noreferrer">specification</a>.</p>
+<h3>Designing a good tool</h3>
+<ul><li>One clear job per tool, with a name that says it.</li><li>Errors that tell the model what to change.</li><li>Small results: every byte returned takes room in the context window.</li><li>Separate reading from writing, so approval can be asked where it matters.</li></ul>
+<h2>MCP on Salesforce</h2>
+<p>Salesforce runs <strong>hosted MCP servers</strong>, so there is nothing to install on your machine for them. The broadest is the <a href="https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/salesforce-mcp-server.html" target="_blank" rel="noopener noreferrer">Salesforce MCP Server</a>, which Salesforce calls the generally available successor of the Headless 360 MCP Server (Beta).</p>
+<p>It does not expose thousands of features as separate tools. It offers a small, stable set backed by a library of Salesforce skills (almost 1,700, by Salesforce’s own count). <a href="https://www.salesforce.com/blog/salesforce-mcp/" target="_blank" rel="noopener noreferrer">Salesforce’s overview</a> lists five:</p>
+<ul><li><strong>Discover</strong>: search for the right skill and org metadata.</li><li><strong>Describe</strong>: read a skill’s full instructions.</li><li><strong>Dispatch Read Only</strong>: run an operation that does not write.</li><li><strong>Dispatch</strong>: run an operation that changes something.</li><li><strong>Display</strong>: show the result as an interface widget.</li></ul>
+<p>The <a href="https://developer.salesforce.com/docs/platform/hosted-mcp-servers/references/reference/salesforce-mcp.html" target="_blank" rel="noopener noreferrer">server reference</a> also lists a sixth tool, <strong>Salesforce</strong>, which opens the home view.</p>
+<p>To connect, an administrator <a href="https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/activate-mcp-servers.html" target="_blank" rel="noopener noreferrer">activates the server</a> (MCP servers are off by default), then registers your agent in the Headless Toolkit App. According to the documentation, production orgs need usage-based billing enabled for this; a sandbox does not, so start there.</p>
+<p>If you want a smaller surface, use a hosted server with a narrower scope or build a custom MCP server with only the tools one job needs.</p>
+<p>Older guides may tell you to run the local Salesforce DX MCP server (<code>@salesforce/mcp</code>). <a href="https://github.com/salesforcecli/mcp" target="_blank" rel="noopener noreferrer">Its repository</a> says it reached end of life on 2 November 2026.</p>
+<h2>Before you connect a server</h2>
+<p>The specification is direct here: <a href="https://modelcontextprotocol.io/specification/2026-07-28" target="_blank" rel="noopener noreferrer">tools can amount to arbitrary code execution</a>, and the protocol cannot enforce safety by itself. In practice:</p>
+<ul><li>Install servers only from sources you trust; even a tool’s description can mislead a model.</li><li>Give a server the smallest access that does the job, read-only first.</li><li>Keep a human approval step before anything that writes, sends or deletes.</li></ul>
+<p>Designing the tools themselves is its own topic: <a href="mcp-tools-on-salesforce.html">more tools is not always better</a>.</p>
+<h2>The series map</h2>
+<p>Read in this order: <a href="what-is-an-llm.html">LLM</a> · <a href="what-is-rag.html">RAG</a> · <strong>MCP</strong> · <a href="what-are-agent-skills.html">Skills</a> · <a href="what-is-an-ai-agent.html">Agent</a>. New words are in the <a href="ai-glossary.html">AI glossary</a>.</p>
+<div class="series-map" data-current="MCP"></div>
+<p class="meta">Written with AI assistance; protocol facts checked against the official MCP documentation, Salesforce facts against Salesforce’s pages on 28 December 2026.</p>
+<div id="more"></div>
+<a class="sub" id="subscribe" hidden target="_blank" rel="noopener noreferrer">Subscribe on LinkedIn ↗</a>
+</main><script src="../alert.js" defer></script><script src="series.js"></script><script src="posts.js"></script><script src="blog.js"></script><script>
+// Paste the LinkedIn newsletter URL here; the button stays hidden while it is empty.
+const NEWSLETTER_URL='';if(NEWSLETTER_URL){const a=document.getElementById('subscribe');a.href=NEWSLETTER_URL;a.hidden=false}
+</script><script data-goatcounter="https://kayacafersadik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../cloud.js"></script>
+<p class="legal"><a href="../privacy.html">Gizlilik · Privacy</a> · <a href="../license.html">License</a> · <button type="button" class="consent-link" onclick="window.openConsentChoices&&window.openConsentChoices()">Cookie choices</button></p><script src="../consent.js"></script><script src="i18n.js"></script></body></html>

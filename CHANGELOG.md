@@ -6,6 +6,12 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.77.0 — 2026-12-28
+
+- Events page redesigned: search, filters by time, type and place, month headings, date tiles and status tags, with text in the chosen language.
+- New blog posts: AI basics (LLM, RAG, MCP, agent skills, AI agents) with diagrams, an AI glossary, agent memory types and SOAP login() changes.
+- A Salesforce extensions page, and an AIforce section on the announcements post.
+
 ## 1.76.0 — 2026-12-28
 
 - A CV page with a print layout, linked from the contact section, and an email link.

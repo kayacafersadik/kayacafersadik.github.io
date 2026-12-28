@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><link rel="canonical" href="https://kayacafersadik.github.io/blog/what-is-an-llm.html"/><link rel="icon" type="image/svg+xml" href="../favicon.svg"><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>What is an LLM? The brain without your notes | Cafer Sadık Kaya</title><meta name="description" content="A language model predicts text. That explains both what it does well and where it goes wrong."/>
+<meta property="og:title" content="What is an LLM? The brain without your notes"/><meta property="og:description" content="A language model predicts text. That explains both what it does well and where it goes wrong."/><meta property="og:image" content="https://kayacafersadik.github.io/blog/covers/what-is-an-llm.png"/>
+<link rel="alternate" type="application/rss+xml" title="Cafer Sadık Kaya – Blog" href="feed.xml"/><link rel="stylesheet" href="blog.css"/><link rel="stylesheet" href="../design.css"><script src="../lang-data.js"></script><script src="../theme.js"></script></head><body class="g-blog"><main>
+<nav class="topnav"><a class="home" href="../" title="Cafer Sadık Kaya">← Portfolio</a><a href="./">📝 Blog</a><a href="../learn/">🗺️ Roadmap</a></nav><h1>What is an LLM? The brain without your notes</h1><p class="meta">28 December 2026 · Cafer Sadık Kaya · AI basics, part 1 of 5</p>
+<img class="post-cover" src="covers/what-is-an-llm.svg" alt="" width="1200" height="600">
+<p>A large language model (LLM) is a program trained on a very large amount of text to predict what comes next. Ask it a question and it writes the answer piece by piece. Those pieces are called <strong>tokens</strong>: words or parts of words.</p>
+<h2>How an answer is built, step by step</h2>
+<p><img src="what-is-an-llm-flow.svg" width="800" height="1884" style="display:block;width:100%;height:auto;max-width:660px;margin:auto;border-radius:18px" alt="The loop inside an LLM: prompt, tokenizer, embeddings, transformer layers, next-token scores and sampler, repeated until the answer ends."></p>
+<h3>Tokens, not words</h3>
+<p>The model never sees letters or words as you do. A tokenizer splits text into pieces from a fixed vocabulary. Common words are often one token; rare names, code and many non-English words break into several. That matters for cost, speed and the context limit, which are all counted in tokens.</p>
+<h3>Attention</h3>
+<p>In “the trigger failed because <em>it</em> hit a limit”, the meaning of <em>it</em> depends on an earlier word. Attention is the step that weighs which other tokens matter for each one. Stacked layers repeat this, building from grammar towards meaning.</p>
+<h3>Scores, temperature and top-p</h3>
+<p>The output of the last layer is a score for every token. The <strong>softmax</strong> function turns scores into probabilities. A low <strong>temperature</strong> favours the most likely token; a higher one spreads the choice. <strong>Top-p</strong> limits the choice to the smallest set of tokens whose probabilities add up to p. So the same question can get different answers.</p>
+<h3>Why long chats get slower and dearer</h3>
+<p>Each new token is produced with the earlier ones in view. Models keep intermediate results (the <strong>KV cache</strong>) so they do not recompute everything, but a longer context still takes more memory and time.</p>
+<h3>Where the knowledge came from</h3>
+<p><strong>Pre-training</strong> teaches next-token prediction on huge amounts of text. <strong>Fine-tuning</strong> and training on human preferences then shape it into an assistant that follows instructions. All of this happens before you type: an ordinary chat does not change the model’s weights.</p>
+<h2>What it is good at</h2>
+<ul><li>Rewriting, summarising and translating text.</li><li>Explaining code and drafting it.</li><li>Sorting free text into categories.</li><li>Working through a problem in steps.</li></ul>
+<p>Most of today’s models are built on the transformer design, introduced in <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Attention Is All You Need</a> (2017).</p>
+<h2>What it does not have</h2>
+<ul><li><strong>Your data.</strong> It has not read your org, your contracts or yesterday’s meeting unless someone puts them in front of it.</li><li><strong>Fresh news.</strong> Training stops at a date.</li><li><strong>A sense of truth.</strong> It can write a fluent, confident answer that is wrong. This is called a hallucination.</li></ul>
+<h2>The context window</h2>
+<p>Everything the model can see at once (your question, the instructions, the documents you attach) must fit in its <strong>context window</strong>. What is not there does not exist for that answer, apart from what it learned in training.</p>
+<h2>Using one well</h2>
+<ul><li>Give it the material, not only the question.</li><li>Say what a good answer looks like.</li><li>Check facts, numbers and code before you rely on them.</li></ul>
+<p>Next: how to give it the right pages at the right moment. That is <a href="what-is-rag.html">RAG</a>.</p>
+<h2>The series map</h2>
+<p>Read in this order: <strong>LLM</strong> · <a href="what-is-rag.html">RAG</a> · <a href="what-is-mcp.html">MCP</a> · <a href="what-are-agent-skills.html">Skills</a> · <a href="what-is-an-ai-agent.html">Agent</a>. New words are in the <a href="ai-glossary.html">AI glossary</a>.</p>
+<div class="series-map" data-current="LLM"></div>
+
+<p class="meta">Written with AI assistance; check the linked sources for details.</p>
+<div id="more"></div>
+<a class="sub" id="subscribe" hidden target="_blank" rel="noopener noreferrer">Subscribe on LinkedIn ↗</a>
+</main><script src="../alert.js" defer></script><script src="series.js"></script><script src="posts.js"></script><script src="blog.js"></script><script>
+// Paste the LinkedIn newsletter URL here; the button stays hidden while it is empty.
+const NEWSLETTER_URL='';if(NEWSLETTER_URL){const a=document.getElementById('subscribe');a.href=NEWSLETTER_URL;a.hidden=false}
+</script><script data-goatcounter="https://kayacafersadik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../cloud.js"></script>
+<p class="legal"><a href="../privacy.html">Gizlilik · Privacy</a> · <a href="../license.html">License</a> · <button type="button" class="consent-link" onclick="window.openConsentChoices&&window.openConsentChoices()">Cookie choices</button></p><script src="../consent.js"></script><script src="i18n.js"></script></body></html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><link rel="canonical" href="https://kayacafersadik.github.io/blog/soap-login-changes.html"/><link rel="icon" type="image/svg+xml" href="../favicon.svg"><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SOAP API login(): the dates that can break your integrations | Cafer Sadık Kaya</title><meta name="description" content="A permission is already required, two more rules arrive on 31 January 2027, and login() is removed in Summer ’27."/>
+<meta property="og:title" content="SOAP API login(): the dates that can break your integrations"/><meta property="og:description" content="A permission is already required, two more rules arrive on 31 January 2027, and login() is removed in Summer ’27."/><meta property="og:image" content="https://kayacafersadik.github.io/blog/covers/soap-login-changes.png"/>
+<link rel="alternate" type="application/rss+xml" title="Cafer Sadık Kaya – Blog" href="feed.xml"/><link rel="stylesheet" href="blog.css"/><link rel="stylesheet" href="../design.css"><script src="../lang-data.js"></script><script src="../theme.js"></script></head><body class="g-blog"><main>
+<nav class="topnav"><a class="home" href="../" title="Cafer Sadık Kaya">← Portfolio</a><a href="./">📝 Blog</a><a href="../learn/">🗺️ Roadmap</a></nav><h1>SOAP API login(): the dates that can break your integrations</h1><p class="meta">28 December 2026 · Cafer Sadık Kaya</p>
+<img class="post-cover" src="covers/soap-login-changes.svg" alt="" width="1200" height="600">
+<p>If anything signs in to your org with a username and password through the SOAP API <code>login()</code> call, it now has a timetable. Old middleware, scheduled exports, data loading scripts and vendor connectors are the usual places.</p>
+<h2>The dates</h2>
+<ul>
+<li><strong>1 December 2026 (in force):</strong> the user needs the <strong>Use Any API Auth</strong> permission, in every org and environment. Without it the login fails.</li>
+<li><strong>15 December 2026 in sandboxes, 31 January 2027 in production:</strong> from a broad login IP range, <code>login()</code> also needs a security token (or mutual TLS). Broad means larger than /8 for IPv4 or /29 for IPv6. Login History shows <code>TOKEN_REQUIRED</code>.</li>
+<li><strong>Same dates:</strong> <code>login()</code> is switched off in orgs that had no SOAP login in the previous six months. It is a one-time check, so a yearly or disaster recovery job can be caught by it.</li>
+<li><strong>Summer ’27:</strong> <code>login()</code> is removed for API versions 31.0 to 64.0. It is already unavailable in 65.0 and later.</li>
+</ul>
+<h2>What to check this week</h2>
+<ol>
+<li>Filter Login History for SOAP logins and note the users.</li>
+<li>Find out which application each user belongs to, including vendor packages.</li>
+<li>Give the permission through a permission set to the integration users that still need it.</li>
+<li>Check the login IP ranges on the org and on profiles.</li>
+<li>Ask about jobs that run rarely.</li>
+</ol>
+<h2>Where to move</h2>
+<p>Salesforce recommends <strong>external client apps with OAuth 2.0</strong>. For server to server work that means the JWT bearer flow or the client credentials flow; for a person signing in, the web server flow. Give the integration user only the access it needs.</p>
+<p>Sources: <a href="https://help.salesforce.com/s/articleView?id=005132110&language=en_US&type=1" target="_blank" rel="noopener noreferrer">retirement and security requirements</a> (updated 20 November 2026) and the <a href="https://help.salesforce.com/s/articleView?id=release-notes.rn_api_soap_login.htm&amp;release=264&amp;type=5&amp;language=en_US" target="_blank" rel="noopener noreferrer">Use Any API Auth release update</a>.</p>
+<p class="meta">Written with AI assistance; dates checked on Salesforce Help on 28 December 2026. Check the linked pages for later changes.</p>
+<div id="more"></div>
+<a class="sub" id="subscribe" hidden target="_blank" rel="noopener noreferrer">Subscribe on LinkedIn ↗</a>
+</main><script src="../alert.js" defer></script><script src="posts.js"></script><script src="blog.js"></script><script>
+// Paste the LinkedIn newsletter URL here; the button stays hidden while it is empty.
+const NEWSLETTER_URL='';if(NEWSLETTER_URL){const a=document.getElementById('subscribe');a.href=NEWSLETTER_URL;a.hidden=false}
+</script><script data-goatcounter="https://kayacafersadik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../cloud.js"></script>
+<p class="legal"><a href="../privacy.html">Gizlilik · Privacy</a> · <a href="../license.html">License</a> · <button type="button" class="consent-link" onclick="window.openConsentChoices&&window.openConsentChoices()">Cookie choices</button></p><script src="../consent.js"></script><script src="i18n.js"></script></body></html>

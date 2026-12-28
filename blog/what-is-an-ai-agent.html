@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><link rel="canonical" href="https://kayacafersadik.github.io/blog/what-is-an-ai-agent.html"/><link rel="icon" type="image/svg+xml" href="../favicon.svg"><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>What is an AI agent? Brain and hands | Cafer Sadık Kaya</title><meta name="description" content="A model that works in a loop: plan, act, look at the result, continue."/>
+<meta property="og:title" content="What is an AI agent? Brain and hands"/><meta property="og:description" content="A model that works in a loop: plan, act, look at the result, continue."/><meta property="og:image" content="https://kayacafersadik.github.io/blog/covers/what-is-an-ai-agent.png"/>
+<link rel="alternate" type="application/rss+xml" title="Cafer Sadık Kaya – Blog" href="feed.xml"/><link rel="stylesheet" href="blog.css"/><link rel="stylesheet" href="../design.css"><script src="../lang-data.js"></script><script src="../theme.js"></script></head><body class="g-blog"><main>
+<nav class="topnav"><a class="home" href="../" title="Cafer Sadık Kaya">← Portfolio</a><a href="./">📝 Blog</a><a href="../learn/">🗺️ Roadmap</a></nav><h1>What is an AI agent? Brain and hands</h1><p class="meta">28 December 2026 · Cafer Sadık Kaya · AI basics, part 5 of 5</p>
+<img class="post-cover" src="covers/what-is-an-ai-agent.svg" alt="" width="1200" height="600">
+<p>A chat assistant answers. An <strong>AI agent</strong> gets a goal and works towards it: it decides the next step, uses a tool, reads what came back and decides again. Anthropic’s guide <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective agents</a> separates this from a <strong>workflow</strong>, where the steps are fixed in advance by code.</p>
+<h2>The loop</h2>
+<ol><li>Understand the goal.</li><li>Plan the next step.</li><li>Act with a tool.</li><li>Check the result.</li><li>Repeat, or stop and report.</li></ol>
+<h2>The parts</h2>
+<ul><li><a href="what-is-an-llm.html">A model</a> that reasons.</li><li><a href="what-is-rag.html">Retrieval</a> for knowledge.</li><li><a href="what-is-mcp.html">Tools</a> to act.</li><li><a href="what-are-agent-skills.html">Skills</a> for how the work is done.</li></ul>
+<h2>One run, step by step</h2>
+<p><img src="what-is-an-ai-agent-flow.svg" width="800" height="1294" style="display:block;width:100%;height:auto;max-width:660px;margin:auto;border-radius:18px" alt="The agent loop: goal, plan, act, observe and decide, repeated until done."></p>
+<h3>Patterns before agents</h3>
+<p>The guide linked above describes simpler building blocks that solve many cases:</p>
+<ul><li><strong>Prompt chaining:</strong> fixed steps, each using the previous output.</li><li><strong>Routing:</strong> classify the request, then send it to the right path.</li><li><strong>Parallelization:</strong> run independent parts together, or vote.</li><li><strong>Orchestrator and workers:</strong> one model splits the work and hands it out.</li><li><strong>Evaluator and optimizer:</strong> one writes, another checks, until it passes.</li></ul>
+<h3>Where agents go wrong</h3>
+<ul><li>Declaring success without checking the result.</li><li>Looping on the same failing step.</li><li>Losing the goal in a long context: keep a written plan and state.</li><li>Costs that grow with every turn: set a limit before the run.</li></ul>
+<h2>You do not always need one</h2>
+<p>If you know the steps, write them as a normal automation or a workflow. It is cheaper and easier to test. An agent is worth it when the path depends on what it finds.</p>
+<h2>Keep it on a short leash</h2>
+<ul><li>Give it only the access the task needs.</li><li>Ask a person before anything that sends, pays, deletes or publishes.</li><li>Treat text it reads from outside as data, not orders: hidden instructions are a known attack called <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">prompt injection</a>.</li><li>Test what it did, not only what it said: <a href="testing-agents.html">more on that</a>.</li></ul>
+<h2>The series map</h2>
+<p>Read in this order: <a href="what-is-an-llm.html">LLM</a> · <a href="what-is-rag.html">RAG</a> · <a href="what-is-mcp.html">MCP</a> · <a href="what-are-agent-skills.html">Skills</a> · <strong>Agent</strong>. New words are in the <a href="ai-glossary.html">AI glossary</a>.</p>
+<div class="series-map" data-current="Agent"></div>
+
+<p class="meta">Written with AI assistance; check the linked sources for details.</p>
+<div id="more"></div>
+<a class="sub" id="subscribe" hidden target="_blank" rel="noopener noreferrer">Subscribe on LinkedIn ↗</a>
+</main><script src="../alert.js" defer></script><script src="series.js"></script><script src="posts.js"></script><script src="blog.js"></script><script>
+// Paste the LinkedIn newsletter URL here; the button stays hidden while it is empty.
+const NEWSLETTER_URL='';if(NEWSLETTER_URL){const a=document.getElementById('subscribe');a.href=NEWSLETTER_URL;a.hidden=false}
+</script><script data-goatcounter="https://kayacafersadik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../cloud.js"></script>
+<p class="legal"><a href="../privacy.html">Gizlilik · Privacy</a> · <a href="../license.html">License</a> · <button type="button" class="consent-link" onclick="window.openConsentChoices&&window.openConsentChoices()">Cookie choices</button></p><script src="../consent.js"></script><script src="i18n.js"></script></body></html>

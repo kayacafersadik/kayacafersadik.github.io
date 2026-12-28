@@ -1,0 +1,330 @@
+[
+ {
+  "title": "Innovation Days Istanbul",
+  "url": "https://www.salesforce.com/eu/events/?bc=HA",
+  "start": "2026-11-11",
+  "end": null,
+  "type": "seminar",
+  "places": [
+   "turkiye"
+  ],
+  "source": "salesforce",
+  "text": "Agentic AI use cases and a roadmap session for Agentic Enterprises.",
+  "badge": "SF",
+  "hue": 210,
+  "attended": true,
+  "details": "Istanbul · Invitation only"
+ },
+ {
+  "title": "Istanbul Salesforce Women in Tech — April Meetup",
+  "url": "https://trailblazercommunitygroups.com/events/details/salesforce-salesforce-women-in-tech-group-istanbul-turkey-presents-istanbul-salesforce-women-in-tech-april-2026-meetup/",
+  "start": "2026-04-18",
+  "end": null,
+  "type": "seminar",
+  "places": [
+   "turkiye"
+  ],
+  "source": "community",
+  "text": "A community meetup for women working with Salesforce, at any career stage.",
+  "badge": "WT",
+  "hue": 330,
+  "details": "Istanbul · Trailblazer Community group, 20 seats"
+ },
+ {
+  "title": "Biggest Little Dreamin'",
+  "url": "https://biggestlittledreamin.com/",
+  "start": "2027-01-28",
+  "end": "2027-01-29",
+  "type": "conference",
+  "places": [
+   "america"
+  ],
+  "source": "community",
+  "text": "A community-run Salesforce conference at the Reno Ballroom.",
+  "badge": "BL",
+  "hue": 20,
+  "details": "Reno, USA · Community conference"
+ },
+ {
+  "title": "TDX 2027",
+  "url": "https://www.salesforce.com/trailblazerdx/faq/",
+  "start": "2027-03-10",
+  "end": "2027-03-11",
+  "type": "conference",
+  "places": [
+   "america",
+   "online"
+  ],
+  "source": "salesforce",
+  "text": "Salesforce's developer conference, at Moscone West. Bootcamp on 7–9 March.",
+  "badge": "TDX",
+  "hue": 210,
+  "details": "San Francisco, USA · Also on Salesforce+"
+ },
+ {
+  "title": "Tableau Conference 2027",
+  "url": "https://www.salesforce.com/eu/events/",
+  "start": "2027-04-20",
+  "end": "2027-04-21",
+  "type": "conference",
+  "places": [
+   "america",
+   "online"
+  ],
+  "source": "salesforce",
+  "text": "The conference for Tableau and analytics.",
+  "badge": "TC",
+  "hue": 260,
+  "details": "San Diego, USA · Also on Salesforce+"
+ },
+ {
+  "title": "Connections 2027",
+  "url": "https://www.salesforce.com/eu/events/",
+  "start": "2027-05-19",
+  "end": "2027-05-20",
+  "type": "conference",
+  "places": [],
+  "source": "salesforce",
+  "text": "Salesforce's marketing, commerce and customer experience event.",
+  "badge": "CX",
+  "hue": 300,
+  "details": "Location not announced yet"
+ },
+ {
+  "title": "Dreamin' In Color",
+  "url": "https://events.humanitix.com/dreamin-in-color-2027",
+  "start": "2027-06-17",
+  "end": "2027-06-19",
+  "type": "conference",
+  "places": [
+   "america"
+  ],
+  "source": "community",
+  "text": "A community conference for the Salesforce ecosystem.",
+  "badge": "DC",
+  "hue": 330,
+  "details": "Atlanta, USA · Venue not announced yet"
+ },
+ {
+  "title": "Midwest Dreamin'",
+  "url": "https://midwestdreamin.com/",
+  "start": "2027-08-04",
+  "end": "2027-08-06",
+  "type": "conference",
+  "places": [
+   "america"
+  ],
+  "source": "community",
+  "text": "Held at Ameristar Casino Resort Spa.",
+  "badge": "MW",
+  "hue": 150,
+  "details": "St. Charles, Missouri, USA · Community conference"
+ },
+ {
+  "title": "Dreamforce 2027",
+  "url": "https://www.salesforce.com/dreamforce/",
+  "start": "2027-09-21",
+  "end": "2027-09-23",
+  "type": "conference",
+  "places": [
+   "america",
+   "online"
+  ],
+  "source": "salesforce",
+  "text": "Salesforce's main yearly conference.",
+  "badge": "DF",
+  "hue": 200,
+  "details": "San Francisco, USA · Also on Salesforce+"
+ },
+ {
+  "title": "Northeast Dreamin'",
+  "url": "https://northeastdreamin.com/",
+  "start": "2027-10-12",
+  "end": "2027-10-13",
+  "type": "conference",
+  "places": [
+   "america"
+  ],
+  "source": "community",
+  "text": "A community-run Salesforce conference.",
+  "badge": "NE",
+  "hue": 100,
+  "details": "Concord, New Hampshire, USA · Community conference"
+ },
+ {
+  "title": "World Tour Amsterdam",
+  "url": "https://www.salesforce.com/events/sponsorship/amsterdam-tour-spring-2027/",
+  "start": "2027-04-06",
+  "end": null,
+  "type": "conference",
+  "places": [
+   "europe"
+  ],
+  "source": "salesforce",
+  "text": "Salesforce's one-day event in Europe.",
+  "badge": "WT",
+  "hue": 210,
+  "details": "Amsterdam, Netherlands · The RAI"
+ },
+ {
+  "title": "Albania Dreamin'",
+  "url": "https://dreamin.al/",
+  "start": "2027-04-10",
+  "end": null,
+  "type": "conference",
+  "places": [
+   "europe"
+  ],
+  "source": "community",
+  "text": "The venue will be announced later.",
+  "badge": "AL",
+  "hue": 0,
+  "details": "Tirana, Albania · Community conference"
+ },
+ {
+  "title": "Trusted Context for Every Agent: Introducing Agent Memory",
+  "url": "https://www.salesforce.com/events/webinars/trusted-context-for-every-agent/",
+  "start": "2027-01-14",
+  "end": null,
+  "type": "webinar",
+  "places": [
+   "online"
+  ],
+  "source": "salesforce",
+  "text": "",
+  "badge": "WB",
+  "hue": 200,
+  "details": "60 min · Online"
+ },
+ {
+  "title": "5 Steps to Design AI Agents That Deliver True Business Value",
+  "url": "https://www.salesforce.com/events/webinars/5-steps-to-design-ai-agents-that-deliver-true-business-value/",
+  "start": "2027-01-14",
+  "end": null,
+  "type": "webinar",
+  "places": [
+   "online"
+  ],
+  "source": "salesforce",
+  "text": "",
+  "badge": "WB",
+  "hue": 200,
+  "details": "60 min · Online"
+ },
+ {
+  "title": "See how CPQ teams move to Revenue Cloud in weeks",
+  "url": "https://www.salesforce.com/events/webinars/move-from-salesforce-cpq-to-revenue-cloud/",
+  "start": "2027-01-20",
+  "end": null,
+  "type": "webinar",
+  "places": [
+   "online"
+  ],
+  "source": "salesforce",
+  "text": "",
+  "badge": "WB",
+  "hue": 200,
+  "details": "60 min · Online"
+ },
+ {
+  "title": "Build Smarter Agents with Skills, Plugins & Salesforce MCP",
+  "url": "https://invite.salesforce.com/buildsmarteragentssalesforce",
+  "start": "2027-01-27",
+  "end": null,
+  "type": "webinar",
+  "places": [
+   "online"
+  ],
+  "source": "salesforce",
+  "text": "",
+  "badge": "WB",
+  "hue": 200,
+  "details": "60 min · 8:00–9:00 PST · Online"
+ },
+ {
+  "title": "World Tour New York, Winter 2026",
+  "url": "https://www.salesforce.com/plus/experience/world_tour_nyc_winter_2026",
+  "start": null,
+  "end": null,
+  "type": "conference",
+  "places": [
+   "america",
+   "online"
+  ],
+  "source": "salesforce",
+  "text": "24 sessions on Salesforce+, free to watch.",
+  "badge": "WT",
+  "hue": 210,
+  "done": true,
+  "recording": true,
+  "details": "Winter 2026 · New York · Recorded on Salesforce+"
+ },
+ {
+  "title": "Main Keynote: Hey AI, Meet the #1 CRM",
+  "url": "https://www.salesforce.com/plus/experience/world_tour_nyc_winter_2026/series/best_of_world_tour_nyc_winter_2026/episode/episode-s1e1",
+  "start": null,
+  "end": null,
+  "type": "video",
+  "places": [
+   "online"
+  ],
+  "source": "salesforce",
+  "text": "From World Tour New York.",
+  "badge": "▶",
+  "hue": 0,
+  "done": true,
+  "recording": true,
+  "details": "Video · Online"
+ },
+ {
+  "title": "Meet AIforce as Your Live Interface for Salesforce",
+  "url": "https://www.salesforce.com/plus/experience/world_tour_nyc_winter_2026/series/best_of_world_tour_nyc_winter_2026/episode/episode-s1e2",
+  "start": null,
+  "end": null,
+  "type": "video",
+  "places": [
+   "online"
+  ],
+  "source": "salesforce",
+  "text": "From World Tour New York.",
+  "badge": "▶",
+  "hue": 0,
+  "done": true,
+  "recording": true,
+  "details": "Video · Online"
+ },
+ {
+  "title": "Salesforce is Your Trusted Agent Infrastructure",
+  "url": "https://www.salesforce.com/plus/experience/world_tour_nyc_winter_2026/series/best_of_world_tour_nyc_winter_2026/episode/episode-s1e24",
+  "start": null,
+  "end": null,
+  "type": "video",
+  "places": [
+   "online"
+  ],
+  "source": "salesforce",
+  "text": "From World Tour New York.",
+  "badge": "▶",
+  "hue": 0,
+  "done": true,
+  "recording": true,
+  "details": "Video · Online"
+ },
+ {
+  "title": "Connect Claude to Salesforce with the Headless 360 MCP Server",
+  "url": "https://sforce.co/3VE4Gl4",
+  "start": null,
+  "end": null,
+  "type": "video",
+  "places": [
+   "online"
+  ],
+  "source": "salesforce",
+  "text": "Video. Shows the older beta server, which retires on 8 March 2027.",
+  "badge": "▶",
+  "hue": 0,
+  "done": true,
+  "recording": true,
+  "details": "Video · Online"
+ }
+]

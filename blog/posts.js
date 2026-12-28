@@ -1,6 +1,14 @@
 // One entry per post, newest first. A new post needs its HTML page and one line here, then: node scripts/feed.mjs
-const CATEGORIES={agents:'AI & Agents',salesforce:'Salesforce',building:'Building'};
+const CATEGORIES={basics:'AI basics',agents:'AI & Agents',salesforce:'Salesforce',building:'Building'};
 const POSTS=[
+{url:'soap-login-changes.html',date:'2026-12-28',cat:'salesforce',title:"SOAP API login(): the dates that can break your integrations",text:"A permission is already required, two more rules arrive on 31 January 2027, and login() is removed in Summer ’27.",min:2},
+{url:'agent-memory-types.html',date:'2026-12-28',cat:'agents',title:"Agent memory is not one thing: seven kinds",text:"Seven questions an agent has to answer, shown on one request: “tell me tomorrow if the sync fails again”.",min:3},
+{url:'what-is-an-llm.html',date:'2026-12-28',cat:'basics',title:"What is an LLM? The brain without your notes",text:"A language model predicts text. That explains both what it does well and where it goes wrong.",min:4},
+{url:'what-is-rag.html',date:'2026-12-28',cat:'basics',title:"What is RAG? An open-book exam for a model",text:"Retrieval-augmented generation: find the right pages first, then answer from them.",min:4},
+{url:'what-is-mcp.html',img:'.jpg',date:'2026-12-28',cat:'basics',title:"What is MCP? One connector instead of many",text:"How an assistant connects to the tools you already use.",min:5},
+{url:'what-are-agent-skills.html',date:'2026-12-28',cat:'basics',title:"What are agent skills? Know-how written once",text:"A skill is a folder of instructions an agent loads when a task needs it.",min:4},
+{url:'what-is-an-ai-agent.html',date:'2026-12-28',cat:'basics',title:"What is an AI agent? Brain and hands",text:"A model that works in a loop: plan, act, look at the result, continue.",min:4},
+{url:'ai-glossary.html',date:'2026-12-28',cat:'basics',title:"AI glossary: the words, in English and Turkish",text:"Short definitions of the AI words you keep meeting. İngilizce terimler, Türkçe açıklamalarıyla.",min:3},
 {url:'salesforce-authenticator-retirement.html',date:'2026-12-28',cat:'salesforce',title:'Salesforce Authenticator retires in 2027',text:'New enrollments stop on 1 March 2027 and the app retires on 31 October 2027. What admins can do now.',min:2},
 {url:'salesforce-aiforce-assistants.html',date:'2026-12-26',cat:'salesforce',title:'One Salesforce, many assistants: the “force” announcements in one place',text:'Slackforce, Claudeforce, ChatGPTforce, Geminiforce, Copilotforce and Salesforce in Grok Bot: what each one is, and its status today.',min:4},
 {url:'latest-rest-api-version.html',date:'2026-12-26',cat:'salesforce',title:'Calling the newest REST API version with /latest',text:'A short address for scripts, and why production integrations should still pin a version.',min:1},

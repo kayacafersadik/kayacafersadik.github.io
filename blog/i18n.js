@@ -2,6 +2,30 @@
 (()=>{'use strict';
 const LANGS=['en','tr','de','fr','es','hi','zh','ja','id','ar'];
 const D=new Map([
+["Salesforce events I follow, online and on site. Not a complete list: only dates I could confirm on the organizer’s own page, checked 28 December 2026. \"Attended\" marks the ones I was personally at.", "Takip ettiğim Salesforce etkinlikleri, online ve yüz yüze. Tam liste değil: yalnız düzenleyenin kendi sayfasında doğrulayabildiğim tarihler, 28 Aralık 2026’da kontrol edildi. \"Katıldım\" etiketi bizzat katıldıklarımı gösterir.", "Salesforce-Events, die ich verfolge, online und vor Ort. Keine vollständige Liste: nur Termine, die ich auf der Seite des Veranstalters bestätigen konnte, geprüft am 28. Dezember 2026. „Teilgenommen“ markiert die, bei denen ich selbst war.", "Les événements Salesforce que je suis, en ligne et sur place. Liste non exhaustive : uniquement les dates confirmées sur la page de l’organisateur, vérifiées le 28 décembre 2026. « J’y étais » indique ceux auxquels j’ai participé.", "Eventos de Salesforce que sigo, en línea y presenciales. No es una lista completa: solo fechas confirmadas en la página del organizador, revisadas el 28 de diciembre de 2026. \"Asistí\" marca aquellos en los que estuve.", "Salesforce के वे इवेंट जिन पर मेरी नज़र रहती है, ऑनलाइन और आमने-सामने। यह पूरी सूची नहीं है: केवल वे तारीख़ें जिनकी पुष्टि मैं आयोजक के अपने पेज पर कर सका, 28 दिसंबर 2026 को जाँची गईं। \"मैं गया था\" उन इवेंट पर लगा है जिनमें मैं खुद शामिल हुआ।", "我关注的 Salesforce 活动，包括线上和线下。并非完整清单：只列出我能在主办方页面上确认的日期，核对于 2026 年 12 月 28 日。“已参加”表示我本人到场的活动。", "私がフォローしている Salesforce イベント（オンラインと現地開催）。網羅的な一覧ではなく、主催者のページで確認できた日程のみを掲載しています（2026年12月28日確認）。「参加済み」は自分が参加したイベントです。", "Acara Salesforce yang saya ikuti, daring maupun tatap muka. Bukan daftar lengkap: hanya tanggal yang bisa saya pastikan di halaman penyelenggara, diperiksa 28 Desember 2026. \"Saya hadir\" menandai acara yang saya datangi sendiri.", "فعاليات Salesforce التي أتابعها، عبر الإنترنت وحضورياً. ليست قائمة كاملة: فقط المواعيد التي تأكدت منها في صفحة المنظّم، وتمت مراجعتها في 28 ديسمبر 2026. تشير \"حضرتها\" إلى ما حضرته بنفسي."],
+["Events", "Etkinlikler", "Events", "Événements", "Eventos", "इवेंट", "活动", "イベント", "Acara", "الفعاليات"],
+["Search events", "Etkinliklerde ara", "Events durchsuchen", "Rechercher un événement", "Buscar eventos", "इवेंट खोजें", "搜索活动", "イベントを検索", "Cari acara", "ابحث في الفعاليات"],
+["When", "Zaman", "Wann", "Quand", "Cuándo", "कब", "时间", "時期", "Waktu", "الوقت"],
+["Type", "Tür", "Art", "Type", "Tipo", "प्रकार", "类型", "種類", "Jenis", "النوع"],
+["Where", "Yer", "Wo", "Où", "Dónde", "कहाँ", "地点", "場所", "Tempat", "المكان"],
+["Upcoming", "Yaklaşan", "Demnächst", "À venir", "Próximos", "आने वाले", "即将举行", "今後", "Mendatang", "القادمة"],
+["Past", "Geçmiş", "Vergangen", "Passés", "Pasados", "बीते", "往期", "過去", "Lewat", "السابقة"],
+["All", "Tümü", "Alle", "Tous", "Todos", "सभी", "全部", "すべて", "Semua", "الكل"],
+["Webinar", "Webinar", "Webinar", "Webinaire", "Webinar", "वेबिनार", "网络研讨会", "ウェビナー", "Webinar", "ندوة عبر الإنترنت"],
+["Conference", "Konferans", "Konferenz", "Conférence", "Conferencia", "कॉन्फ़्रेंस", "大会", "カンファレンス", "Konferensi", "مؤتمر"],
+["Seminar & meetup", "Seminer ve buluşma", "Seminar & Meetup", "Séminaire et meetup", "Seminario y meetup", "सेमिनार और मीटअप", "研讨会与聚会", "セミナー・ミートアップ", "Seminar & meetup", "ندوة ولقاء"],
+["Video", "Video", "Video", "Vidéo", "Vídeo", "वीडियो", "视频", "動画", "Video", "فيديو"],
+["Online", "Online", "Online", "En ligne", "En línea", "ऑनलाइन", "线上", "オンライン", "Daring", "عبر الإنترنت"],
+["Türkiye", "Türkiye", "Türkei", "Turquie", "Turquía", "तुर्किये", "土耳其", "トルコ", "Turki", "تركيا"],
+["America", "Amerika", "Amerika", "Amérique", "América", "अमेरिका", "美洲", "アメリカ", "Amerika", "أمريكا"],
+["Europe", "Avrupa", "Europa", "Europe", "Europa", "यूरोप", "欧洲", "ヨーロッパ", "Eropa", "أوروبا"],
+["See all events", "Tüm etkinlikleri gör", "Alle Termine ansehen", "Voir tous les événements", "Ver todos los eventos", "सभी इवेंट देखें", "查看全部活动", "すべてのイベントを見る", "Lihat semua acara", "عرض كل الفعاليات"],
+["Show upcoming only", "Yalnız yaklaşanlar", "Nur kommende zeigen", "Seulement à venir", "Solo próximos", "केवल आने वाले", "仅看即将举行", "今後の予定のみ", "Hanya yang mendatang", "القادمة فقط"],
+["Coming soon", "Çok yakında", "Demnächst", "Bientôt", "Muy pronto", "बहुत जल्द", "即将开始", "まもなく開催", "Segera", "قريباً جداً"],
+["Completed", "Tamamlandı", "Abgeschlossen", "Terminé", "Finalizado", "संपन्न", "已结束", "終了", "Selesai", "انتهت"],
+["Watch on demand", "Kayıttan izle", "Aufzeichnung ansehen", "À revoir", "Ver grabación", "रिकॉर्डिंग देखें", "观看回放", "録画を見る", "Tonton rekaman", "شاهد التسجيل"],
+["Recordings", "Kayıtlar", "Aufzeichnungen", "Enregistrements", "Grabaciones", "रिकॉर्डिंग", "回放", "録画", "Rekaman", "التسجيلات"],
+["Attended", "Katıldım", "Teilgenommen", "J’y étais", "Asistí", "मैं गया था", "已参加", "参加済み", "Saya hadir", "حضرتها"],
 ['Portfolio','Portfolyo','Portfolio','Portfolio','Portafolio'],
 ['Blog','Blog','Blog','Blog','Blog'],
 ['Repos','Repos','Repos','Dépôts','Repos'],
@@ -10,7 +34,7 @@ const D=new Map([
 ['Sites','Siteler','Websites','Sites','Sitios'],
 ['Books','Kitaplar','Bücher','Livres','Libros'],
 ['AI News','AI Haberleri','KI-News','Actus IA','Noticias de IA'],
-['Events','Etkinlikler','Events','Événements','Eventos'],
+['Completed · Watch on demand','Tamamlandı · Kayıttan izle','Abgeschlossen · Aufzeichnung ansehen','Terminé · À revoir','Finalizado · Ver grabación'],
 ['Roadmap','Yol Haritası','Roadmap','Parcours','Hoja de ruta'],
 ['Typing','10 Parmak','Tippen','Dactylo','Mecanografía'],
 ['GitHub repos','GitHub repoları','GitHub-Repos','Dépôts GitHub','Repositorios de GitHub'],
@@ -21,9 +45,6 @@ const D=new Map([
 ['Slack workspaces','Slack workspace’leri','Slack-Workspaces','Espaces Slack','Espacios de Slack'],
 ['Meet people','İnsanlarla tanış','Leute treffen','Rencontrer','Conocer gente'],
 ['No upcoming event confirmed yet','Henüz kesinleşmiş etkinlik yok','Noch kein Termin bestätigt','Aucun événement confirmé pour l’instant','Aún no hay eventos confirmados'],
-['Türkiye','Türkiye','Türkei','Turquie','Turquía'],
-['America','Amerika','Amerika','Amérique','América'],
-['Europe','Avrupa','Europa','Europe','Europa'],
 ['New from the people and channels we follow','Takip ettiğimiz kişi ve kanallardan yeni','Neues von Personen und Kanälen, denen wir folgen','Nouveautés des personnes et chaînes suivies','Novedades de las personas y canales que seguimos'],
 ['Videos and courses','Videolar ve kurslar','Videos und Kurse','Vidéos et cours','Vídeos y cursos'],
 ['MVPs and Golden Hoodies','MVP’ler ve Golden Hoodie’ler','MVPs und Golden Hoodies','MVP et Golden Hoodies','MVP y Golden Hoodies'],
@@ -53,7 +74,6 @@ const D=new Map([
 ['New here, or changing role?','Yeni misin, rol mü değiştiriyorsun?','Neu hier oder Rollenwechsel?','Nouveau ou en changement de rôle ?','¿Nuevo aquí o cambiando de rol?'],
 ['On this page','Bu sayfada','Auf dieser Seite','Sur cette page','En esta página'],
 ['Related posts','İlgili yazılar','Ähnliche Beiträge','Articles liés','Entradas relacionadas'],
-['All','Tümü','Alle','Tout','Todo'],
 ['All posts','Tüm yazılar','Alle Beiträge','Tous les articles','Todas las entradas'],
 ['AI & Agents','AI ve agent’lar','KI & Agenten','IA et agents','IA y agentes'],
 ['Salesforce','Salesforce','Salesforce','Salesforce','Salesforce'],
@@ -64,6 +84,13 @@ const D=new Map([
 ['Language','Dil','Sprache','Langue','Idioma']
 ,
 ["Loaded live from keybr.com — open in its own tab if it doesn't load here.", "keybr.com’dan canlı yüklenir; burada açılmazsa kendi sekmesinde aç.", "Wird live von keybr.com geladen. Falls es hier nicht lädt, in eigenem Tab öffnen.", "Chargé en direct depuis keybr.com ; s’il ne s’affiche pas ici, ouvre-le dans un onglet.", "Se carga en directo desde keybr.com; si no aparece aquí, ábrelo en su propia pestaña."],
+["Extensions", "Eklentiler", "Erweiterungen", "Extensions", "Extensiones"],
+["Useful extensions", "Faydalı eklentiler", "Nützliche Erweiterungen", "Extensions utiles", "Extensiones útiles"],
+["Browser extensions and tools for Salesforce work, with what to watch out for.", "Salesforce işleri için tarayıcı eklentileri ve araçlar; dikkat edilmesi gerekenlerle.", "Browser-Erweiterungen und Tools für die Salesforce-Arbeit, mit Hinweisen.", "Extensions de navigateur et outils pour Salesforce, avec les points à surveiller.", "Extensiones y herramientas para Salesforce, con lo que conviene vigilar."],
+["Browser extensions", "Tarayıcı eklentileri", "Browser-Erweiterungen", "Extensions de navigateur", "Extensiones de navegador"],
+["For sandboxes only", "Yalnızca sandbox için", "Nur für Sandboxes", "Pour les sandbox uniquement", "Solo para sandbox"],
+["Not browser extensions", "Tarayıcı eklentisi olmayanlar", "Keine Browser-Erweiterungen", "Hors extensions de navigateur", "No son extensiones de navegador"],
+["AI basics", "AI temelleri", "KI-Grundlagen", "Bases de l’IA", "Fundamentos de IA"],
 ["Useful info", "Faydalı Bilgiler", "Nützliches", "Infos utiles", "Información útil"],
 ["Practise touch typing in the browser.", "10 parmak yazmayı tarayıcıda çalış.", "Zehnfingerschreiben im Browser üben.", "Entraîne-toi à la frappe dans le navigateur.", "Practica mecanografía en el navegador."],
 ["Notes on Salesforce and AI-assisted development, every other week.", "İki haftada bir, Salesforce ve AI destekli geliştirme üzerine notlar.", "Alle zwei Wochen Notizen zu Salesforce und KI-gestützter Entwicklung.", "Tous les quinze jours, des notes sur Salesforce et le développement assisté par IA.", "Cada dos semanas, notas sobre Salesforce y desarrollo asistido por IA."],
@@ -75,7 +102,7 @@ const D=new Map([
 ["Sites worth bookmarking for Salesforce work.", "Salesforce işleri için yer imine eklemeye değer siteler.", "Lesezeichen-würdige Websites für die Salesforce-Arbeit.", "Des sites à garder en favori pour le travail Salesforce.", "Sitios que merece la pena guardar para trabajar con Salesforce."],
 ["Books for Salesforce work. The platform changes three times a year, so check the edition before you buy.", "Salesforce işleri için kitaplar. Platform yılda üç kez değiştiği için almadan önce baskıya bak.", "Bücher für die Salesforce-Arbeit. Die Plattform ändert sich dreimal im Jahr, prüfe vor dem Kauf die Auflage.", "Des livres pour travailler avec Salesforce. La plateforme change trois fois par an : vérifie l’édition avant d’acheter.", "Libros para trabajar con Salesforce. La plataforma cambia tres veces al año: revisa la edición antes de comprar."],
 ["What is changing in AI for developers, by topic. Each headline opens the original source.", "Geliştiriciler için AI’da neler değişiyor, konulara göre. Her başlık asıl kaynağı açar.", "Was sich für Entwickler bei KI ändert, nach Themen. Jede Schlagzeile öffnet die Originalquelle.", "Ce qui change dans l’IA pour les développeurs, par thème. Chaque titre ouvre la source d’origine.", "Qué cambia en la IA para desarrolladores, por temas. Cada titular abre la fuente original."],
-["Salesforce events I follow in Türkiye, America and Europe. Not a complete list: only dates I could confirm on the organizer's own page, checked 25 December 2026. \"Attended\" marks the ones I was personally at.", "Türkiye, Amerika ve Avrupa’da takip ettiğim Salesforce etkinlikleri. Tam liste değil: yalnız düzenleyenin kendi sayfasında doğrulayabildiğim tarihler, 25 Aralık 2026’da kontrol edildi. \"Attended\" bizzat katıldıklarımı gösterir.", "Salesforce-Events in der Türkei, Amerika und Europa, die ich verfolge. Keine vollständige Liste: nur Termine, die ich auf der Seite des Veranstalters bestätigen konnte, Stand 25. Dezember 2026. \"Attended\" markiert die, bei denen ich selbst war.", "Les événements Salesforce que je suis en Turquie, en Amérique et en Europe. Liste non exhaustive : seulement les dates confirmées sur la page de l’organisateur, vérifiées le 25 décembre 2026. \"Attended\" marque ceux où j’étais.", "Eventos de Salesforce que sigo en Turquía, América y Europa. No es una lista completa: solo fechas confirmadas en la página del organizador, revisadas el 25 de diciembre de 2026. \"Attended\" marca aquellos en los que estuve."],
+["Salesforce events I follow in Türkiye, America and Europe. Not a complete list: only dates I could confirm on the organizer's own page, checked 25 December 2026. \"Attended\" marks the ones I was personally at.", "Türkiye, Amerika ve Avrupa’da takip ettiğim Salesforce etkinlikleri. Tam liste değil: yalnız düzenleyenin kendi sayfasında doğrulayabildiğim tarihler, 25 Aralık 2026’da kontrol edildi. \"Katıldım\" etiketi bizzat katıldıklarımı gösterir.", "Salesforce-Events in der Türkei, Amerika und Europa, die ich verfolge. Keine vollständige Liste: nur Termine, die ich auf der Seite des Veranstalters bestätigen konnte, Stand 25. Dezember 2026. \"Attended\" markiert die, bei denen ich selbst war.", "Les événements Salesforce que je suis en Turquie, en Amérique et en Europe. Liste non exhaustive : seulement les dates confirmées sur la page de l’organisateur, vérifiées le 25 décembre 2026. \"Attended\" marque ceux où j’étais.", "Eventos de Salesforce que sigo en Turquía, América y Europa. No es una lista completa: solo fechas confirmadas en la página del organizador, revisadas el 25 de diciembre de 2026. \"Attended\" marca aquellos en los que estuve."],
 ["For Turkish practice, open the settings inside the tool and choose Turkish with the Q or F layout.", "Türkçe alıştırma için aracın içindeki ayarlardan Türkçe’yi ve Q ya da F klavyeyi seç.", "Für türkisches Üben in den Einstellungen des Tools Türkisch mit Q- oder F-Layout wählen.", "Pour t’exercer en turc, choisis dans les réglages de l’outil le turc avec la disposition Q ou F.", "Para practicar en turco, elige en los ajustes de la herramienta turco con la distribución Q o F."],
 ["Salesforce developer. I write about Salesforce and AI-assisted development.", "Salesforce developer. Salesforce ve AI destekli geliştirme üzerine yazıyorum.", "Salesforce-Entwickler. Ich schreibe über Salesforce und KI-gestützte Entwicklung.", "Développeur Salesforce. J’écris sur Salesforce et le développement assisté par IA.", "Desarrollador Salesforce. Escribo sobre Salesforce y desarrollo asistido por IA."],
 ["See my portfolio", "Portfolyomu gör", "Mein Portfolio ansehen", "Voir mon portfolio", "Ver mi portafolio"],
@@ -96,7 +123,7 @@ if(!main||!nav)return;
 let lang='en';
 const seen=new WeakMap(),title=document.title;
 // "📝 Blog", "← Portfolio" and "All 12" keep their icon, arrow and count.
-const tr=s=>{const [,pre,key,post]=s.match(/^([^\p{L}]*)(.*?)(\s*[\d↗]*\s*)$/su)||[],row=D.get(key);return row?pre+row[LANGS.indexOf(lang)]+post:s};
+const tr=s=>{const [,pre,key,post]=s.match(/^([^\p{L}]*)(.*?)(\s*[\d↗]*\s*)$/su)||[],row=D.get(key);return row?pre+(row[LANGS.indexOf(lang)]??key)+post:s};
 function put(node,name,owner){
   const kept=seen.get(node)||{},now=node[name];
   // A value we did not write is a new English source.
@@ -115,7 +142,7 @@ function draw(){
   document.title=title.split(' | ').map(tr).join(' | ');
 }
 // The long menu keeps the four main links; the rest open under "More".
-const extra=[...nav.querySelectorAll('a')].filter(a=>/^(repos|communities|people|sites|books|typing)\.html/.test(a.getAttribute('href')));
+const extra=[...nav.querySelectorAll('a')].filter(a=>/^(repos|communities|people|sites|extensions|books|typing)\.html/.test(a.getAttribute('href')));
 if(extra.length){const more=document.createElement('details'),head=document.createElement('summary'),list=document.createElement('div');more.className='more';head.textContent='💡 Useful info';
   extra[0].before(more);list.append(...extra);more.append(head,list);if(list.querySelector('[aria-current]'))more.classList.add('here');
   addEventListener('click',e=>{if(!more.contains(e.target))more.open=false});
