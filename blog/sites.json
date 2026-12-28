@@ -1,0 +1,824 @@
+{
+ "sections": [
+  {
+   "area": "Salesforce",
+   "title": "Learn and read",
+   "notes": "",
+   "sites": [
+    {
+     "name": "Salesforce Ben",
+     "url": "https://www.salesforceben.com/",
+     "text": "News, guides, certification and career articles for admins, developers and consultants. Good for catching up on a release or comparing how others solved a problem.",
+     "words": "haber rehber sertifika sertifikasyon makale blog news certification",
+     "letters": "SB",
+     "hue": 200,
+     "icon": "../icons/www.salesforceben.com.png"
+    },
+    {
+     "name": "Apex Hours",
+     "url": "https://www.apexhours.com/",
+     "text": "Community-run learning site with sessions, certification tips and best-practice articles. Go here when you want a topic explained by people who use it at work.",
+     "words": "topluluk eğitim oturum makale apex community",
+     "letters": "AH",
+     "hue": 200,
+     "icon": "../icons/www.apexhours.com.png"
+    },
+    {
+     "name": "Trailhead",
+     "url": "https://trailhead.salesforce.com/",
+     "text": "Salesforce’s own free learning paths, with hands-on modules and practice orgs. The usual place to start a new feature or prepare for a certification.",
+     "words": "ücretsiz eğitim öğrenme rozet badge sertifika ders",
+     "letters": "TR",
+     "hue": 200,
+     "icon": "../icons/trailhead.salesforce.com.png"
+    }
+   ],
+   "icon": "book",
+   "hue": 215
+  },
+  {
+   "area": "Salesforce",
+   "title": "Channels and podcasts",
+   "notes": "",
+   "sites": [
+    {
+     "name": "Apex Hours on YouTube",
+     "url": "https://www.youtube.com/@ApexHours",
+     "text": "Recorded community sessions on development, architecture and new features. Useful when you would rather watch someone build it than read about it.",
+     "words": "video youtube kanal eğitim mimari",
+     "letters": "AH",
+     "hue": 30,
+     "icon": "../icons/yt-ApexHours.jpg",
+     "referrer": true
+    },
+    {
+     "name": "Salesforce Developers on YouTube",
+     "url": "https://www.youtube.com/@SalesforceDevs",
+     "text": "The official developer channel: product news, tools and tutorials from Salesforce. Check it around releases to see new developer features in action.",
+     "words": "video youtube kanal resmi geliştirici",
+     "letters": "SD",
+     "hue": 30,
+     "icon": "../icons/yt-SalesforceDevs.jpg",
+     "referrer": true
+    },
+    {
+     "name": "Salesforce Architects on YouTube",
+     "url": "https://www.youtube.com/@SalesforceArchitects",
+     "text": "Official talks, demos and best practices from Salesforce architects and engineers. Helpful for design decisions that go beyond one class or component.",
+     "words": "video youtube kanal mimari architect",
+     "letters": "SA",
+     "hue": 30,
+     "icon": "../icons/yt-SalesforceArchitects.jpg",
+     "referrer": true
+    },
+    {
+     "name": "Salesforce Admins on YouTube",
+     "url": "https://www.youtube.com/@SalesforceAdmins",
+     "text": "The official channel for administrators, with configuration how-tos and release highlights. A clear introduction to features you will set up without code.",
+     "words": "video youtube kanal yönetici admin",
+     "letters": "SA",
+     "hue": 30,
+     "icon": "../icons/yt-SalesforceAdmins.jpg",
+     "referrer": true
+    },
+    {
+     "name": "Salesforce Masterclass",
+     "url": "https://www.youtube.com/@salesforcemasterclass",
+     "text": "Videos from a long-time consultant on data loading, migration, solution design and business analysis. Worth watching before planning a data migration.",
+     "words": "video danışmanlık veri taşıma migration",
+     "letters": "SM",
+     "hue": 30,
+     "icon": "../icons/yt-salesforcemasterclass.jpg",
+     "referrer": true
+    },
+    {
+     "name": "Beyond the Cloud",
+     "url": "https://blog.beyondthecloud.dev/",
+     "text": "Free articles, one-minute tips and open-source libraries from a consultancy team, on Apex, LWC, SOQL, testing and the CLI. Good for practical code patterns.",
+     "words": "apex makale kütüphane library blog",
+     "letters": "BC",
+     "hue": 30,
+     "icon": "../icons/gh-beyond-the-cloud-dev.png",
+     "referrer": true
+    },
+    {
+     "name": "DevOps Diaries",
+     "url": "https://gearset.com/devops-podcast/",
+     "text": "Gearset’s podcast, where community members talk about how their teams release on Salesforce. Listen for real experiences with pipelines, testing and team process.",
+     "words": "podcast devops gearset deploy yayın",
+     "letters": "DD",
+     "hue": 30,
+     "icon": "../icons/gearset.com.png",
+     "referrer": true
+    },
+    {
+     "name": "Focus on Force",
+     "url": "https://focusonforce.com/",
+     "text": "Study guides and practice exams for Salesforce certifications. Use it in the last weeks before an exam to find your weak topics.",
+     "words": "sınav sertifika çalışma rehberi exam certification hazırlık",
+     "letters": "FF",
+     "hue": 30,
+     "icon": "../icons/focusonforce.com.png",
+     "referrer": true
+    }
+   ],
+   "icon": "play",
+   "hue": 350
+  },
+  {
+   "area": "Salesforce",
+   "title": "Official references",
+   "notes": "",
+   "sites": [
+    {
+     "name": "Salesforce Developers",
+     "url": "https://developer.salesforce.com/",
+     "text": "The official home for developer documentation, API references and developer news. Check here first for limits, syntax and supported behaviour.",
+     "words": "dokümantasyon döküman api referans resmi documentation docs",
+     "letters": "SD",
+     "hue": 200,
+     "icon": "../icons/developer.salesforce.com.png"
+    },
+    {
+     "name": "Salesforce Architects",
+     "url": "https://architect.salesforce.com/",
+     "text": "Architecture guides, decision guides and the Well-Architected framework. Read it before choosing between Flow, Apex and integration patterns.",
+     "words": "mimari rehber architecture well-architected resmi",
+     "letters": "SA",
+     "hue": 200
+    },
+    {
+     "name": "Salesforce Admins",
+     "url": "https://admin.salesforce.com/",
+     "text": "Official articles, videos and podcasts for administrators. Good for setup practices and for explaining a feature to non-developers.",
+     "words": "yönetici makale video resmi admin",
+     "letters": "SA",
+     "hue": 200,
+     "icon": "../icons/admin.salesforce.com.png"
+    },
+    {
+     "name": "Salesforce Help",
+     "url": "https://help.salesforce.com/",
+     "text": "Product help articles, setup steps and release notes. The place to confirm how a standard feature behaves and what changed in a release.",
+     "words": "yardım sürüm notları release notes dokümantasyon",
+     "letters": "SH",
+     "hue": 200,
+     "icon": "../icons/help.salesforce.com.png"
+    }
+   ],
+   "icon": "shield",
+   "hue": 190
+  },
+  {
+   "area": "Salesforce",
+   "title": "Handy",
+   "notes": "",
+   "sites": [
+    {
+     "name": "UnofficialSF",
+     "url": "https://unofficialsf.com/",
+     "text": "Flow actions, screen components and articles shared by the community. Look here before writing your own Apex action for a common Flow need.",
+     "words": "flow akış action component topluluk",
+     "letters": "UN",
+     "hue": 200,
+     "icon": "../icons/unofficialsf.com.png"
+    },
+    {
+     "name": "Salesforce Status",
+     "url": "https://status.salesforce.com/",
+     "text": "Live incidents and planned maintenance for each instance. Check it when an org is slow or unreachable before searching your own code.",
+     "words": "durum kesinti bakım arıza instance outage",
+     "letters": "SS",
+     "hue": 200,
+     "icon": "../icons/status.salesforce.com.png"
+    },
+    {
+     "name": "IdeaExchange",
+     "url": "https://ideas.salesforce.com/",
+     "text": "Salesforce’s board where users propose and vote on product ideas. Search it to see whether a missing feature is already planned.",
+     "words": "fikir öneri oylama yol haritası roadmap",
+     "letters": "ID",
+     "hue": 200,
+     "icon": "../icons/ideas.salesforce.com.png"
+    }
+   ],
+   "icon": "bolt",
+   "hue": 45
+  },
+  {
+   "area": "Salesforce",
+   "title": "Practice and challenges",
+   "notes": "",
+   "sites": [
+    {
+     "name": "ApexSandbox",
+     "url": "https://www.apexsandbox.io/",
+     "text": "A growing set of Apex programming problems. Good for short, regular practice on language basics and logic.",
+     "words": "pratik alıştırma soru apex challenge practice",
+     "letters": "AP",
+     "hue": 150,
+     "icon": "../icons/www.apexsandbox.io.png"
+    },
+    {
+     "name": "ApexSensei",
+     "url": "https://apexsensei.com/",
+     "text": "Apex drills aimed at the PD1 certification and interviews, checked automatically in the browser or your own Developer org. Each failed check explains what to fix.",
+     "words": "pratik kodlama sertifika alıştırma challenge practice",
+     "letters": "AP",
+     "hue": 150,
+     "icon": "../icons/apexsensei.com.png"
+    },
+    {
+     "name": "Lightning Challenge",
+     "url": "https://www.lightningchallenges.com/",
+     "text": "Hands-on Salesforce Apex challenges for practice. Useful when you want a task to solve rather than another article.",
+     "words": "pratik kodlama lwc challenge practice alıştırma",
+     "letters": "LC",
+     "hue": 150,
+     "icon": "../icons/www.lightningchallenges.com.png"
+    },
+    {
+     "name": "Learn LWC",
+     "url": "https://www.learn-lwc.com/onboarding",
+     "text": "A hands-on path into Lightning Web Components, learned through practice. Good for a first component or for revising the basics.",
+     "words": "ders eğitim öğren lwc lightning web components bileşen",
+     "letters": "LL",
+     "hue": 150,
+     "icon": "../icons/www.learn-lwc.com.png"
+    },
+    {
+     "name": "Learn Apex",
+     "url": "https://www.learn-apex.com/",
+     "text": "An interactive course that teaches Apex by writing it. Suitable if you know a little programming and want a structured start.",
+     "words": "ders eğitim öğren apex",
+     "letters": "LA",
+     "hue": 150,
+     "icon": "../icons/www.learn-apex.com.png"
+    },
+    {
+     "name": "Forcecode",
+     "url": "https://forcecode.io/",
+     "text": "Apex challenges based on business use cases, with a developer console in the browser. Aimed at interview preparation and job-ready practice.",
+     "words": "pratik kodlama alıştırma practice",
+     "letters": "FO",
+     "hue": 150,
+     "icon": "../icons/forcecode.io.png"
+    },
+    {
+     "name": "Camp Apex",
+     "url": "https://www.campapex.org/",
+     "text": "Apex lessons for beginners with a built-in code editor and challenges. A gentle start if you come from admin work and have not coded before.",
+     "words": "kurs başlangıç yeni başlayan apex course beginner",
+     "letters": "CA",
+     "hue": 150,
+     "icon": "../icons/www.campapex.org.jpg"
+    },
+    {
+     "name": "CampLWC",
+     "url": "https://camplwc.org/",
+     "text": "Lightning Web Components lessons you complete as missions, building instead of watching. Good practice after reading the basics.",
+     "words": "lwc uygulamalı ders tarayıcı bileşen",
+     "letters": "CL",
+     "hue": 150
+    },
+    {
+     "name": "Trailhead Titans",
+     "url": "https://trailheadtitans.com/",
+     "text": "A community site with posts around Trailhead and Salesforce learning. Browse it for study motivation and others’ tips.",
+     "words": "topluluk trailhead community",
+     "letters": "TT",
+     "hue": 150,
+     "icon": "../icons/trailheadtitans.com.png"
+    }
+   ],
+   "icon": "target",
+   "hue": 140
+  },
+  {
+   "area": "Salesforce",
+   "title": "More blogs",
+   "notes": "",
+   "sites": [
+    {
+     "name": "SalesforceStack",
+     "url": "https://salesforcestack.com/",
+     "text": "Developer articles, code examples and community contributions on Salesforce. Handy for a worked example of a specific pattern.",
+     "words": "blog makale desen pattern geliştirici",
+     "letters": "SA",
+     "hue": 260,
+     "icon": "../icons/salesforcestack.com.jpg"
+    },
+    {
+     "name": "Salesforce Troop",
+     "url": "https://www.salesforcetroop.com/",
+     "text": "Tutorials for developers and admins, with many Lightning Web Components examples. Good for a quick sample you can adapt.",
+     "words": "blog eğitim tutorial admin geliştirici",
+     "letters": "ST",
+     "hue": 260,
+     "icon": "../icons/www.salesforcetroop.com.png"
+    }
+   ],
+   "icon": "pen",
+   "hue": 270
+  },
+  {
+   "area": "Salesforce",
+   "title": "Components and frameworks",
+   "notes": "",
+   "sites": [
+    {
+     "name": "Component Library",
+     "url": "https://developer.salesforce.com/docs/component-library/overview/components",
+     "text": "Reference and live examples for the base Lightning components. Check it before building something that may already exist.",
+     "words": "bileşen lightning referans dokümantasyon component",
+     "letters": "CL",
+     "hue": 30,
+     "icon": "../icons/developer.salesforce.com.png"
+    },
+    {
+     "name": "Lightning Design System",
+     "url": "https://www.lightningdesignsystem.com/",
+     "text": "Documentation for Salesforce’s design system, now SLDS 2: styles, tokens and component guidelines. Use it to make custom components look native.",
+     "words": "tasarım stil css slds design bileşen",
+     "letters": "LD",
+     "hue": 30,
+     "icon": "../icons/www.lightningdesignsystem.com.png"
+    },
+    {
+     "name": "fflib",
+     "url": "https://fflib.dev/",
+     "text": "Unofficial documentation for the Apex Enterprise Patterns framework: service, domain and selector layers. Read it when a codebase needs structure as it grows.",
+     "words": "framework mimari enterprise patterns desen",
+     "letters": "FF",
+     "hue": 30,
+     "icon": "../icons/fflib.dev.png"
+    }
+   ],
+   "icon": "blocks",
+   "hue": 300
+  },
+  {
+   "area": "Salesforce",
+   "title": "Interviews and careers",
+   "notes": "",
+   "sites": [
+    {
+     "name": "SF Interview Pro",
+     "url": "https://www.sfinterviewpro.com/",
+     "text": "Free interview questions on triggers, LWC, SOQL, Data Cloud, Agentforce and integration, written by a Salesforce developer. Good for a self-check before an interview.",
+     "words": "mülakat iş görüşmesi soru interview kariyer",
+     "letters": "SI",
+     "hue": 340,
+     "icon": "../icons/www.sfinterviewpro.com.png"
+    },
+    {
+     "name": "Salesforce Interview Handbook",
+     "url": "https://github.com/usmanovs/salesforce-interview-handbook",
+     "text": "Interview preparation notes collected in a GitHub repository. Easy to skim topic by topic and to fork with your own notes.",
+     "words": "mülakat iş görüşmesi hazırlık not github interview",
+     "letters": "SI",
+     "hue": 340,
+     "icon": "../icons/github.com.png"
+    },
+    {
+     "name": "Talent Stacker",
+     "url": "https://talentstackerstaffing.com/",
+     "text": "A community and program for starting a Salesforce career without prior experience. Useful to point newcomers to.",
+     "words": "kariyer iş başlangıç career job",
+     "letters": "TS",
+     "hue": 340,
+     "icon": "../icons/talentstackerstaffing.com.png"
+    }
+   ],
+   "icon": "case",
+   "hue": 25
+  },
+  {
+   "area": "Salesforce",
+   "title": "Developer tools and extensions",
+   "notes": "<p>Install the Extension Pack and the CLI first. Try tools in a sandbox, and check what a browser extension can read before you add it.</p>",
+   "sites": [
+    {
+     "name": "Salesforce Extension Pack",
+     "url": "https://marketplace.visualstudio.com/items?itemName=salesforce.salesforcedx-vscode",
+     "text": "The official VS Code extensions for Salesforce: deploy, test, debug and write Apex and LWC. Install this first on a new machine.",
+     "words": "vscode vs code eklenti uzantı extension editör",
+     "letters": "SE",
+     "hue": 210
+    },
+    {
+     "name": "Salesforce CLI",
+     "url": "https://developer.salesforce.com/tools/salesforcecli",
+     "text": "The official command line for orgs: deploy, retrieve, test, query and script. The base for any CI/CD pipeline.",
+     "words": "terminal komut satırı deploy test sf araç tool",
+     "letters": "SC",
+     "hue": 210,
+     "icon": "../icons/developer.salesforce.com.png"
+    },
+    {
+     "name": "Salesforce Inspector Reloaded",
+     "url": "https://github.com/tprouvot/Salesforce-Inspector-reloaded",
+     "text": "A browser extension to inspect records and metadata, run queries and import data. Saves many clicks; check your company’s rules before installing.",
+     "words": "tarayıcı eklentisi kayıt sorgu veri import chrome soql araç",
+     "letters": "SI",
+     "hue": 210,
+     "icon": "../icons/github.com.png"
+    },
+    {
+     "name": "Code Analyzer",
+     "url": "https://github.com/forcedotcom/code-analyzer",
+     "text": "Salesforce’s static analysis tool for Apex, LWC and Flow. Run it before a review to catch security and performance problems.",
+     "words": "statik analiz kod kalite apex lwc flow araç",
+     "letters": "CA",
+     "hue": 210,
+     "icon": "../icons/github.com.png"
+    },
+    {
+     "name": "Prettier Apex",
+     "url": "https://github.com/dangmai/prettier-plugin-apex",
+     "text": "A Prettier plugin that formats Apex the same way every time. Ends style discussions in reviews.",
+     "words": "biçimlendirme format kod düzeni araç",
+     "letters": "PA",
+     "hue": 210,
+     "icon": "../icons/github.com.png"
+    },
+    {
+     "name": "Apex Log Analyzer",
+     "url": "https://github.com/certinia/debug-log-analyzer",
+     "text": "A VS Code extension that turns debug logs into flame charts and call trees with SOQL and DML detail. Use it to find where a slow transaction spends time.",
+     "words": "log performans vscode eklenti analiz debug hata ayıklama",
+     "letters": "AL",
+     "hue": 210,
+     "icon": "../icons/github.com.png"
+    },
+    {
+     "name": "sfdx-hardis",
+     "url": "https://github.com/hardisgroupcom/sfdx-hardis",
+     "text": "An open-source toolbox for Salesforce CI/CD, scheduled org monitoring and documentation. Worth a look when a team needs a pipeline without building it all.",
+     "words": "ci cd izleme devops açık kaynak open source araç",
+     "letters": "SH",
+     "hue": 210,
+     "icon": "../icons/github.com.png"
+    }
+   ],
+   "icon": "term",
+   "hue": 240
+  },
+  {
+   "area": "Salesforce",
+   "title": "Free apps and packages",
+   "notes": "<p>Check the licence, the support and the permissions asked, and install in a sandbox first.</p>",
+   "sites": [
+    {
+     "name": "AppExchange",
+     "url": "https://appexchange.salesforce.com/",
+     "text": "Salesforce’s marketplace for apps, now branded AgentExchange. Search here, filtered by free, before building a common feature.",
+     "words": "uygulama mağaza paket ücretsiz app marketplace",
+     "letters": "AP",
+     "hue": 120,
+     "icon": "../icons/appexchange.salesforce.com.png"
+    },
+    {
+     "name": "Nebula Logger",
+     "url": "https://github.com/jongpie/NebulaLogger",
+     "text": "An open-source logging tool built on the platform for Apex, LWC, Flow and integrations. Gives you searchable logs instead of temporary debug statements.",
+     "words": "log kayıt hata apex flow paket",
+     "letters": "NL",
+     "hue": 120,
+     "icon": "../icons/github.com.png"
+    },
+    {
+     "name": "Lookup Rollup Summaries",
+     "url": "https://github.com/SFDO-Community/declarative-lookup-rollup-summaries",
+     "text": "A community-built app (DLRS) for roll-up summaries across lookup relationships without code. Check its limits before using it on large data.",
+     "words": "rollup toplam özet lookup ilişki kodsuz paket",
+     "letters": "LR",
+     "hue": 120,
+     "icon": "../icons/github.com.png"
+    },
+    {
+     "name": "Org Check",
+     "url": "https://github.com/SalesforceLabs/OrgCheck",
+     "text": "A Salesforce Labs app that analyses an org’s metadata and shows technical debt. Run it in a sandbox when you inherit an org.",
+     "words": "teknik borç metadata denetim analiz paket",
+     "letters": "OC",
+     "hue": 120,
+     "icon": "../icons/github.com.png"
+    }
+   ],
+   "icon": "box",
+   "hue": 95
+  },
+  {
+   "area": "General software",
+   "title": "HTML, CSS, JavaScript and LWC",
+   "notes": "<p>Start with MDN and javascript.info, then move to the LWC guide.</p>",
+   "sites": [
+    {
+     "name": "MDN Web Docs",
+     "url": "https://developer.mozilla.org/",
+     "text": "The standard reference for HTML, CSS, JavaScript and web APIs. Look up exact behaviour and browser support here.",
+     "words": "referans dokümantasyon html css javascript web",
+     "letters": "MW",
+     "hue": 20,
+     "icon": "../icons/developer.mozilla.org.png"
+    },
+    {
+     "name": "javascript.info",
+     "url": "https://javascript.info/",
+     "text": "A thorough modern JavaScript tutorial with examples and tasks, from basics to the DOM. Strong background reading before or alongside LWC.",
+     "words": "javascript ders eğitim öğren tutorial",
+     "letters": "JI",
+     "hue": 20,
+     "icon": "../icons/javascript.info.png"
+    },
+    {
+     "name": "freeCodeCamp",
+     "url": "https://www.freecodecamp.org/",
+     "text": "Free interactive courses with projects and certificates. Good when you want to learn by finishing small builds.",
+     "words": "ücretsiz kurs proje eğitim free course",
+     "letters": "FR",
+     "hue": 20,
+     "icon": "../icons/www.freecodecamp.org.png"
+    },
+    {
+     "name": "web.dev Learn",
+     "url": "https://web.dev/learn",
+     "text": "Google’s courses on CSS, accessibility, performance and other web basics. Use it to fill one specific gap properly.",
+     "words": "css erişilebilirlik performans accessibility kurs",
+     "letters": "WD",
+     "hue": 20,
+     "icon": "../icons/web.dev.png"
+    },
+    {
+     "name": "W3Schools",
+     "url": "https://www.w3schools.com/",
+     "text": "Short lessons with a try-it editor for web languages, Python and SQL. Fast for checking syntax or trying a snippet.",
+     "words": "ders html css javascript deneme editör",
+     "letters": "W3",
+     "hue": 20,
+     "icon": "../icons/www.w3schools.com.png"
+    },
+    {
+     "name": "CSS-Tricks",
+     "url": "https://css-tricks.com/",
+     "text": "Articles and guides on front-end work, especially CSS layout. Its Flexbox and Grid guides are handy to keep open.",
+     "words": "css flexbox grid yerleşim layout rehber",
+     "letters": "CT",
+     "hue": 20,
+     "icon": "../icons/css-tricks.com.png"
+    },
+    {
+     "name": "Flexbox Froggy",
+     "url": "https://flexboxfroggy.com/",
+     "text": "A small game that teaches CSS Flexbox by moving frogs into place. Ten minutes here makes alignment much clearer.",
+     "words": "css flexbox oyun game öğren",
+     "letters": "FF",
+     "hue": 20,
+     "icon": "../icons/flexboxfroggy.com.png"
+    },
+    {
+     "name": "LWC.dev",
+     "url": "https://lwc.dev/",
+     "text": "The open-source Lightning Web Components guide and playground. Try component ideas without an org.",
+     "words": "lwc rehber deneme playground bileşen",
+     "letters": "LD",
+     "hue": 20
+    },
+    {
+     "name": "Learn LWC",
+     "url": "https://www.learn-lwc.com/onboarding",
+     "text": "A hands-on path into Lightning Web Components, learned through practice. Good for a first component or for revising the basics.",
+     "words": "ders eğitim öğren lwc lightning web components bileşen",
+     "letters": "LL",
+     "hue": 150,
+     "icon": "../icons/www.learn-lwc.com.png"
+    }
+   ],
+   "icon": "code",
+   "hue": 12
+  },
+  {
+   "area": "General software",
+   "title": "Algorithms and problem solving",
+   "notes": "<p>Learn a topic on NeetCode or VisuAlgo, then practise on LeetCode or HackerRank.</p>",
+   "sites": [
+    {
+     "name": "LeetCode",
+     "url": "https://leetcode.com/",
+     "text": "Algorithm and data-structure problems by topic and difficulty. The common choice for coding interview practice.",
+     "words": "algoritma soru mülakat pratik problem algorithm",
+     "letters": "LE",
+     "hue": 280,
+     "icon": "../icons/leetcode.com.png"
+    },
+    {
+     "name": "HackerRank",
+     "url": "https://www.hackerrank.com/",
+     "text": "Coding challenges and skill tests, including SQL. Many companies also use it for their hiring tests.",
+     "words": "algoritma sql pratik test problem mülakat",
+     "letters": "HA",
+     "hue": 280,
+     "icon": "../icons/www.hackerrank.com.jpg"
+    },
+    {
+     "name": "NeetCode",
+     "url": "https://neetcode.io/",
+     "text": "A guided path through common interview problems, with courses and explanations. Use it to decide what to solve next.",
+     "words": "algoritma mülakat yol practice problem",
+     "letters": "NE",
+     "hue": 280,
+     "icon": "../icons/neetcode.io.png"
+    },
+    {
+     "name": "Codewars",
+     "url": "https://www.codewars.com/",
+     "text": "Short coding exercises ranked by level, in many languages. Compare your solution with others after solving.",
+     "words": "alıştırma pratik kodlama seviye kata",
+     "letters": "CO",
+     "hue": 280,
+     "icon": "../icons/www.codewars.com.jpg"
+    },
+    {
+     "name": "Exercism",
+     "url": "https://exercism.org/",
+     "text": "Free practice in many languages with optional human mentoring. Good when you want feedback, not only a passing test.",
+     "words": "alıştırma pratik mentor javascript",
+     "letters": "EX",
+     "hue": 280,
+     "icon": "../icons/exercism.org.png"
+    },
+    {
+     "name": "VisuAlgo",
+     "url": "https://visualgo.net/",
+     "text": "Animations of data structures and algorithms, made at the National University of Singapore. Watch how sorting or graph search actually moves.",
+     "words": "algoritma veri yapıları görsel animasyon data structures",
+     "letters": "VI",
+     "hue": 280,
+     "icon": "../icons/visualgo.net.png"
+    },
+    {
+     "name": "Tutorialspoint",
+     "url": "https://www.tutorialspoint.com/data_structures_algorithms/index.htm",
+     "text": "Plain tutorials on data structures, algorithms and many other topics. Good for a quick first reading.",
+     "words": "ders veri yapıları algoritma tutorial",
+     "letters": "TU",
+     "hue": 280
+    },
+    {
+     "name": "GeeksforGeeks",
+     "url": "https://www.geeksforgeeks.org/",
+     "text": "Explanations, quizzes and practice problems on computer science and interviews. Helpful when you need a second explanation of a topic.",
+     "words": "bilgisayar bilimi algoritma soru açıklama",
+     "letters": "GE",
+     "hue": 280,
+     "icon": "../icons/www.geeksforgeeks.org.png"
+    }
+   ],
+   "icon": "tree",
+   "hue": 165
+  },
+  {
+   "area": "General software",
+   "title": "Free APIs for integration practice",
+   "notes": "<p>Use made-up data only: these are public services. In Apex, add a Named Credential or remote site before a callout.</p><p>Where to start: httpbin or Webhook.site to see your request, JSONPlaceholder or DummyJSON for REST calls, Swagger Petstore for External Services. None of them promises uptime, so mock callouts in tests.</p>",
+   "sites": [
+    {
+     "name": "JSONPlaceholder",
+     "url": "https://jsonplaceholder.typicode.com/",
+     "text": "A free fake REST API with sample resources and all HTTP methods, no signup. Nothing is really saved, so it is safe for trying callouts.",
+     "words": "sahte veri rest api test entegrasyon mock fake",
+     "letters": "JS",
+     "hue": 170,
+     "icon": "../icons/jsonplaceholder.typicode.com.png"
+    },
+    {
+     "name": "httpbin",
+     "url": "https://httpbin.org/",
+     "text": "Returns what you send and lets you ask for status codes, delays and authentication cases. Good for testing how your callout handles errors.",
+     "words": "istek header durum kodu gecikme kimlik doğrulama api test entegrasyon",
+     "letters": "HB",
+     "hue": 170,
+     "icon": "../icons/httpbin.org.png"
+    },
+    {
+     "name": "Postman Echo",
+     "url": "https://postman-echo.com/get",
+     "text": "A simple echo service that returns your request as you sent it. Use it to verify headers and body.",
+     "words": "api test istek entegrasyon echo",
+     "letters": "PE",
+     "hue": 170
+    },
+    {
+     "name": "Webhook.site",
+     "url": "https://webhook.site/",
+     "text": "Gives you a temporary URL that records every request and email sent to it. The quickest way to see what your org actually posts.",
+     "words": "webhook geçici adres istek izleme test entegrasyon",
+     "letters": "WS",
+     "hue": 170,
+     "icon": "../icons/webhook.site.png"
+    },
+    {
+     "name": "Beeceptor",
+     "url": "https://beeceptor.com/",
+     "text": "Creates mock REST, SOAP, GraphQL and gRPC servers with your own responses. Useful when the real system is not ready yet.",
+     "words": "sahte api mock hata yanıt test entegrasyon",
+     "letters": "BE",
+     "hue": 170
+    },
+    {
+     "name": "Open-Meteo",
+     "url": "https://open-meteo.com/",
+     "text": "Weather forecast and history data, free for non-commercial use without an API key. A nice source for a scheduled callout demo.",
+     "words": "hava durumu weather api ücretsiz entegrasyon",
+     "letters": "OM",
+     "hue": 170,
+     "icon": "../icons/open-meteo.com.png"
+    },
+    {
+     "name": "Frankfurter",
+     "url": "https://frankfurter.dev/",
+     "text": "Free, open-source exchange rates from central banks, current and historical, without an API key. Good for currency examples.",
+     "words": "döviz kur currency api ücretsiz entegrasyon",
+     "letters": "FR",
+     "hue": 170,
+     "icon": "../icons/frankfurter.dev.png"
+    },
+    {
+     "name": "PokéAPI",
+     "url": "https://pokeapi.co/",
+     "text": "A REST API of Pokémon data with nested JSON and paging. Fun material for parsing and pagination practice.",
+     "words": "pokemon json sayfalama api pratik",
+     "letters": "PA",
+     "hue": 170,
+     "icon": "../icons/pokeapi.co.jpg"
+    },
+    {
+     "name": "Public APIs list",
+     "url": "https://github.com/public-apis/public-apis",
+     "text": "A large community list of free APIs on GitHub, grouped by topic. Start here when you need data for a new practice project.",
+     "words": "ücretsiz api listesi free entegrasyon",
+     "letters": "PA",
+     "hue": 170,
+     "icon": "../icons/github.com.png"
+    },
+    {
+     "name": "DummyJSON",
+     "url": "https://dummyjson.com/",
+     "text": "A free fake API with products, users, carts and login tokens. Good for paging, search and authentication practice.",
+     "words": "sahte veri ürün kullanıcı token api test mock",
+     "letters": "DJ",
+     "hue": 170,
+     "icon": "../icons/dummyjson.com.png"
+    },
+    {
+     "name": "Swagger Petstore",
+     "url": "https://petstore3.swagger.io/",
+     "text": "The classic sample API with an OpenAPI file. Handy for trying External Services from a specification.",
+     "words": "openapi external services örnek api entegrasyon",
+     "letters": "SP",
+     "hue": 170,
+     "icon": "../icons/petstore3.swagger.io.png"
+    },
+    {
+     "name": "Nager.Date",
+     "url": "https://date.nager.at/",
+     "text": "Public holidays and long weekends for many countries through a simple API. Good for a small scheduled callout.",
+     "words": "resmi tatil holiday api zamanlanmış callout",
+     "letters": "ND",
+     "hue": 170,
+     "icon": "../icons/date.nager.at.png"
+    },
+    {
+     "name": "Random User",
+     "url": "https://randomuser.me/",
+     "text": "Generates made-up people with names, photos and contact details. Use it to load test contacts without real personal data.",
+     "words": "sahte kişi test verisi contact api",
+     "letters": "RU",
+     "hue": 170,
+     "icon": "../icons/randomuser.me.png"
+    },
+    {
+     "name": "Open Library API",
+     "url": "https://openlibrary.org/developers/api",
+     "text": "Open book data from the Internet Archive. Good for building and testing search screens.",
+     "words": "kitap book veri arama api",
+     "letters": "OL",
+     "hue": 170,
+     "icon": "../icons/openlibrary.org.png"
+    },
+    {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/data",
+     "text": "An open database of food products, ingredients and nutrition, looked up by barcode. Large, uneven JSON that resembles real integrations.",
+     "words": "yiyecek gıda ürün barkod json api",
+     "letters": "OF",
+     "hue": 170,
+     "icon": "../icons/world.openfoodfacts.org.png"
+    }
+   ],
+   "icon": "plug",
+   "hue": 320
+  }
+ ]
+}

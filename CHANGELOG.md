@@ -6,6 +6,12 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.82.0 — 2026-12-29
+
+- The sites page is built from a data file (blog/sites.json) and grouped into two areas: Salesforce and General software.
+- List pages have collapsible sections with their own icon, colour and a preview of what is inside.
+- Every site has a fuller description, and search also matches keywords and addresses.
+
 ## 1.81.0 — 2026-12-29
 
 - The home page shows four strengths under the introduction: 20+ production releases, 250+ QA test rounds, e-signature product ownership, client issues and hotfixes.

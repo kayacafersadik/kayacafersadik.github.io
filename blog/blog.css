@@ -56,3 +56,32 @@ main .tiles a.card.event.past{opacity:.82}
 .event .tag.hot{background:hsl(45 95% 52%);border-color:transparent;color:#1c1500}
 @media(max-width:520px){.event-row{grid-template-columns:1fr;gap:4px}.event-row .rowname{margin:0}}
 .event .dates{margin:0;color:var(--muted);font-size:.82rem}
+.filters .areas button{font-weight:700;padding-block:9px;border-width:2px}
+.filters .areas{padding-bottom:10px;border-bottom:1px solid var(--line)}
+main.lists.folds h2:not([data-recent]){margin:12px 0 0;font-size:1.1rem}
+main.lists.folds h2 .fold{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;align-items:center;gap:14px;width:100%;padding:14px 18px 14px 14px;font:inherit;text-align:start;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:18px;background:radial-gradient(120% 180% at 0 0,hsl(var(--h) 80% 55% / .16),transparent 55%);transition:border-color .2s,transform .2s}
+main.lists.folds h2 .fold:hover{border-color:hsl(var(--h) 75% 55% / .7);transform:translateY(-1px)}
+main.lists.folds h2 .fold:focus-visible{outline:2px solid hsl(var(--h) 75% 55%);outline-offset:2px}
+.fold .tile{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;color:#fff;font-weight:800;background:linear-gradient(145deg,hsl(var(--h) 72% 54%),hsl(calc(var(--h) + 35) 70% 40%));box-shadow:0 6px 18px -8px hsl(var(--h) 80% 50%)}
+.fold .tile svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fold .words{display:grid;gap:3px;min-width:0}
+.fold .ft{font-weight:750;letter-spacing:-.01em;line-height:1.25}
+.fold .peek{font-size:.8rem;font-weight:400;opacity:.66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fold .faces{display:flex}
+.fold .faces .badge{position:relative;display:grid;place-items:center;width:28px;height:28px;margin:0 0 0 -8px;padding:0;border-radius:50%;border:2px solid var(--line);font-size:.6rem;font-style:normal;overflow:hidden}
+.fold .faces .badge img{position:absolute;inset:0;width:100%;height:100%;padding:3px;box-sizing:border-box;background:#fff;object-fit:contain}
+main.lists.folds h2 .fold small{min-width:30px;padding:3px 9px;border-radius:99px;background:hsl(var(--h) 75% 55% / .2);font-size:.75rem;font-weight:700;text-align:center}
+.fold .turn{width:8px;height:8px;margin-top:-4px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);transition:transform .2s}
+main.lists.folds h2 .fold[aria-expanded=true]{border-color:hsl(var(--h) 75% 55% / .6)}
+.fold[aria-expanded=true] .turn{margin-top:4px;transform:rotate(225deg)}
+.fold[aria-expanded=true] .peek{display:none}
+.fold[aria-expanded=true] .faces{visibility:hidden}
+.areahead{display:flex;align-items:center;gap:14px;margin:34px 0 4px;font-size:1.45rem;font-weight:800;letter-spacing:-.02em}
+.areahead::after{content:"";flex:1;height:1px;background:var(--line)}
+.areahead[hidden]{display:none}
+@media (max-width:560px){main.lists.folds h2 .fold{grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;padding:12px}.fold .faces{display:none}.fold .tile{width:40px;height:40px;border-radius:12px}.fold .peek{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
+@media (prefers-reduced-motion:reduce){main.lists.folds h2 .fold,.fold .turn{transition:none}}
+.filters .foldtools button{border-style:dashed}
+.filters .chips[hidden]{display:none}
+.filters .foldtools{justify-content:flex-end}
+main.lists.folds h2:not([data-recent])+*{margin-top:12px}

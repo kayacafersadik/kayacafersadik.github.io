@@ -2,6 +2,12 @@
 (()=>{'use strict';
 const LANGS=['en','tr','de','fr','es','hi','zh','ja','id','ar'];
 const D=new Map([
+['Open all','Hepsini aç','Alle öffnen','Tout ouvrir','Abrir todo'],
+['Close all','Hepsini kapat','Alle schließen','Tout fermer','Cerrar todo'],
+['Sites worth bookmarking, sorted by area.','Yer imine eklemeye değer siteler, alanlara ayrılmış.','Lesezeichenwürdige Seiten, nach Bereich sortiert.','Des sites à garder en favori, classés par domaine.','Sitios para guardar, ordenados por área.'],
+['All areas','Tüm alanlar','Alle Bereiche','Tous les domaines','Todas las áreas'],
+['General software','Genel yazılım','Allgemeine Software','Développement général','Software general'],
+['Recently added','Yeni eklenenler','Neu hinzugefügt','Ajouts récents','Añadidos recientemente'],
 ['Useful sites I found','Bulduğum faydalı siteler','Nützliche Websites, die ich gefunden habe','Les sites utiles que j’ai trouvés','Sitios útiles que he encontrado'],
 ["Salesforce events I follow, online and on site. Not a complete list: only dates I could confirm on the organizer’s own page, checked 28 December 2026. \"Attended\" marks the ones I was personally at.", "Takip ettiğim Salesforce etkinlikleri, online ve yüz yüze. Tam liste değil: yalnız düzenleyenin kendi sayfasında doğrulayabildiğim tarihler, 28 Aralık 2026’da kontrol edildi. \"Katıldım\" etiketi bizzat katıldıklarımı gösterir.", "Salesforce-Events, die ich verfolge, online und vor Ort. Keine vollständige Liste: nur Termine, die ich auf der Seite des Veranstalters bestätigen konnte, geprüft am 28. Dezember 2026. „Teilgenommen“ markiert die, bei denen ich selbst war.", "Les événements Salesforce que je suis, en ligne et sur place. Liste non exhaustive : uniquement les dates confirmées sur la page de l’organisateur, vérifiées le 28 décembre 2026. « J’y étais » indique ceux auxquels j’ai participé.", "Eventos de Salesforce que sigo, en línea y presenciales. No es una lista completa: solo fechas confirmadas en la página del organizador, revisadas el 28 de diciembre de 2026. \"Asistí\" marca aquellos en los que estuve.", "Salesforce के वे इवेंट जिन पर मेरी नज़र रहती है, ऑनलाइन और आमने-सामने। यह पूरी सूची नहीं है: केवल वे तारीख़ें जिनकी पुष्टि मैं आयोजक के अपने पेज पर कर सका, 28 दिसंबर 2026 को जाँची गईं। \"मैं गया था\" उन इवेंट पर लगा है जिनमें मैं खुद शामिल हुआ।", "我关注的 Salesforce 活动，包括线上和线下。并非完整清单：只列出我能在主办方页面上确认的日期，核对于 2026 年 12 月 28 日。“已参加”表示我本人到场的活动。", "私がフォローしている Salesforce イベント（オンラインと現地開催）。網羅的な一覧ではなく、主催者のページで確認できた日程のみを掲載しています（2026年12月28日確認）。「参加済み」は自分が参加したイベントです。", "Acara Salesforce yang saya ikuti, daring maupun tatap muka. Bukan daftar lengkap: hanya tanggal yang bisa saya pastikan di halaman penyelenggara, diperiksa 28 Desember 2026. \"Saya hadir\" menandai acara yang saya datangi sendiri.", "فعاليات Salesforce التي أتابعها، عبر الإنترنت وحضورياً. ليست قائمة كاملة: فقط المواعيد التي تأكدت منها في صفحة المنظّم، وتمت مراجعتها في 28 ديسمبر 2026. تشير \"حضرتها\" إلى ما حضرته بنفسي."],
 ["Events", "Etkinlikler", "Events", "Événements", "Eventos", "इवेंट", "活动", "イベント", "Acara", "الفعاليات"],
@@ -134,7 +140,7 @@ function put(node,name,owner){
   if(next!==source)owner.lang=lang;else if(owner.lang===lang&&lang!=='en')owner.removeAttribute('lang');
 }
 function draw(){
-  document.querySelectorAll('.topnav a,.more summary,h1,h2,h3,p.meta,#empty,.side p,.side a,.step .meta,.filters button,.chip,.topic>span:first-child,.toc-small summary,.consent-link').forEach(e=>{
+  document.querySelectorAll('.topnav a,.more summary,h1,h2,h3,p.meta,#empty,.side p,.side a,.step .meta,.filters button,.ft,.areahead,.chip,.topic>span:first-child,.toc-small summary,.consent-link').forEach(e=>{
     e.removeAttribute('lang');e.childNodes.forEach(n=>{if(n.nodeType===3&&n.nodeValue.trim())put(n,'nodeValue',e)})});
   document.querySelectorAll('input[type=search]').forEach(e=>{e.removeAttribute('lang');put(e,'placeholder',e);put(e,'ariaLabel',e)});
   // Month headings on the post list ("December 2026").
