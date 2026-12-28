@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-29",
+      "text": "v1.79.0 · The Dragin experience page is rebuilt: four tabs, each opening one work as a large picture stage with what changed, the problem and what was done; testing is shown as five numbered steps.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-29",
       "text": "v1.78.0 · Project cards slide (arrows, dots, drag, play and pause) at one fixed size, each with a small product-screen picture in ten languages and icons on its tags.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-28",
       "text": "v1.77.0 · Events page redesigned: search, filters by time, type and place, month headings, date tiles and status tags, with text in the chosen language.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-28",
-      "text": "v1.76.0 · A CV page with a print layout, linked from the contact section, and an email link.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
