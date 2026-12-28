@@ -6,6 +6,12 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.78.0 — 2026-12-29
+
+- Project cards slide (arrows, dots, drag, play and pause) at one fixed size, each with a small product-screen picture in ten languages and icons on its tags.
+- The Zoom project now says what it is: meetings, calls and SMS started from a Salesforce record, with recordings and transcripts to view and download.
+- Technology groups open and close; e-signature and document generation, AI tools and Bitwarden are listed.
+
 ## 1.77.0 — 2026-12-28
 
 - Events page redesigned: search, filters by time, type and place, month headings, date tiles and status tags, with text in the chosen language.
