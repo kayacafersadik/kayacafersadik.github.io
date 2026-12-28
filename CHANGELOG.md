@@ -6,6 +6,12 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.79.0 — 2026-12-29
+
+- The Dragin experience page is rebuilt: four tabs, each opening one work as a large picture stage with what changed, the problem and what was done; testing is shown as five numbered steps.
+- A fourth professional card, Test Automation and QA.
+- The link to the experience page now reads "View experience details"; test rounds read 250+ and Playwright is listed with Gearset UI Automation.
+
 ## 1.78.0 — 2026-12-29
 
 - Project cards slide (arrows, dots, drag, play and pause) at one fixed size, each with a small product-screen picture in ten languages and icons on its tags.
