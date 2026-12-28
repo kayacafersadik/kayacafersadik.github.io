@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.82.1 — 2026-12-29
+
+- Learn LWC is listed once, under Practice and challenges.
+
 ## 1.82.0 — 2026-12-29
 
 - The sites page is built from a data file (blog/sites.json) and grouped into two areas: Salesforce and General software.

@@ -584,15 +584,6 @@
      "words": "lwc rehber deneme playground bileşen",
      "letters": "LD",
      "hue": 20
-    },
-    {
-     "name": "Learn LWC",
-     "url": "https://www.learn-lwc.com/onboarding",
-     "text": "A hands-on path into Lightning Web Components, learned through practice. Good for a first component or for revising the basics.",
-     "words": "ders eğitim öğren lwc lightning web components bileşen",
-     "letters": "LL",
-     "hue": 150,
-     "icon": "../icons/www.learn-lwc.com.png"
     }
    ],
    "icon": "code",
