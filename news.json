@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-29",
+      "text": "v1.82.1 · Learn LWC is listed once, under Practice and challenges.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-29",
       "text": "v1.82.0 · The sites page is built from a data file (blog/sites.json) and grouped into two areas: Salesforce and General software.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-29",
       "text": "v1.81.0 · The home page shows four strengths under the introduction: 20+ production releases, 250+ QA test rounds, e-signature product ownership, client issues and hotfixes.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-29",
-      "text": "v1.80.0 · The three project pages match the Dragin page: project switcher, a large picture stage, the flow in three numbered steps and fact cards; the Zoom page gains \"How it flows\".",
       "url": "CHANGELOG.md",
       "level": "update"
     }
