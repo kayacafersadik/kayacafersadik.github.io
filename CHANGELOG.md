@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.3 — 2026-12-30
+
+- Kilim page: what 0.6.1 fixes (long file names, over-long values, duplicate matches).
+
 ## 1.93.2 — 2026-12-30
 
 - Home: the Kilim card now describes the related list, the file shelf and player and the warning banner.
