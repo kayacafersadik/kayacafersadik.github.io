@@ -6,6 +6,12 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.92.0 — 2026-12-29
+
+- Home: projects now come before the career road on every screen, and the menu follows the same order.
+- Phones and narrow tablets: sub-pages open their links from the same menu button as the home page.
+- Blog: post dates, reading time, tags, the roadmap card and the ticker dates follow the chosen language.
+
 ## 1.91.5 — 2026-12-29
 
 - Home: the experience section is a winding career road again, on phones too.

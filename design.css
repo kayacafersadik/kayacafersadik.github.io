@@ -354,3 +354,10 @@ html[dir=rtl] body .agent-tab{right:auto;left:18px}
 /* Home footer: the three small links share one line. */
 .g-home .footer-inner>div:first-child>p:nth-of-type(n+3):nth-of-type(-n+5){display:inline-block;margin:0 16px 0 0}
 
+
+/* Sub pages: below the home page's breakpoint the links open from the menu button. */
+.sub-menu{display:none!important}
+@media(max-width:1000px){.sub-menu{display:grid!important}
+html .nav:has(.sub-menu) .links{display:none}
+html .nav.open:has(.sub-menu) .links{display:flex;flex-direction:column;gap:6px;position:absolute;top:calc(100% + 8px);left:0;right:0;padding:16px 22px;background:var(--bg);border:1px solid var(--g-edge);border-radius:var(--r-l);box-shadow:var(--g-shadow)}
+html .nav:has(.sub-menu) .links a{padding:8px}}

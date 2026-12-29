@@ -2,6 +2,10 @@
 (()=>{'use strict';
 const LANGS=['en','tr','de','fr','es','hi','zh','ja','id','ar'];
 const D=new Map([
+["updated", "güncellendi", "aktualisiert", "mis à jour", "actualizado"],
+["min read", "dk okuma", "Min. Lesezeit", "min de lecture", "min de lectura"],
+["Salesforce roadmap for beginners", "Yeni başlayanlar için Salesforce yol haritası", "Salesforce-Lernpfad für Einsteiger", "Parcours Salesforce pour débutants", "Ruta de Salesforce para principiantes"],
+["Role-based learning path with certification stops, in Turkish and English. 🚧 Still growing.", "Sertifika duraklarıyla role göre öğrenme yolu, Türkçe ve İngilizce. 🚧 Büyümeye devam ediyor.", "Rollenbasierter Lernpfad mit Zertifizierungsstationen, auf Türkisch und Englisch. 🚧 Wächst noch.", "Parcours par rôle avec étapes de certification, en turc et en anglais. 🚧 En construction.", "Ruta por rol con paradas de certificación, en turco e inglés. 🚧 Sigue creciendo."],
 ['Useful skills','Faydalı skill’ler','Nützliche Skills','Skills utiles','Skills útiles'],
 ['Free AI courses','Ücretsiz AI eğitimleri','Kostenlose KI-Kurse','Cours d’IA gratuits','Cursos de IA gratuitos'],
 ['Courses you can take without paying.','Ücret ödemeden alabileceğin eğitimler.','Kurse, die du ohne Bezahlung belegen kannst.','Des cours à suivre sans payer.','Cursos que puedes hacer sin pagar.'],
@@ -136,7 +140,10 @@ if(!main||!nav)return;
 let lang='en';
 const seen=new WeakMap(),title=document.title;
 // "📝 Blog", "← Portfolio" and "All 12" keep their icon, arrow and count.
-const tr=s=>{const [,pre,key,post]=s.match(/^([^\p{L}]*)(.*?)(\s*[\d↗]*\s*)$/su)||[],row=D.get(key);return row?pre+(row[LANGS.indexOf(lang)]??key)+post:s};
+// "28 December 2026 · 2 min read" on the post rows: the date in the chosen language, then the reading time.
+const tr=s=>{const d=s.match(/^(\s*)(\d{1,2} [A-Z][a-z]+ \d{4}) · (\d+) min read$/);
+  if(d)return lang==='en'?s:d[1]+new Date(d[2]).toLocaleDateString(lang,{day:'numeric',month:'long',year:'numeric'})+' · '+d[3]+' '+D.get('min read')[LANGS.indexOf(lang)];
+  const [,pre,key,post]=s.match(/^([^\p{L}]*)(.*?)(\s*[\d↗]*\s*)$/su)||[],row=D.get(key);return row?pre+(row[LANGS.indexOf(lang)]??key)+post:s};
 function put(node,name,owner){
   const kept=seen.get(node)||{},now=node[name];
   // A value we did not write is a new English source.
@@ -146,12 +153,16 @@ function put(node,name,owner){
   if(next!==source)owner.lang=lang;else if(owner.lang===lang&&lang!=='en')owner.removeAttribute('lang');
 }
 function draw(){
-  document.querySelectorAll('.topnav a,.more summary,h1,h2,h3,p.meta,#empty,.side p,.side a,.step .meta,.filters button,.ft,.areahead,.chip,.topic>span:first-child,.toc-small summary,.ticker-label,.consent-link').forEach(e=>{
+  document.querySelectorAll('.topnav a,.more summary,h1,h2,h3,p.meta,#empty,.side p,.side a,.step .meta,.filters button,.ft,.areahead,.chip,.topic>span:first-child,.toc-small summary,.ticker-label,.consent-link,.feature strong,.feature span,.meta .tag').forEach(e=>{
     e.removeAttribute('lang');e.childNodes.forEach(n=>{if(n.nodeType===3&&n.nodeValue.trim())put(n,'nodeValue',e)})});
   document.querySelectorAll('input[type=search]').forEach(e=>{e.removeAttribute('lang');put(e,'placeholder',e);put(e,'ariaLabel',e)});
   // Month headings on the post list ("December 2026").
   document.querySelectorAll('h2.month').forEach(e=>{const source=e.dataset.en||e.textContent,when=new Date('1 '+source);if(isNaN(when))return;
     e.dataset.en=source;const next=lang==='en'?source:when.toLocaleDateString(lang,{month:'long',year:'numeric'});if(e.textContent!==next)e.textContent=next;if(lang!=='en')e.lang=lang});
+  // Short dates on the news tickers ("19 Dec") and the stock card's "updated 26 Dec, 07:59": no year in the text, so add this one to parse.
+  document.querySelectorAll('.ticker-date,.side.stock p.meta').forEach(e=>{const source=e.dataset.en||e.textContent;e.dataset.en=source;
+    const next=lang==='en'?source:source.replace('updated',()=>D.get('updated')[LANGS.indexOf(lang)]).replace(/\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*/,(d,m)=>{const when=new Date(d.split(' ')[0]+' '+m+' '+new Date().getFullYear());return isNaN(when)?d:when.toLocaleDateString(lang,{day:'numeric',month:'short'})});
+    if(e.textContent!==next)e.textContent=next});
   document.title=title.split(' | ').map(tr).join(' | ');
 }
 // The long menu keeps the four main links; the rest open under "More".
