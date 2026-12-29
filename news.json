@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-29",
+      "text": "v1.93.1 · Blog: the 14 posts with outside links now end with a numbered Sources list.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-29",
       "text": "v1.93.0 · Kilim page: updated to Kilim 0.6.0, with a new section on paste or CSV import and the record warning banner, in every translated language of the page.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-29",
       "text": "v1.92.2 · The Kilim page is listed in the sitemap.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-29",
-      "text": "v1.92.1 · Home: on short desktop windows (such as 1024×768) the hero buttons stay on the first screen.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
