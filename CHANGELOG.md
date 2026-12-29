@@ -6,6 +6,15 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.88.0 — 2026-12-29
+
+- CV: clearer technology groups with icons, detail for earlier jobs, education after experience, updated Dragin and summary text, one A4 page when printed.
+- A CV link in the header and the phone menu.
+- The home card and the Dragin page say the same as the CV.
+- Five widely recommended agent skills on the Sites page.
+- The blog subtitle no longer promises a posting schedule.
+- Turkish wording for Apex services corrected.
+
 ## 1.87.0 — 2026-12-29
 
 - A project card opens its project when the picture or text is clicked.
