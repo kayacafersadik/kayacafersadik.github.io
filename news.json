@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-29",
+      "text": "v1.92.0 · Home: projects now come before the career road on every screen, and the menu follows the same order.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-29",
       "text": "v1.91.5 · Home: the experience section is a winding career road again, on phones too.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-29",
       "text": "v1.91.4 · The tech bulletin ticker is off the home page; it stays on the blog list, with a translated label.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-29",
-      "text": "v1.91.3 · Sub-pages use the same sun and moon theme button as the home page.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
@@ -373,33 +373,33 @@
   ],
   "people": [
     {
-      "date": "2026-12-28",
-      "text": "Salesforce Developers: Apex Map Keys Are Case-Sensitive",
-      "url": "https://www.youtube.com/shorts/mKG95uwqH4E",
+      "date": "2026-12-29",
+      "text": "Salesforce Developers: Adaptive Language Is Ignored on Voice",
+      "url": "https://www.youtube.com/shorts/DCgj4q7bB7A",
       "source": "Salesforce Hunt",
       "kind": "video",
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-M-Kfh2ugvpF5ZuEtrqCbw"
     },
     {
-      "date": "2026-12-28",
-      "text": "Salesforce Web Console Tip: Run Only the Anonymous Apex You Select",
-      "url": "https://www.youtube.com/shorts/eNHXahw6srs",
+      "date": "2026-12-29",
+      "text": "Salesforce Developers: Call AI Models in Data 360 Python",
+      "url": "https://www.youtube.com/watch?v=5yQ8TN2VUoc",
+      "source": "Salesforce Hunt",
+      "kind": "video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-M-Kfh2ugvpF5ZuEtrqCbw"
+    },
+    {
+      "date": "2026-12-29",
+      "text": "Agentforce Voice: Build an AI Call Center on Salesforce",
+      "url": "https://www.youtube.com/shorts/Wh5hi9HoGFM",
       "source": "Code With Sally",
       "kind": "video",
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmywptYXafX9aeck94wMj5w"
     },
     {
-      "date": "2026-12-27",
-      "text": "Wrong Instance URL? Salesforce Will Block Your API Calls",
-      "url": "https://www.youtube.com/watch?v=vQvh4JrDS80",
-      "source": "Salesforce Hunt",
-      "kind": "video",
-      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-M-Kfh2ugvpF5ZuEtrqCbw"
-    },
-    {
-      "date": "2026-12-27",
-      "text": "JSON Has No Date Type: Fix Invalid Format in Salesforce Apex",
-      "url": "https://www.youtube.com/shorts/mQChGRfLBj4",
+      "date": "2026-12-28",
+      "text": "Salesforce Web Console Tip: Run Only the Anonymous Apex You Select",
+      "url": "https://www.youtube.com/shorts/eNHXahw6srs",
       "source": "Code With Sally",
       "kind": "video",
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmywptYXafX9aeck94wMj5w"
