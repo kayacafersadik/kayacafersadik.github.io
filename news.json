@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-29",
+      "text": "v1.93.0 · Kilim page: updated to Kilim 0.6.0, with a new section on paste or CSV import and the record warning banner, in every translated language of the page.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-29",
       "text": "v1.92.2 · The Kilim page is listed in the sitemap.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-29",
       "text": "v1.92.1 · Home: on short desktop windows (such as 1024×768) the hero buttons stay on the first screen.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-29",
-      "text": "v1.92.0 · Home: projects now come before the career road on every screen, and the menu follows the same order.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
@@ -59,6 +59,14 @@
       "topic": "tools",
       "source": "GitHub",
       "feed": "https://github.blog/ai-and-ml/feed/"
+    },
+    {
+      "date": "2026-12-29",
+      "text": "QCon AI New York 2026: The Future of the Engineering Org",
+      "url": "https://www.infoq.com/news/2026/12/future-engineering-org/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "topic": "industry",
+      "source": "InfoQ",
+      "feed": "https://feed.infoq.com/ai-ml-data-eng/"
     },
     {
       "date": "2026-12-29",
@@ -80,14 +88,6 @@
       "date": "2026-12-26",
       "text": "Netflix at QCon AI NY 2026: One Infrastructure, Every Model",
       "url": "https://www.infoq.com/news/2026/12/netflix-ml-inference-platform/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "topic": "industry",
-      "source": "InfoQ",
-      "feed": "https://feed.infoq.com/ai-ml-data-eng/"
-    },
-    {
-      "date": "2026-12-26",
-      "text": "Cloudflare Infire is a Rust Inference Engine Designed for More Efficient GPU Utilization",
-      "url": "https://www.infoq.com/news/2026/12/cloudflare-infire-rust-inference/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
       "topic": "industry",
       "source": "InfoQ",
       "feed": "https://feed.infoq.com/ai-ml-data-eng/"
@@ -288,6 +288,13 @@
   "tech": [
     {
       "date": "2026-12-29",
+      "text": "TechCrunch: XPeng CEO says humanoid robots could become more profitable than its cars",
+      "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+      "level": "info",
+      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+    },
+    {
+      "date": "2026-12-29",
       "text": "TechCrunch: Nvidia’s biggest startup bets since 2023, from AI labs to robots",
       "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
       "level": "info",
@@ -304,13 +311,6 @@
       "date": "2026-12-28",
       "text": "TechCrunch: AI’s gift to workers in 2027 could be more security holes to patch",
       "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
-      "level": "info",
-      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
-    },
-    {
-      "date": "2026-12-28",
-      "text": "TechCrunch: Can a word-guessing game keep AI under control?",
-      "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
       "level": "info",
       "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
     },
