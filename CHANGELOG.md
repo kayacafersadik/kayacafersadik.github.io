@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.4 — 2026-12-30
+
+- Blog: corrected the partner widget status in the AIforce post, named the three RAG checks, removed a repeated list in the MCP post and marked the passed SOAP login() date.
+
 ## 1.93.3 — 2026-12-30
 
 - Kilim page: what 0.6.1 fixes (long file names, over-long values, duplicate matches).

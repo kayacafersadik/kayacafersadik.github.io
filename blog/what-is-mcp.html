@@ -16,7 +16,7 @@
 <h2>What MCP is</h2>
 <p>MCP is <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener noreferrer">an open standard for connecting AI applications to external systems</a>. A tool is wrapped once as an <strong>MCP server</strong>. An app that speaks the protocol (the <strong>host</strong>) opens an <strong>MCP client</strong> for each server it uses.</p>
 <p>A server can offer <a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener noreferrer">three kinds of things</a>:</p>
-<ul><li><strong>Tools</strong>: actions the assistant can call, such as “search accounts”.</li><li><strong>Resources</strong>: data it can read, such as a file or a record.</li><li><strong>Prompts</strong>: reusable templates for common tasks.</li></ul>
+<ul><li><strong>Tools:</strong> actions the model can ask to run, each with a name, a description and an input schema.</li><li><strong>Resources:</strong> data the app can read and add as context.</li><li><strong>Prompts:</strong> ready-made templates the user can pick.</li></ul>
 <p>The client does not need this list in advance. It asks the server, with calls such as <code>tools/list</code>, and then uses what it finds. Messages are JSON-RPC 2.0, sent over standard input/output for a local server or over HTTP for a remote one.</p>
 <p>In the <a href="https://modelcontextprotocol.io/specification/2026-07-28" target="_blank" rel="noopener noreferrer">2026-07-28 specification</a> the protocol is stateless: each request carries the information the server needs, so older explanations that start with a connection handshake are out of date.</p>
 <h2>MCP does not replace APIs</h2>
@@ -26,8 +26,6 @@
 <p>I run a small memory server of my own. Different coding agents connect to it and read the same project notes, so I can stop in one and continue in another.</p>
 <h2>Inside one request</h2>
 <p><img src="what-is-mcp-flow.svg" width="800" height="1294" style="display:block;width:100%;height:auto;max-width:660px;margin:auto;border-radius:18px" alt="The steps of one MCP request: connect, discover, choose, call and answer."></p>
-<h3>What a server can offer</h3>
-<ul><li><strong>Tools:</strong> actions the model can ask to run, each with a name, a description and an input schema.</li><li><strong>Resources:</strong> data the app can read and add as context.</li><li><strong>Prompts:</strong> ready-made templates the user can pick.</li></ul>
 <h3>Local or remote</h3>
 <p>A <strong>stdio</strong> server runs on your machine as a child process. A <strong>Streamable HTTP</strong> server runs elsewhere and serves many users, so it needs authorization; the specification describes an OAuth based flow. Details are in the <a href="https://modelcontextprotocol.io/specification/2026-07-28" target="_blank" rel="noopener noreferrer">specification</a>.</p>
 <h3>Designing a good tool</h3>

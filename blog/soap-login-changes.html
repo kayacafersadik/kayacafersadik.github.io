@@ -9,11 +9,11 @@
 <h2>The dates</h2>
 <ul>
 <li><strong>1 December 2026 (in force):</strong> the user needs the <strong>Use Any API Auth</strong> permission, in every org and environment. Without it the login fails.</li>
-<li><strong>15 December 2026 in sandboxes, 31 January 2027 in production:</strong> from a broad login IP range, <code>login()</code> also needs a security token (or mutual TLS). Broad means larger than /8 for IPv4 or /29 for IPv6. Login History shows <code>TOKEN_REQUIRED</code>.</li>
+<li><strong>15 December 2026 in sandboxes (this date has passed), 31 January 2027 in production:</strong> from a broad login IP range, <code>login()</code> also needs a security token (or mutual TLS). Broad means larger than /8 for IPv4 or /29 for IPv6. Login History shows <code>TOKEN_REQUIRED</code>.</li>
 <li><strong>Same dates:</strong> <code>login()</code> is switched off in orgs that had no SOAP login in the previous six months. It is a one-time check, so a yearly or disaster recovery job can be caught by it.</li>
 <li><strong>Summer ’27:</strong> <code>login()</code> is removed for API versions 31.0 to 64.0. It is already unavailable in 65.0 and later.</li>
 </ul>
-<h2>What to check this week</h2>
+<h2>What to check now</h2>
 <ol>
 <li>Filter Login History for SOAP logins and note the users.</li>
 <li>Find out which application each user belongs to, including vendor packages.</li>
@@ -27,7 +27,7 @@
 <h2>Sources</h2>
 <p>Linked from this post. Links checked on 29 December 2026.</p>
 <ol><li>Salesforce Help: <a href="https://help.salesforce.com/s/articleView?id=005132110&language=en_US&type=1" target="_blank" rel="noopener noreferrer">Platform SOAP API login() Retirement &amp; new Security Requirements</a></li><li>Salesforce Help: <a href="https://help.salesforce.com/s/articleView?id=release-notes.rn_api_soap_login.htm&amp;release=264&amp;type=5&amp;language=en_US" target="_blank" rel="noopener noreferrer">Assign Use Any API Auth Permission for SOAP login() (Release Update)</a></li></ol>
-<p class="meta">Written with AI assistance; dates checked on Salesforce Help on 28 December 2026. Check the linked pages for later changes.</p>
+<p class="meta">Written with AI assistance; dates checked on Salesforce Help on 30 December 2026. Check the linked pages for later changes.</p>
 <div id="more"></div>
 <a class="sub" id="subscribe" hidden target="_blank" rel="noopener noreferrer">Subscribe on LinkedIn ↗</a>
 </main><script src="../alert.js" defer></script><script src="posts.js"></script><script src="blog.js"></script><script>

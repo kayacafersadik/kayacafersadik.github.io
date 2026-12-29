@@ -21,6 +21,7 @@
 <h3>Permissions and freshness</h3>
 <p>Filter by the reader’s access rights before the passage reaches the model, not after. Remove or re-index documents when they change, or the answer will quote last year’s rule with confidence.</p>
 <h3>Three checks</h3>
+<ul><li><strong>Context relevance:</strong> did the search bring passages that fit the question? If not, fix chunking or search.</li><li><strong>Groundedness:</strong> is the answer supported by those passages? If not, tighten the instructions and ask for citations.</li><li><strong>Answer relevance:</strong> does it answer what was asked? If not, look at the prompt and the question.</li></ul>
 <p>Measure them separately, because the fix differs. This set is often called the <a href="https://www.trulens.org/getting_started/core_concepts/rag_triad/" target="_blank" rel="noopener noreferrer">RAG triad</a>. A citation shows where an answer claims to come from; it is still worth opening.</p>
 <h2>Good habits</h2>
 <ul><li>Show the sources next to the answer.</li><li>Let the system say that it found nothing.</li><li>Apply the reader’s access rights at search time.</li><li>Test with real questions whose answers you already know.</li></ul>
