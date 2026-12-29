@@ -6,6 +6,16 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.91.1 — 2026-12-29
+
+- Home: the five "systems mindset" cards appear in order and lift in their own colour on hover.
+
+## 1.91.0 — 2026-12-29
+
+- Home: the four hero facts are now two large figures with two short lines.
+- Experience is a plain list instead of the zigzag road: the current job in full width, earlier ones in two columns.
+- Phones: the code editor animation is hidden and Projects comes before Experience.
+
 ## 1.90.0 — 2026-12-29
 
 - Free AI courses on the Sites page.
