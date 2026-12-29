@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.90.0 — 2026-12-29
+
+- Free AI courses on the Sites page.
+
 ## 1.89.1 — 2026-12-29
 
 - The project carousel arrows stand beside the cards, large and coloured, so the sliding is noticed.

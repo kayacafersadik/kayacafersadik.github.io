@@ -3,6 +3,8 @@
 const LANGS=['en','tr','de','fr','es','hi','zh','ja','id','ar'];
 const D=new Map([
 ['Useful skills','Faydalı skill’ler','Nützliche Skills','Skills utiles','Skills útiles'],
+['Free AI courses','Ücretsiz AI eğitimleri','Kostenlose KI-Kurse','Cours d’IA gratuits','Cursos de IA gratuitos'],
+['Courses you can take without paying.','Ücret ödemeden alabileceğin eğitimler.','Kurse, die du ohne Bezahlung belegen kannst.','Des cours à suivre sans payer.','Cursos que puedes hacer sin pagar.'],
 ['Artificial intelligence','Yapay zekâ','Künstliche Intelligenz','Intelligence artificielle','Inteligencia artificial'],
 ['Testing','Test','Testen','Tests','Pruebas'],
 ['Open all','Hepsini aç','Alle öffnen','Tout ouvrir','Abrir todo'],
