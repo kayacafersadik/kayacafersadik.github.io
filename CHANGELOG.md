@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.92.1 — 2026-12-29
+
+- Home: on short desktop windows (such as 1024×768) the hero buttons stay on the first screen.
+
 ## 1.92.0 — 2026-12-29
 
 - Home: projects now come before the career road on every screen, and the menu follows the same order.
