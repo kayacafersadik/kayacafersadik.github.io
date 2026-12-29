@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-29",
+      "text": "v1.88.0 · CV: clearer technology groups with icons, detail for earlier jobs, education after experience, updated Dragin and summary text, one A4 page when printed.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-29",
       "text": "v1.87.0 · A project card opens its project when the picture or text is clicked.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-29",
       "text": "v1.86.0 · The project cards no longer move by themselves; the play button starts them.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-29",
-      "text": "v1.85.0 · The About section shows the five steps of the work, from requirements to release, and its paragraph is easier to read.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
