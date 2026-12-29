@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.9 — 2026-12-30
+
+- Kilim page: the narrow card view in 0.7.0.
+
 ## 1.93.8 — 2026-12-30
 
 - Security: content security policy on every page, pinned emulator version, only https or same-site news links.
