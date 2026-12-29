@@ -2,16 +2,26 @@
 // always runs (see privacy.html) and needs no consent. Everything else —
 // the optional, more detailed analytics layer below — loads ONLY after the
 // visitor accepts. Declining (or ignoring the banner) means it never loads.
-// GA_ID is the Google Analytics 4 Measurement ID (public by design). Left empty,
-// accepting does nothing. Choosing "necessary only" later stops it and removes its cookies.
+// GA_ID (Google Analytics 4) and CLARITY_ID (Microsoft Clarity: heatmaps and session
+// recordings) are public by design. Choosing "necessary only" later removes their
+// cookies and reloads the page so neither keeps running.
+// Stored value 'all2' means the visitor accepted the notice that names Clarity; an
+// older 'all' only covered Google Analytics, so that visitor is asked again.
 (()=>{
 const GA_ID='G-1LBKTT0QMQ';
+const CLARITY_ID='100v9wcbiyy';
 const KEY='consent';
 const get=()=>{try{return localStorage.getItem(KEY)}catch{return null}};
 const put=v=>{try{localStorage.setItem(KEY,v)}catch{}};
 let lang='en';try{lang=(document.documentElement.lang||localStorage.getItem('lang')||navigator.language||'en').slice(0,2)}catch{lang=(navigator.language||'en').slice(0,2)}lang=lang==='tr'?'tr':'en';
-const T={tr:{text:'Sayfa sayımı için çerezsiz, anonim bir istatistik her zaman çalışır. İzin verirsen hangi şehirden, hangi cihaz ve tarayıcıyla geldiğin gibi ayrıntıları gösteren ek bir analiz aracı da yüklenir; izin vermezsen bu ek araç hiç yüklenmez.',accept:'Kabul et',reject:'Yalnızca gerekli',more:'Daha fazla bilgi',pref:'Çerez tercihleri'},
-en:{text:'A cookieless, anonymous page count always runs. If you agree, an additional analytics tool also loads, showing details such as your city, device and browser; if you decline, that extra tool never loads.',accept:'Accept',reject:'Necessary only',more:'Learn more',pref:'Cookie choices'}}[lang];
+const T={tr:{text:'Sayfa sayımı için çerezsiz, anonim bir istatistik her zaman çalışır. İzin verirsen Google Analytics ve Microsoft Clarity de yüklenir: şehir, cihaz ve tarayıcı gibi ayrıntıları, sayfada nereye tıkladığını ve kaydırdığını gösterirler; Clarity ziyaretini sonradan izlenebilecek şekilde kaydeder. İzin vermezsen bu araçlar hiç yüklenmez.',accept:'Kabul et',reject:'Yalnızca gerekli',more:'Daha fazla bilgi',pref:'Çerez tercihleri'},
+en:{text:'A cookieless, anonymous page count always runs. If you agree, Google Analytics and Microsoft Clarity also load: they show details such as your city, device and browser, and where you click and scroll; Clarity records your visit so it can be replayed. If you decline, neither tool loads.',accept:'Accept',reject:'Necessary only',more:'Learn more',pref:'Cookie choices'}}[lang];
+function loadClarity(){
+ if(!CLARITY_ID||window.clarity)return;
+ window.clarity=function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
+ window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});
+ const s=document.createElement('script');s.async=true;s.src='https://www.clarity.ms/tag/'+CLARITY_ID;document.head.append(s)
+}
 function loadExtra(){
  if(!GA_ID)return;
  window['ga-disable-'+GA_ID]=false;
@@ -22,23 +32,29 @@ function loadExtra(){
 }
 function stopExtra(){
  window['ga-disable-'+GA_ID]=true;
+ if(window.clarity)window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});
  for(const c of document.cookie.split(';')){
   const n=c.split('=')[0].trim();
-  if(n==='_ga'||n.startsWith('_ga_'))for(const d of ['',';domain='+location.hostname,';domain=.'+location.hostname])document.cookie=n+'=;max-age=0;path=/'+d
+  if(n==='_ga'||n.startsWith('_ga_')||n==='_clck'||n==='_clsk')for(const d of ['',';domain='+location.hostname,';domain=.'+location.hostname])document.cookie=n+'=;max-age=0;path=/'+d
  }
 }
-function apply(v){v==='all'?loadExtra():stopExtra()}
+function apply(v){
+ if(v==='all2'){loadExtra();loadClarity()}
+ else if(v==='all')loadExtra();
+ else stopExtra()
+}
 const PRIVACY=new URL('privacy.html',document.currentScript.src).href; // consent.js sits at the site root, so this works from any address
 function privacyHref(){return PRIVACY}
 function show(){
  if(document.getElementById('consent-bar'))return;
  const bar=document.createElement('div');bar.id='consent-bar';bar.setAttribute('role','dialog');bar.setAttribute('aria-label',T.pref);
- bar.innerHTML='<p>'+T.text+' <a href="'+privacyHref()+'">'+T.more+'</a></p><div class="consent-actions"><button type="button" data-v="necessary">'+T.reject+'</button><button type="button" data-v="all">'+T.accept+'</button></div>';
+ bar.innerHTML='<p>'+T.text+' <a href="'+privacyHref()+'">'+T.more+'</a></p><div class="consent-actions"><button type="button" data-v="necessary">'+T.reject+'</button><button type="button" data-v="all2">'+T.accept+'</button></div>';
  document.body.append(bar);
- bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{put(b.dataset.v);apply(b.dataset.v);bar.remove()});
+ bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{const loaded=!!(window.gtag||window.clarity);put(b.dataset.v);apply(b.dataset.v);bar.remove();if(loaded&&b.dataset.v==='necessary')location.reload()});
 }
 const v=get();
-if(v)apply(v);else show();
+if(v)apply(v);
+if(!v||v==='all')show();
 window.openConsentChoices=()=>{const b=document.getElementById('consent-bar');if(b)b.remove();show()};
 })();
 

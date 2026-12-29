@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.7 — 2026-12-30
+
+- Analytics: added Microsoft Clarity (heatmaps and session recordings), loaded only after consent with ad storage denied. New banner text and privacy note; earlier Google Analytics-only consents are asked again.
+
 ## 1.93.6 — 2026-12-30
 
 - Search Console: added the site verification tag to the home page.
