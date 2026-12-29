@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.0 — 2026-12-29
+
+- Kilim page: updated to Kilim 0.6.0, with a new section on paste or CSV import and the record warning banner, in every translated language of the page.
+
 ## 1.92.2 — 2026-12-29
 
 - The Kilim page is listed in the sitemap.
