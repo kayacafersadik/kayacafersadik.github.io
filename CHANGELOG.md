@@ -6,6 +6,14 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.87.0 — 2026-12-29
+
+- A project card opens its project when the picture or text is clicked.
+- The carousel arrows sit under the cards, beside the dots.
+- Technologies are a quiet icon line, and each tab sizes its own cards.
+- Sample projects and Open source have separate tabs.
+- The home header no longer has a lone blog icon.
+
 ## 1.86.0 — 2026-12-29
 
 - The project cards no longer move by themselves; the play button starts them.

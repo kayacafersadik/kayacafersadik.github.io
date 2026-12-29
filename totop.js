@@ -16,8 +16,8 @@ const make=(tag,cls,label,text)=>{const e=document.createElement(tag);e.classNam
 const grids=[...document.querySelectorAll('.hubbody [role=tabpanel]:not(#panel-rnd) .grid')],every=grids.flatMap(g=>[...g.children]);
 // Loose project links sit side by side in one row instead of stacking.
 every.forEach(c=>{const links=[...c.querySelectorAll(':scope>a.small-link')];if(!links.length)return;[...c.childNodes].filter(n=>n.nodeType===3&&!n.textContent.trim()).forEach(n=>n.remove());c.querySelectorAll(':scope>p:empty').forEach(e=>e.remove());const row=make('div','owl-links');row.append(...links);c.append(row)});
-// One card size for every project: measure all cards at the current width, also those in hidden tabs.
-const uniform=(w,host)=>{const box=make('div','owl-measure grid owl-stage');box.style.width=w+'px';every.forEach(c=>{const k=c.cloneNode(true);k.classList.remove('reveal');k.style.cssText='';box.append(k)});host.append(box);
+// One card size per tab: measure that tab's cards at the current width, also while the tab is hidden.
+const uniform=(w,host,cards)=>{const box=make('div','owl-measure grid owl-stage');box.style.width=w+'px';cards.forEach(c=>{const k=c.cloneNode(true);k.classList.remove('reveal');k.style.cssText='';box.append(k)});host.append(box);
 const tallest=Math.max(0,...[...box.querySelectorAll('.owl-links')].map(r=>{r.style.minHeight='';return r.offsetHeight}));host.closest('.hubbody').style.setProperty('--links',tallest+'px');
 const h=Math.ceil(Math.max(...[...box.children].map(c=>c.offsetHeight)));box.remove();return h};
 grids.forEach(grid=>{
@@ -33,7 +33,7 @@ const goTo=i=>{if(busy)return;let k=[...grid.children].findIndex((c,p)=>p>0&&+c.
 if(k===1){slide(1);return}grid.style.transition='none';while(+grid.children[1].dataset.i!==i)shift(1);at(rest());mark()};
 originals.forEach((c,i)=>{const d=make('button','owl-dot',`Slide ${i+1}`);d.onclick=()=>goTo(i);dots.append(d)});
 const layout=()=>{if(!view.clientWidth)return;const n=per(view),want=total>1&&total>=n,w=n===1?view.clientWidth*.88:(view.clientWidth-GAP*(n-1))/n;
-const tall=uniform(w,root);
+const tall=uniform(w,root,originals);
 grid.querySelectorAll('[data-clone]').forEach(c=>c.remove());originals.forEach(c=>grid.append(c));
 on=want;root.classList.toggle('on',on);grid.style.transition='none';
 if(!on){grid.style.transform='';originals.forEach(c=>{c.style.flexBasis='';c.style.height=tall+'px'});return}
@@ -53,6 +53,12 @@ root.addEventListener('pointerenter',()=>held=true);root.addEventListener('point
 new IntersectionObserver(es=>seen=es[0].isIntersecting).observe(root);
 setInterval(()=>{if(on&&!paused&&!held&&seen&&!document.hidden&&x0===null&&!root.contains(document.activeElement))slide(1)},DELAY);
 let again=0;const words=new MutationObserver(()=>{clearTimeout(again);again=setTimeout(layout,60)});originals.forEach(c=>words.observe(c,{subtree:true,childList:true,characterData:true}));
-grid.before(root);view.append(grid);foot.append(dots,play);root.append(prev,view,next,foot);
+grid.before(root);view.append(grid);foot.append(prev,dots,next,play);root.append(view,foot);
 document.querySelectorAll('.hubmenu [role=tab]').forEach(t=>t.addEventListener('click',()=>setTimeout(()=>{if(view.clientWidth&&view.clientWidth!==width){width=view.clientWidth;layout()}},60)));
 grid.classList.add('owl-stage');let width=0;new ResizeObserver(()=>{if(view.clientWidth&&view.clientWidth!==width){width=view.clientWidth;layout()}}).observe(view)})})();
+
+// The whole project card opens the project: its first link is followed when the picture or text is clicked.
+(()=>{const body=document.querySelector('.hubbody');if(!body)return;
+body.addEventListener('click',e=>{const card=e.target.closest('.card'),link=card&&card.querySelector('a.small-link');
+if(!link||e.target.closest('a,button,summary,input')||String(getSelection()))return;
+if(e.metaKey||e.ctrlKey)open(link.href,'_blank','noopener');else link.click()})})();
