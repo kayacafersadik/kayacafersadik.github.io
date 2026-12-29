@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.6 — 2026-12-30
+
+- Search Console: added the site verification tag to the home page.
+
 ## 1.93.5 — 2026-12-30
 
 - Analytics: Google Analytics 4 now loads only after the visitor accepts; ad signals are off and switching back to necessary only removes its cookies. Privacy note updated.
