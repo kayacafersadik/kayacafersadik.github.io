@@ -53,6 +53,14 @@
   ],
   "ai": [
     {
+      "date": "2026-12-29",
+      "text": "Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search",
+      "url": "https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "topic": "industry",
+      "source": "InfoQ",
+      "feed": "https://feed.infoq.com/ai-ml-data-eng/"
+    },
+    {
       "date": "2026-12-28",
       "text": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
       "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
@@ -72,14 +80,6 @@
       "date": "2026-12-26",
       "text": "Cloudflare Infire is a Rust Inference Engine Designed for More Efficient GPU Utilization",
       "url": "https://www.infoq.com/news/2026/12/cloudflare-infire-rust-inference/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "topic": "industry",
-      "source": "InfoQ",
-      "feed": "https://feed.infoq.com/ai-ml-data-eng/"
-    },
-    {
-      "date": "2026-12-25",
-      "text": "Hardwood 1.1 Evolves the AI-Native Parquet Reader into a Parallel Writer for Local and S3 Storage",
-      "url": "https://www.infoq.com/news/2026/12/java-parquet-writer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
       "topic": "industry",
       "source": "InfoQ",
       "feed": "https://feed.infoq.com/ai-ml-data-eng/"
