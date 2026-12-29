@@ -6,6 +6,11 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.91.2 — 2026-12-29
+
+- Blog top bar matches the home page: brand, plain links and a theme button.
+- Home footer is shorter: technology groups start closed on phones, the three small links share one line.
+
 ## 1.91.1 — 2026-12-29
 
 - Home: the five "systems mindset" cards appear in order and lift in their own colour on hover.

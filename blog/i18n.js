@@ -155,13 +155,23 @@ function draw(){
 }
 // The long menu keeps the four main links; the rest open under "More".
 const extra=[...nav.querySelectorAll('a')].filter(a=>/^(repos|communities|people|sites|extensions|books|typing)\.html/.test(a.getAttribute('href')));
-if(extra.length){const more=document.createElement('details'),head=document.createElement('summary'),list=document.createElement('div');more.className='more';head.textContent='💡 Useful info';
+if(extra.length){const more=document.createElement('details'),head=document.createElement('summary'),list=document.createElement('div');more.className='more';head.textContent='Useful info';
   extra[0].before(more);list.append(...extra);more.append(head,list);if(list.querySelector('[aria-current]'))more.classList.add('here');
   addEventListener('click',e=>{if(!more.contains(e.target)&&!nav.classList.contains('open'))more.open=false});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&more.open){more.open=false;head.focus()}})}
+// Same top bar as the home page: brand on the left, plain text links, a theme button.
+const home=nav.querySelector('a.home');
+if(home){const logo=document.createElement('img');logo.src='../favicon.svg';logo.alt='';logo.width=26;logo.height=26;home.replaceChildren(logo,'CAFER S. KAYA')}
+nav.querySelectorAll('a:not(.home),.more summary').forEach(e=>{e.textContent=e.textContent.replace(/^[^\p{L}]+/u,'')});
 const sel=document.createElement('select');sel.id='lang';
 sel.append(...LANGS.map(l=>{const o=document.createElement('option');o.value=o.lang=l;o.textContent=l.toUpperCase();return o}));
 nav.append(sel);
+const icon=d=>'<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+const SUN=icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/>'),MOON=icon('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>');
+const root=document.documentElement,themeBtn=document.createElement('button');themeBtn.type='button';themeBtn.className='themebtn';themeBtn.setAttribute('aria-label','Switch color theme');
+const paint=()=>{themeBtn.innerHTML=root.dataset.theme==='light'?SUN:MOON};
+themeBtn.addEventListener('click',()=>{const t=root.dataset.theme==='light'?'dark':'light';root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch{}});
+new MutationObserver(paint).observe(root,{attributes:true,attributeFilter:['data-theme']});paint();nav.append(themeBtn);
 // Phones show the home link, the language and one menu button; the links open as a list.
 const burger=document.createElement('button');burger.type='button';burger.className='burger';burger.textContent='☰';
 const menu=open=>{nav.classList.toggle('open',open);burger.setAttribute('aria-expanded',open);const m=nav.querySelector('.more');if(m)m.open=open};

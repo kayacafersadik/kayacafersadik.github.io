@@ -355,3 +355,10 @@ html[dir=rtl] body .agent-tab{right:auto;left:18px}
 #about .aflow li:nth-child(2){--n:1}#about .aflow li:nth-child(3){--n:2}#about .aflow li:nth-child(4){--n:3}#about .aflow li:nth-child(5){--n:4}
 @keyframes aflow-in{from{opacity:0;transform:translateY(26px) scale(.96)}}
 @keyframes aflow-ring{0%{box-shadow:0 0 0 0 hsl(var(--h) 80% 60% / .7)}100%{box-shadow:0 0 0 16px hsl(var(--h) 80% 60% / 0)}}
+/* Blog top bar: the brand and theme button look like the home page's. */
+.topnav a.home{gap:8px;padding:0;border:0;background:none;font-weight:800}
+.topnav button.themebtn{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;padding:0;border-radius:50%}
+.topnav a.home img{border-radius:6px}
+/* Home footer: the three small links share one line. */
+.g-home .footer-inner>div:first-child>p:nth-of-type(n+3):nth-of-type(-n+5){display:inline-block;margin:0 16px 0 0}
+
