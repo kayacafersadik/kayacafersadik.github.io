@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-30",
+      "text": "v1.93.9 · Kilim page: the narrow card view in 0.7.0.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-30",
       "text": "v1.93.8 · Security: content security policy on every page, pinned emulator version, only https or same-site news links.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-30",
       "text": "v1.93.7 · Analytics: added Microsoft Clarity (heatmaps and session recordings), loaded only after consent with ad storage denied. New banner text and privacy note; earlier Google Analytics-only consents are asked again.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-30",
-      "text": "v1.93.6 · Search Console: added the site verification tag to the home page.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
