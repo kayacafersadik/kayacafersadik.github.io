@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.10 — 2026-12-30
+
+- Sharing and search: share descriptions on every page that lacked one, large preview card tag, article data on the blog posts.
+
 ## 1.93.9 — 2026-12-30
 
 - Kilim page: the narrow card view in 0.7.0.
