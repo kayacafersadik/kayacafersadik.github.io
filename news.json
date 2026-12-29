@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-29",
+      "text": "v1.92.2 · The Kilim page is listed in the sitemap.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-29",
       "text": "v1.92.1 · Home: on short desktop windows (such as 1024×768) the hero buttons stay on the first screen.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -43,15 +49,17 @@
       "text": "v1.92.0 · Home: projects now come before the career road on every screen, and the menu follows the same order.",
       "url": "CHANGELOG.md",
       "level": "update"
-    },
-    {
-      "date": "2026-12-29",
-      "text": "v1.91.5 · Home: the experience section is a winding career road again, on phones too.",
-      "url": "CHANGELOG.md",
-      "level": "update"
     }
   ],
   "ai": [
+    {
+      "date": "2026-12-29",
+      "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "topic": "tools",
+      "source": "GitHub",
+      "feed": "https://github.blog/ai-and-ml/feed/"
+    },
     {
       "date": "2026-12-29",
       "text": "Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search",
@@ -139,14 +147,6 @@
       "topic": "tools",
       "source": "GitHub",
       "feed": "https://github.blog/changelog/feed/"
-    },
-    {
-      "date": "2026-12-21",
-      "text": "Highlights from Git 2.98",
-      "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
-      "topic": "tools",
-      "source": "GitHub",
-      "feed": "https://github.blog/ai-and-ml/feed/"
     },
     {
       "date": "2026-12-21",
@@ -287,6 +287,20 @@
   ],
   "tech": [
     {
+      "date": "2026-12-29",
+      "text": "TechCrunch: Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+      "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
+      "level": "info",
+      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+    },
+    {
+      "date": "2026-12-29",
+      "text": "TechCrunch: AI will get cheaper to use, and pricier to build, in 2027",
+      "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
+      "level": "info",
+      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+    },
+    {
       "date": "2026-12-28",
       "text": "TechCrunch: AI’s gift to workers in 2027 could be more security holes to patch",
       "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
@@ -297,20 +311,6 @@
       "date": "2026-12-28",
       "text": "TechCrunch: Can a word-guessing game keep AI under control?",
       "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
-      "level": "info",
-      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
-    },
-    {
-      "date": "2026-12-28",
-      "text": "TechCrunch: When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
-      "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
-      "level": "info",
-      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
-    },
-    {
-      "date": "2026-12-27",
-      "text": "TechCrunch: Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
-      "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
       "level": "info",
       "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
     },
