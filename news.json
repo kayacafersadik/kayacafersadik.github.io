@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-29",
+      "text": "v1.91.2 · Blog top bar matches the home page: brand, plain links and a theme button.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-29",
       "text": "v1.91.1 · Home: the five \"systems mindset\" cards appear in order and lift in their own colour on hover.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-29",
       "text": "v1.91.0 · Home: the four hero facts are now two large figures with two short lines.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-29",
-      "text": "v1.90.0 · Free AI courses on the Sites page.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
