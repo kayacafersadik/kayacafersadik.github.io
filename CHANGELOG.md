@@ -6,6 +6,11 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.91.5 — 2026-12-29
+
+- Home: the experience section is a winding career road again, on phones too.
+- Blog: the news tickers span the whole page instead of only the reading column.
+
 ## 1.91.4 — 2026-12-29
 
 - The tech bulletin ticker is off the home page; it stays on the blog list, with a translated label.

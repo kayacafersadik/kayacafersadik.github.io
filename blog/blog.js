@@ -5,7 +5,9 @@ const row=p=>{const a=el('a','row post');a.href=p.url;const pic=el('img','thumb'
 const main=document.querySelector('main'),list=document.getElementById('posts'),more=document.getElementById('more');
 // Everything under the menu becomes the reading column; the side column sits next to it.
 const side=el('aside','rail'),col=el('div','col'),grid=el('div','blog-grid');
-col.append(...[...main.children].filter(e=>!e.classList.contains('topnav')));grid.append(col,side);main.append(grid);main.classList.add('wide');
+// The news tickers stay outside the two columns, so their headlines have the full width of the page.
+const above=document.getElementById('news-sf'),below=document.getElementById('news-site');
+col.append(...[...main.children].filter(e=>!e.classList.contains('topnav')&&e!==above&&e!==below));grid.append(col,side);main.append(...[above,grid,below].filter(Boolean));main.classList.add('wide');
 const box=(title,cls)=>{const b=el('section','card side'+(cls?' '+cls:''));if(title)b.append(el('h2','',title));return b};
 const link=(href,text,cls)=>{const a=el('a',cls,text);a.href=href;return a};
 let topics=null;
