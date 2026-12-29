@@ -1,5 +1,5 @@
 <!doctype html>
-<meta charset="utf-8"><meta name="robots" content="noindex"><link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'unsafe-inline' 'unsafe-eval' blob: cdn.emulatorjs.org; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="robots" content="noindex"><link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <style>html,body,#game{margin:0;width:100%;height:100%;background:#000}</style>
 <div id="game"></div>
 <script>
@@ -11,6 +11,6 @@
   EJS_core = picked?.core ?? 'gb';
   EJS_gameUrl = picked ? new File([picked.file], picked.name) : 'tobu.gb';
   EJS_gameName = picked?.name ?? 'Tobu Tobu Girl';
-  EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+  EJS_pathtodata = 'https://cdn.emulatorjs.org/4.2.3/data/';
 </script>
-<script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
+<script src="https://cdn.emulatorjs.org/4.2.3/data/loader.js"></script>

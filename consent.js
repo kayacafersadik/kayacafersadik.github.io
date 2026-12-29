@@ -14,8 +14,8 @@ const KEY='consent';
 const get=()=>{try{return localStorage.getItem(KEY)}catch{return null}};
 const put=v=>{try{localStorage.setItem(KEY,v)}catch{}};
 let lang='en';try{lang=(document.documentElement.lang||localStorage.getItem('lang')||navigator.language||'en').slice(0,2)}catch{lang=(navigator.language||'en').slice(0,2)}lang=lang==='tr'?'tr':'en';
-const T={tr:{text:'Sayfa sayımı için çerezsiz, anonim bir istatistik her zaman çalışır. İzin verirsen Google Analytics ve Microsoft Clarity de yüklenir: şehir, cihaz ve tarayıcı gibi ayrıntıları, sayfada nereye tıkladığını ve kaydırdığını gösterirler; Clarity ziyaretini sonradan izlenebilecek şekilde kaydeder. İzin vermezsen bu araçlar hiç yüklenmez.',accept:'Kabul et',reject:'Yalnızca gerekli',more:'Daha fazla bilgi',pref:'Çerez tercihleri'},
-en:{text:'A cookieless, anonymous page count always runs. If you agree, Google Analytics and Microsoft Clarity also load: they show details such as your city, device and browser, and where you click and scroll; Clarity records your visit so it can be replayed. If you decline, neither tool loads.',accept:'Accept',reject:'Necessary only',more:'Learn more',pref:'Cookie choices'}}[lang];
+const T={tr:{text:'Siteyi geliştirmek için analiz çerezleri kullanmak istiyorum; ziyaret kaydı da buna dahil.',accept:'Kabul et',reject:'Yalnızca gerekli',more:'Ayrıntılar',pref:'Çerez tercihleri'},
+en:{text:'I’d like to use analytics cookies, including visit recordings, to improve this site.',accept:'Accept',reject:'Necessary only',more:'Details',pref:'Cookie choices'}}[lang];
 function loadClarity(){
  if(!CLARITY_ID||window.clarity)return;
  window.clarity=function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};

@@ -16,7 +16,7 @@ function ticker(label,cls,items){
   const seq=el('div','ticker-seq');
   items.forEach(it=>{
     const a=el('a','ticker-item lv-'+(it.level||'info'));
-    a.href=new URL(it.url,base).href;a.target='_blank';a.rel='noopener noreferrer';
+    const u=new URL(it.url,base);if(u.protocol==='https:'||u.origin===location.origin)a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';
     a.append(el('span','ticker-date',day(it.date)),' '+it.text);
     seq.append(a);
   });

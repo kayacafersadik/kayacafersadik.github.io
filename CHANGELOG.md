@@ -6,6 +6,12 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.8 — 2026-12-30
+
+- Security: content security policy on every page, pinned emulator version, only https or same-site news links.
+- AI training crawlers are asked not to use the site in robots.txt; search crawlers stay allowed.
+- Shorter, smaller consent banner and fixed accept button colour; copyright line on blog pages.
+
 ## 1.93.7 — 2026-12-30
 
 - Analytics: added Microsoft Clarity (heatmaps and session recordings), loaded only after consent with ad storage denied. New banner text and privacy note; earlier Google Analytics-only consents are asked again.
