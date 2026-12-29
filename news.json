@@ -34,19 +34,19 @@
   "site": [
     {
       "date": "2026-12-29",
+      "text": "v1.91.1 · Home: the five \"systems mindset\" cards appear in order and lift in their own colour on hover.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-29",
+      "text": "v1.91.0 · Home: the four hero facts are now two large figures with two short lines.",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-29",
       "text": "v1.90.0 · Free AI courses on the Sites page.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-29",
-      "text": "v1.89.1 · The project carousel arrows stand beside the cards, large and coloured, so the sliding is noticed.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-29",
-      "text": "v1.89.0 · The Kilim page is new: three step-by-step walkthroughs, the mascot and a link to all parts.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
