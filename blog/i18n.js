@@ -128,6 +128,7 @@ const D=new Map([
 ["Previous post", "Önceki yazı", "Vorheriger Beitrag", "Article précédent", "Entrada anterior"],
 ["Next post", "Sonraki yazı", "Nächster Beitrag", "Article suivant", "Entrada siguiente"]
 ,
+["Tech bulletin", "Teknoloji bülteni", "Tech-Bulletin", "Bulletin tech", "Boletín tecnológico"],
 ["Featured","Öne çıkanlar","Im Fokus","À la une","Destacado"]
 ].map(r=>[r[0],[...r,...LANG_MORE.row(r[0])]]));
 const main=document.querySelector('main'),nav=document.querySelector('.topnav');
@@ -145,7 +146,7 @@ function put(node,name,owner){
   if(next!==source)owner.lang=lang;else if(owner.lang===lang&&lang!=='en')owner.removeAttribute('lang');
 }
 function draw(){
-  document.querySelectorAll('.topnav a,.more summary,h1,h2,h3,p.meta,#empty,.side p,.side a,.step .meta,.filters button,.ft,.areahead,.chip,.topic>span:first-child,.toc-small summary,.consent-link').forEach(e=>{
+  document.querySelectorAll('.topnav a,.more summary,h1,h2,h3,p.meta,#empty,.side p,.side a,.step .meta,.filters button,.ft,.areahead,.chip,.topic>span:first-child,.toc-small summary,.ticker-label,.consent-link').forEach(e=>{
     e.removeAttribute('lang');e.childNodes.forEach(n=>{if(n.nodeType===3&&n.nodeValue.trim())put(n,'nodeValue',e)})});
   document.querySelectorAll('input[type=search]').forEach(e=>{e.removeAttribute('lang');put(e,'placeholder',e);put(e,'ariaLabel',e)});
   // Month headings on the post list ("December 2026").
