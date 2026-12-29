@@ -155,11 +155,18 @@ function draw(){
 const extra=[...nav.querySelectorAll('a')].filter(a=>/^(repos|communities|people|sites|extensions|books|typing)\.html/.test(a.getAttribute('href')));
 if(extra.length){const more=document.createElement('details'),head=document.createElement('summary'),list=document.createElement('div');more.className='more';head.textContent='💡 Useful info';
   extra[0].before(more);list.append(...extra);more.append(head,list);if(list.querySelector('[aria-current]'))more.classList.add('here');
-  addEventListener('click',e=>{if(!more.contains(e.target))more.open=false});
+  addEventListener('click',e=>{if(!more.contains(e.target)&&!nav.classList.contains('open'))more.open=false});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&more.open){more.open=false;head.focus()}})}
 const sel=document.createElement('select');sel.id='lang';
 sel.append(...LANGS.map(l=>{const o=document.createElement('option');o.value=o.lang=l;o.textContent=l.toUpperCase();return o}));
 nav.append(sel);
+// Phones show the home link, the language and one menu button; the links open as a list.
+const burger=document.createElement('button');burger.type='button';burger.className='burger';burger.textContent='☰';
+const menu=open=>{nav.classList.toggle('open',open);burger.setAttribute('aria-expanded',open);const m=nav.querySelector('.more');if(m)m.open=open};
+burger.setAttribute('aria-label','Menu');burger.setAttribute('aria-expanded','false');nav.append(burger);
+burger.addEventListener('click',e=>{e.stopPropagation();menu(!nav.classList.contains('open'))});
+addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))menu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);burger.focus()}});
 // Same order as the home page: ?lang, the saved choice, then the device's time zone and browser language.
 let saved=null;try{saved=localStorage.getItem('lang')}catch{}
 const asked=new URLSearchParams(location.search).get('lang');

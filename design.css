@@ -319,3 +319,19 @@ html[dir=rtl] [lang="en"] [lang="ar"]{direction:rtl;text-align:right}
 html .nav:not(:has(#menu-toggle))~main{margin-top:40px}}
 /* The large line drawings on the project pages read from the right. */
 html[dir=rtl] svg[viewBox="0 0 640 160"]{transform:scaleX(-1)}
+
+/* Blog pages on phones: one menu button instead of three rows of links. */
+.topnav .burger{display:none}
+@media(max-width:650px){
+.g-blog .topnav .burger{display:inline-flex;align-items:center;justify-content:center;width:44px;height:34px;border-radius:var(--r-pill);border:1px solid var(--g-edge);background:var(--g-tile);color:inherit;font:700 1rem/1 inherit;cursor:pointer}
+.g-blog .topnav:has(.burger)>a:not(.home),.g-blog .topnav:has(.burger)>.more{display:none}
+.g-blog .topnav.open>a:not(.home),.g-blog .topnav.open>.more{display:block;flex:0 0 100%;order:2;font-size:.95rem}
+.g-blog .topnav.open>a:not(.home){padding:8px 4px}
+.g-blog .topnav.open .more summary{display:none}
+.g-blog .topnav.open .more>div{position:static;padding:0;border:0;background:none;box-shadow:none;min-width:0}
+.g-blog .topnav.open .more>div a{padding:8px 4px}
+}
+/* One corner for the floating buttons: the agent sits above the back-to-top button. */
+body .agent-tab{top:auto;bottom:74px;right:18px;left:auto;writing-mode:horizontal-tb;width:46px;height:46px;padding:0;font-size:0;border-radius:50%;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+body .agent-tab::before{content:"✦";font-size:18px}
+html[dir=rtl] body .agent-tab{right:auto;left:18px}

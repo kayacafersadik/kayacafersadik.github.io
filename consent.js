@@ -32,3 +32,15 @@ const v=get();
 if(v)apply(v);else show();
 window.openConsentChoices=()=>{const b=document.getElementById('consent-bar');if(b)b.remove();show()};
 })();
+
+// Anonymous, cookieless click counts in GoatCounter: CV, e-mail, detail pages and links that leave the site.
+addEventListener('click',e=>{
+ const a=e.target.closest&&e.target.closest('a[href]'),gc=window.goatcounter;if(!a||!gc||!gc.count)return;
+ let u;try{u=new URL(a.getAttribute('href'),location.href)}catch{return}
+ const host=u.host.replace(/^www\./,'');let name='';
+ if(u.protocol==='mailto:')name='email';
+ else if(u.host!==location.host)name='out-'+host+(/^(github|linkedin)\.com$/.test(host)?u.pathname:'');
+ else if(/(^|\/)cv\.html$/.test(u.pathname))name='cv';
+ else if(u.pathname!==location.pathname&&/^\/(index\.html)?$/.test(location.pathname)&&/\.html$/.test(u.pathname))name='page-'+u.pathname.split('/').pop().replace('.html','');
+ if(name)gc.count({path:'click-'+name,title:name,event:true});
+});

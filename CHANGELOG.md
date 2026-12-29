@@ -6,6 +6,13 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.86.0 — 2026-12-29
+
+- The project cards no longer move by themselves; the play button starts them.
+- Blog pages have a single menu button on phones.
+- The agent button sits in the bottom corner above the back-to-top button.
+- Clicks on the CV, e-mail, outside links and detail pages are counted anonymously (see the privacy page).
+
 ## 1.85.0 — 2026-12-29
 
 - The About section shows the five steps of the work, from requirements to release, and its paragraph is easier to read.

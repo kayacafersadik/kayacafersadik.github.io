@@ -9,7 +9,7 @@ b.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-red
 // Project tabs: when the menu is used further down the page, bring the start of the chosen panel back into view.
 document.querySelectorAll('.hubmenu [role=tab]').forEach(tab=>tab.addEventListener('click',()=>{const hub=tab.closest('.hub'),gap=hub.getBoundingClientRect().top-96;if(gap<0)scrollBy({top:gap,behavior:'instant'})}));
 
-// Project carousel: loops, follows mouse drag and touch swipe, has side arrows, dots, autoplay with a pause button.
+// Project carousel: loops, follows mouse drag and touch swipe, has side arrows, dots, and a play button (it does not move by itself).
 (()=>{const GAP=18,DELAY=6000,calm=matchMedia('(prefers-reduced-motion: reduce)');
 const per=v=>v.clientWidth>=860?3:v.clientWidth>=540?2:1;
 const make=(tag,cls,label,text)=>{const e=document.createElement(tag);e.className=cls;if(label){e.type='button';e.setAttribute('aria-label',label)}if(text)e.textContent=text;return e};
@@ -23,7 +23,7 @@ const h=Math.ceil(Math.max(...[...box.children].map(c=>c.offsetHeight)));box.rem
 grids.forEach(grid=>{
 const originals=[...grid.children],total=originals.length;originals.forEach((c,i)=>c.dataset.i=i);
 const root=make('div','owl'),view=make('div','owl-view'),prev=make('button','owl-nav owl-prev','Previous','‹'),next=make('button','owl-nav owl-next','Next','›'),foot=make('div','owl-foot'),dots=make('div','owl-dots'),play=make('button','owl-play','Pause','❚❚');
-let on=false,step=0,busy=false,held=false,paused=calm.matches,seen=false,x0=null,dx=0,dragged=false;
+let on=false,step=0,busy=false,held=false,paused=true,seen=false,x0=null,dx=0,dragged=false;
 const at=x=>grid.style.transform=`translate3d(${x}px,0,0)`,rest=()=>-step;
 const mark=()=>{const i=+grid.children[1].dataset.i;[...dots.children].forEach((d,k)=>d.setAttribute('aria-current',k===i))};
 const shift=dir=>{if(dir>0)grid.append(grid.firstElementChild);else grid.prepend(grid.lastElementChild)};
