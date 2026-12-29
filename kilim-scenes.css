@@ -1,0 +1,25 @@
+.k-hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.k-hero img{width:170px;height:auto}
+.k-lead{font-size:1.25rem;line-height:1.5;color:var(--fg)!important}
+.k-cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.scene{margin:56px 0}
+.scene h2{font-size:clamp(1.4rem,3.6vw,2rem);margin:0 0 6px!important;color:var(--fg)}
+.scene>p{margin:0 0 16px}
+.stage{position:relative;background:#f3f3f3;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.scene.narrow .stage,.scene.narrow .k-steps{max-width:560px;margin-inline:auto}
+.frame{display:block;width:100%;height:auto}
+.js .frame{position:absolute;left:0;top:0;opacity:0;transition:opacity .45s}
+.js .frame.on{opacity:1}
+.spot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid #e0461f;background:rgba(224,70,31,.18);pointer-events:none;animation:k-ping 1.2s ease-out infinite;z-index:2}
+@keyframes k-ping{0%{box-shadow:0 0 0 0 rgba(224,70,31,.55)}100%{box-shadow:0 0 0 18px rgba(224,70,31,0)}}
+.k-steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin-top:14px!important}
+.k-steps button{font:600 .95rem/1.3 inherit;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:10px 16px}
+.k-steps button[aria-current=step]{background:var(--blue);border-color:var(--blue);color:#04121c}
+[data-theme=light] .k-steps button[aria-current=step]{color:#fff}
+.k-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.k-facts div{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:16px}
+.k-facts h3{margin:0 0 6px;font-size:1rem}
+.k-facts p{margin:0;font-size:.92rem}
+@media(max-width:720px){.k-hero{grid-template-columns:1fr}.k-hero img{width:96px;order:-1}.k-facts{grid-template-columns:1fr}.spot{width:22px;height:22px;margin:-11px 0 0 -11px}}
+@media(prefers-reduced-motion:reduce){.spot{animation:none}.js .frame{transition:none}}
+.story ol.k-steps li{padding:0;min-height:0}.story ol.k-steps li::before,.story ol.k-steps li::after{content:none}

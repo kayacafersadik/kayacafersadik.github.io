@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 250" role="img" aria-label="Kilim mascot">
+<g fill="#1f3a5c" stroke="#1f3a5c">
+<path fill="none" stroke-width="22" stroke-linecap="round" d="M58 118Q34 124 27 147M182 112Q207 106 214 83"/>
+<path stroke="none" d="M76 188h28v20H76zM136 188h28v20h-28z"/>
+<path stroke="none" d="M74 212h32l6 22h-8l-3-13v15h-8v-15l-1 15h-8v-15l-3 13h-8zM134 212h32l5 22h-8l-3-13v15h-8v-15l-1 15h-8v-15l-3 13h-8z"/>
+<path stroke="none" d="M58 24Q59 18 66 18H156L190 58 200 184Q200 192 192 192H48Q40 192 40 184Z"/>
+</g>
+<path fill="#b04a33" d="M58 24Q59 18 66 18H156L159 40h-9v9h-11v-9h-13v9h-11v-9h-13v9H91v-9H78v9H67v-9H56zM42 166h10v-9h13v9h13v-9h13v9h13v-9h13v9h13v-9h13v9h13v-9h13v9h13v-9h13v9h5l1 18q0 8-8 8H48q-8 0-8-8z"/>
+<path fill="#faebd7" stroke="#b04a33" stroke-width="6" stroke-linejoin="round" d="M156 18L190 58H164Q156 58 156 50Z"/>
+<g fill="#faebd7"><circle cx="91" cy="66" r="10"/><circle cx="141" cy="66" r="10"/></g>
+<g fill="#1f3a5c"><circle cx="95" cy="66" r="5.5"/><circle cx="145" cy="66" r="5.5"/></g>
+<path fill="none" stroke="#faebd7" stroke-width="5" stroke-linecap="round" d="M108 76q8 10 16 0"/>
+<path fill="#faebd7" d="M107 94h26v10h14v10h14v10h11v18h-11v10h-14v9h-14v9h-26v-9H93v-9H79v-10H68v-18h11v-10h14v-10h14z"/>
+<path fill="#b04a33" d="M113 108h14v14h14v8h13v12h-13v8h-14v12h-14v-12H99v-8H86v-12h13v-8h14z"/>
+</svg>
