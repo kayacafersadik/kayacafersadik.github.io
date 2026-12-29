@@ -2,10 +2,10 @@
 // always runs (see privacy.html) and needs no consent. Everything else —
 // the optional, more detailed analytics layer below — loads ONLY after the
 // visitor accepts. Declining (or ignoring the banner) means it never loads.
-// To turn the optional layer on, set GA_ID to a Google Analytics 4
-// Measurement ID (e.g. 'G-XXXXXXX'). Left empty, accepting does nothing.
+// GA_ID is the Google Analytics 4 Measurement ID (public by design). Left empty,
+// accepting does nothing. Choosing "necessary only" later stops it and removes its cookies.
 (()=>{
-const GA_ID='';
+const GA_ID='G-1LBKTT0QMQ';
 const KEY='consent';
 const get=()=>{try{return localStorage.getItem(KEY)}catch{return null}};
 const put=v=>{try{localStorage.setItem(KEY,v)}catch{}};
@@ -14,11 +14,20 @@ const T={tr:{text:'Sayfa sayımı için çerezsiz, anonim bir istatistik her zam
 en:{text:'A cookieless, anonymous page count always runs. If you agree, an additional analytics tool also loads, showing details such as your city, device and browser; if you decline, that extra tool never loads.',accept:'Accept',reject:'Necessary only',more:'Learn more',pref:'Cookie choices'}}[lang];
 function loadExtra(){
  if(!GA_ID)return;
+ window['ga-disable-'+GA_ID]=false;
+ if(window.gtag)return;
  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.append(s);
  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
- gtag('js',new Date());gtag('config',GA_ID)
+ gtag('js',new Date());gtag('config',GA_ID,{allow_google_signals:false,allow_ad_personalization_signals:false})
 }
-function apply(v){if(v==='all')loadExtra()}
+function stopExtra(){
+ window['ga-disable-'+GA_ID]=true;
+ for(const c of document.cookie.split(';')){
+  const n=c.split('=')[0].trim();
+  if(n==='_ga'||n.startsWith('_ga_'))for(const d of ['',';domain='+location.hostname,';domain=.'+location.hostname])document.cookie=n+'=;max-age=0;path=/'+d
+ }
+}
+function apply(v){v==='all'?loadExtra():stopExtra()}
 const PRIVACY=new URL('privacy.html',document.currentScript.src).href; // consent.js sits at the site root, so this works from any address
 function privacyHref(){return PRIVACY}
 function show(){
