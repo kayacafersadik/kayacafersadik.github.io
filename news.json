@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-30",
+      "text": "v1.93.3 · Kilim page: what 0.6.1 fixes (long file names, over-long values, duplicate matches).",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-30",
       "text": "v1.93.2 · Home: the Kilim card now describes the related list, the file shelf and player and the warning banner.",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-29",
       "text": "v1.93.1 · Blog: the 14 posts with outside links now end with a numbered Sources list.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-29",
-      "text": "v1.93.0 · Kilim page: updated to Kilim 0.6.0, with a new section on paste or CSV import and the record warning banner, in every translated language of the page.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
