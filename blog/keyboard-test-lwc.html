@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' gc.zgo.at www.googletagmanager.com *.clarity.ms; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="canonical" href="https://kayacafersadik.github.io/blog/keyboard-test-lwc.html"/><link rel="icon" type="image/svg+xml" href="../favicon.svg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Put the mouse away: a keyboard test for your Lightning components", "datePublished": "2026-12-30", "author": {"@type": "Person", "name": "Cafer Sadık Kaya", "url": "https://kayacafersadik.github.io/"}, "mainEntityOfPage": "https://kayacafersadik.github.io/blog/keyboard-test-lwc.html", "description": "How to run a keyboard-only pass over a Lightning component: four things to look for, a demo you can try, and a checklist for your next UAT.", "image": "https://kayacafersadik.github.io/blog/covers/keyboard-test-lwc.png"}</script><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Put the mouse away: a keyboard test for your Lightning components | Cafer Sadık Kaya</title><meta name="description" content="How to run a keyboard-only pass over a Lightning component: four things to look for, a demo you can try, and a checklist for your next UAT."/>
+<meta property="og:title" content="Put the mouse away: a keyboard test for your Lightning components"/><meta property="og:description" content="How to run a keyboard-only pass over a Lightning component: four things to look for, a demo you can try, and a checklist for your next UAT."/><meta property="og:image" content="https://kayacafersadik.github.io/blog/covers/keyboard-test-lwc.png"/>
+<link rel="alternate" type="application/rss+xml" title="Cafer Sadık Kaya – Blog" href="feed.xml"/><link rel="stylesheet" href="blog.css"/><link rel="stylesheet" href="../design.css"><link rel="stylesheet" href="kb-demo.css"><script src="../theme.js"></script></head><body class="g-blog"><main>
+<nav class="topnav"><a class="home" href="../" title="Cafer Sadık Kaya">← Portfolio</a><a href="./">📝 Blog</a><a href="../learn/">🗺️ Roadmap</a></nav><h1 data-t="t1">Put the mouse away: a keyboard test for your Lightning components</h1><p class="meta">30 December 2026 · Cafer Sadık Kaya</p>
+<img class="post-cover" src="covers/keyboard-test-lwc.svg" alt="A keyboard with the Tab and Esc keys, next to a table with a visible focus ring" width="1200" height="627">
+<p data-t="t2">A component can pass every test with a mouse and still stop someone who works with a keyboard. Ten minutes without the mouse is enough to find out.</p>
+<p data-t="t3">I saw the idea in an <a href="https://lnkd.in/p/edh7dVvb" target="_blank" rel="noopener noreferrer">Apex Hours post</a> asking whether your AI agent passes the keyboard test. The same question fits any Lightning component.</p>
+<h2 data-t="t4">How to test</h2>
+<p data-t="t5">Use a test org with made-up data. Put the mouse aside and use only <kbd>Tab</kbd>, <kbd>Shift</kbd>+<kbd>Tab</kbd>, <kbd>Enter</kbd>, <kbd>Space</kbd> and <kbd>Esc</kbd>. After each step ask two things: can I do it, and can I see where I am?</p>
+<h2 data-t="t11">Four things to look for</h2>
+<ol>
+<li data-t="t12"><strong>A panel that ignores <kbd>Esc</kbd>.</strong> The only way out is to tab to its close button.</li>
+<li data-t="t13"><strong>Focus that gets lost.</strong> The button you pressed disappears and nothing takes the focus.</li>
+<li data-t="t14"><strong>A new row that leaves you behind.</strong> It appears, but the focus stays on the button.</li>
+<li data-t="t15"><strong>Meaning carried by colour alone.</strong> A highlighted cell should also say in words or with a symbol what the colour means.</li>
+</ol>
+<h3 data-t="t16">Try it yourself</h3>
+<p data-t="t17">This small example is not a Salesforce component. It lets you feel the difference: pick <em>Before</em>, then use only <kbd>Tab</kbd>, <kbd>Shift</kbd>+<kbd>Tab</kbd>, <kbd>Enter</kbd> and <kbd>Esc</kbd>, and do the three tasks. The box tells you what happened and why it matters. Then pick <em>After</em> and do them again.</p>
+<div class="demo" data-kb-demo>
+<div class="modes" role="group" aria-label="Behaviour"><button data-t="t18" type="button" data-mode="before" aria-pressed="true">Before</button><button data-t="t19" type="button" data-mode="after" aria-pressed="false">After</button></div>
+<ol class="tasks"><li data-t="t20" data-task="esc">Open <em>Paste or import</em>, then press <kbd>Esc</kbd></li><li data-t="t21" data-task="close">Open it again and use <em>Close</em></li><li data-t="t22" data-task="add">Use <em>Add row</em></li></ol>
+<div class="head"><strong>Contacts</strong><div><button type="button" data-open>Paste or import</button><button type="button" data-add>Add row</button></div></div>
+<div class="panel" data-panel hidden><textarea rows="2" data-paste aria-label="Paste rows here" placeholder="Paste rows here"></textarea><button type="button" data-close>Close</button></div>
+<ul data-rows><li>Deniz Aksoy</li><li>Burak Tan</li></ul>
+<div class="bar" data-bar hidden><span>1 added</span><button type="button" data-cancel>Cancel</button></div>
+<p class="where lost" data-where>Focus is on: nothing</p>
+<p class="coach" data-coach role="status">Start with task 1. Use the keyboard.</p>
+</div>
+<h2 data-t="t23">How to handle the focus</h2>
+<p data-t="t24">The rule is short: <em>when you take something away, say where the focus goes.</em> A closed panel hands it back to the button that opened it. Cancel hands it to the next sensible place. A new row takes it.</p>
+<figure class="code-window" dir="ltr"><div class="code-title" aria-hidden="true"><i></i><i></i><i></i><b>relatedList.js</b></div><pre tabindex="0" aria-label="relatedList.js, shortened"><code><span class="ln"><span class="f">handleImportKey</span>(event) {</span><span class="ln">    <span class="k">if</span> (event.<span class="p">key</span> === <span class="s">'Escape'</span>) {</span><span class="ln">        event.<span class="f">preventDefault</span>();</span><span class="ln">        event.<span class="f">stopPropagation</span>(); <span class="c">// a modal around the page must not close too</span></span><span class="ln">        <span class="k">this</span>.<span class="f">closeImport</span>();</span><span class="ln">    }</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="f">closeImport</span>() {</span><span class="ln">    <span class="k">this</span>.<span class="p">importing</span> = <span class="k">undefined</span>;</span><span class="ln">    <span class="k">this</span>.<span class="p">focusImport</span> = <span class="k">true</span>; <span class="c">// applied in renderedCallback</span></span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="f">renderedCallback</span>() {</span><span class="ln">    <span class="k">if</span> (<span class="k">this</span>.<span class="p">focusImport</span>) {</span><span class="ln">        <span class="k">this</span>.<span class="p">focusImport</span> = <span class="k">false</span>;</span><span class="ln">        <span class="k">this</span>.<span class="p">template</span>.<span class="f">querySelector</span>(<span class="s">'lightning-button.import-open'</span>)?.<span class="f">focus</span>();</span><span class="ln">    }</span><span class="ln">}</span></code></pre></figure>
+<p data-t="t25">A shortened example for a related list with a paste panel.</p>
+<h2 data-t="t27">A checklist for your next UAT</h2>
+<table><thead><tr><th data-t="t28">Check</th><th data-t="t29">Try</th><th data-t="t30">WCAG 2.2</th></tr></thead><tbody>
+<tr><td data-t="t31">Everything works without a mouse</td><td data-t="t32">Tab, Enter, Space</td><td><a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html" target="_blank" rel="noopener noreferrer">2.1.1 (A)</a></td></tr>
+<tr><td data-t="t33">The order makes sense, also after something closes</td><td data-t="t34">Open, close, Tab again</td><td><a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html" target="_blank" rel="noopener noreferrer">2.4.3 (A)</a></td></tr>
+<tr><td data-t="t35">You can see where you are</td><td data-t="t36">Look after every Tab</td><td><a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html" target="_blank" rel="noopener noreferrer">2.4.7 (AA)</a></td></tr>
+<tr><td data-t="t37">Colour is not the only signal</td><td data-t="t38">Look at it in greyscale</td><td><a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html" target="_blank" rel="noopener noreferrer">1.4.1 (A)</a></td></tr>
+<tr><td data-t="t39">Panels and dialogs close and give the focus back</td><td data-t="t40">Esc</td><td><a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/" target="_blank" rel="noopener noreferrer">Dialog pattern</a></td></tr>
+</tbody></table>
+<p data-t="t41" class="meta">A panel inside a page is not a modal dialog; the Escape and focus-return behaviour is borrowed from that pattern.</p>
+<h2 data-t="t42">What this does not cover</h2>
+<p data-t="t43">A screen reader, colour contrast, zoom and narrow screens need their own checks. A keyboard pass is one check, not proof that a component is accessible.</p>
+<h2 data-t="t44">Sources</h2>
+<ul>
+<li><a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html" target="_blank" rel="noopener noreferrer">Understanding 2.1.1 Keyboard</a> (W3C)</li>
+<li><a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html" target="_blank" rel="noopener noreferrer">Understanding 2.4.3 Focus Order</a> (W3C)</li>
+<li><a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html" target="_blank" rel="noopener noreferrer">Understanding 2.4.7 Focus Visible</a> (W3C)</li>
+<li><a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html" target="_blank" rel="noopener noreferrer">Understanding 1.4.1 Use of Color</a> (W3C)</li>
+<li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/" target="_blank" rel="noopener noreferrer">Dialog (Modal) Pattern</a> (W3C ARIA Authoring Practices)</li>
+</ul>
+<p data-t="t46">Status as of 30 December 2026.</p>
+<p data-t="t45" class="meta">Written with AI assistance; claims checked against the linked sources.</p>
+<div id="more"></div>
+<a class="sub" id="subscribe" hidden target="_blank" rel="noopener noreferrer">Subscribe on LinkedIn ↗</a>
+</main><script src="../lang-data.js"></script><script src="kb-demo.js"></script><script src="../alert.js" defer></script><script src="posts.js"></script><script src="blog.js"></script><script>
+// Paste the LinkedIn newsletter URL here; the button stays hidden while it is empty.
+const NEWSLETTER_URL='';if(NEWSLETTER_URL){const a=document.getElementById('subscribe');a.href=NEWSLETTER_URL;a.hidden=false}
+</script><script data-goatcounter="https://kayacafersadik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../cloud.js"></script>
+<p class="legal">© 2026 Cafer Sadık Kaya · <a href="../privacy.html">Gizlilik · Privacy</a> · <a href="../license.html">License</a> · <button type="button" class="consent-link" onclick="window.openConsentChoices&&window.openConsentChoices()">Cookie choices</button></p><script src="../consent.js"></script><script src="keyboard-test-lwc.lang.js"></script><script src="post-lang.js"></script><script src="i18n.js"></script></body></html>
