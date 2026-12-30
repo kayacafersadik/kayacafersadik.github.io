@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.22 — 2026-12-30
+
+- CV: new experience text and a downloadable PDF; SOAP removed from skills
+
 ## 1.93.21 — 2026-12-30
 
 - Kilim page: 0.7.1, keyboard fixes in the related list
