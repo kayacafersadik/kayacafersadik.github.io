@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-30",
+      "text": "v1.93.15 · Blog: a keyboard test guide for Lightning components, with a try-it demo, in ten languages",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-30",
       "text": "v1.93.14 · Chat: contact cards, a CV question and a new-chat button; on phones a CV button in the bar and a wider, larger CV page",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-30",
       "text": "v1.93.13 · Blog: the AIforce post has a new cover and our own drawing of the platform layers in place of Salesforce's image",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-30",
-      "text": "v1.93.12 · Home: a new section shows the four platform layers I work in, each linking to work you can open",
       "url": "CHANGELOG.md",
       "level": "update"
     }
@@ -366,12 +366,20 @@
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-M-Kfh2ugvpF5ZuEtrqCbw"
     },
     {
-      "date": "2026-12-29",
-      "text": "Salesforce Developers: Adaptive Language Is Ignored on Voice",
-      "url": "https://www.youtube.com/shorts/DCgj4q7bB7A",
+      "date": "2026-12-30",
+      "text": "Salesforce Admins: Keep Manual Shares on Owner Change",
+      "url": "https://www.youtube.com/shorts/5LWtNrl-Q0k",
       "source": "Salesforce Hunt",
       "kind": "video",
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-M-Kfh2ugvpF5ZuEtrqCbw"
+    },
+    {
+      "date": "2026-12-30",
+      "text": "AI Coding Agents and Salesforce Developers: 2 Jobs That Stay Yours",
+      "url": "https://www.youtube.com/shorts/LHZlglGCCfw",
+      "source": "Code With Sally",
+      "kind": "video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmywptYXafX9aeck94wMj5w"
     },
     {
       "date": "2026-12-29",
@@ -388,14 +396,6 @@
       "source": "Salesforce Break",
       "kind": "video",
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiAtLu2wQuejhOiAePxM2sw"
-    },
-    {
-      "date": "2026-12-28",
-      "text": "Salesforce Web Console Tip: Run Only the Anonymous Apex You Select",
-      "url": "https://www.youtube.com/shorts/eNHXahw6srs",
-      "source": "Code With Sally",
-      "kind": "video",
-      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmywptYXafX9aeck94wMj5w"
     },
     {
       "date": "2026-12-27",
