@@ -1,7 +1,9 @@
 // Plays each .scene as a short walkthrough. Without this script every picture is shown in order.
 (()=>{'use strict';
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// A .scene without a .stage is plain text and a picture; only staged ones are played.
 document.querySelectorAll('.scene').forEach(scene=>{
+if(!scene.querySelector('.stage'))return;
 const stage=scene.querySelector('.stage'),frames=[...stage.querySelectorAll('.frame')],spot=stage.querySelector('.spot'),buttons=[...scene.querySelectorAll('.k-steps button')];
 let at=0,timer=0,seen=false,held=false;
 scene.classList.add('js');

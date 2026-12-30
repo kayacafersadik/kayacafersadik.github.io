@@ -21,13 +21,18 @@ function ticker(label,cls,items){
     seq.append(a);
   });
   const copy=seq.cloneNode(true);
+  // The second run only makes the loop seamless: keep it out of the tab order and screen readers.
+  copy.setAttribute('aria-hidden','true');copy.querySelectorAll('a').forEach(a=>a.tabIndex=-1);
   track.append(seq,copy);
   // Also runs again when fonts load or the window changes size.
   new ResizeObserver(()=>{
     const time=seq.offsetWidth/SPEED+'s';
     seq.style.animationDuration=copy.style.animationDuration=time;
   }).observe(seq);
-  wrap.append(track);
+  const pause=el('button','ticker-pause','❚❚');pause.type='button';
+  pause.setAttribute('aria-label','Pause the '+label+' headlines');pause.setAttribute('aria-pressed','false');
+  pause.addEventListener('click',()=>{const on=wrap.classList.toggle('paused');pause.textContent=on?'▶':'❚❚';pause.setAttribute('aria-pressed',String(on))});
+  wrap.append(track,pause);
   return wrap;
 }
 const sfHost=document.getElementById('news-sf'),siteHost=document.getElementById('news-site');

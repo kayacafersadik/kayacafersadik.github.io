@@ -2,6 +2,8 @@
 (()=>{'use strict';
 const LANGS=['en','tr','de','fr','es','hi','zh','ja','id','ar'];
 const D=new Map([
+["Load the trainer from keybr.com", "Alıştırmayı keybr.com’dan yükle", "Trainer von keybr.com laden", "Charger l’exercice depuis keybr.com", "Cargar el entrenador desde keybr.com"],
+["Nothing is loaded from keybr.com until you press the button.", "Düğmeye basmadan keybr.com’dan hiçbir şey yüklenmez.", "Erst wenn du den Knopf drückst, wird etwas von keybr.com geladen.", "Rien n’est chargé depuis keybr.com tant que vous n’appuyez pas sur le bouton.", "No se carga nada de keybr.com hasta que pulses el botón."],
 ["updated", "güncellendi", "aktualisiert", "mis à jour", "actualizado"],
 ["min read", "dk okuma", "Min. Lesezeit", "min de lecture", "min de lectura"],
 ["Salesforce roadmap for beginners", "Yeni başlayanlar için Salesforce yol haritası", "Salesforce-Lernpfad für Einsteiger", "Parcours Salesforce pour débutants", "Ruta de Salesforce para principiantes"],

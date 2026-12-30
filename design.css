@@ -142,7 +142,9 @@ a[href^="https://github.com/"]::before{content:"";display:inline-block;width:1em
 :is(.g-blog,.g-home) .ticker.site .ticker-label{background:#04a777}
 :is(.g-blog,.g-home) .ticker-track{display:flex;min-width:0;flex:1;overflow:hidden;position:relative;height:34px}
 :is(.g-blog,.g-home) .ticker-seq{flex:0 0 auto;min-width:100%;display:flex;align-items:center;height:100%;white-space:nowrap;animation:ticker-scroll 32s linear infinite}
-:is(.g-blog,.g-home) .ticker:hover .ticker-seq{animation-play-state:paused}
+:is(.g-blog,.g-home) .ticker:is(:hover,:focus-within,.paused) .ticker-seq{animation-play-state:paused}
+:is(.g-blog,.g-home) .ticker-pause{flex:0 0 auto;width:34px;height:34px;padding:0;border:0;border-inline-start:1px solid rgba(128,140,170,.25);background:none;color:inherit;font:600 .7rem system-ui,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){:is(.g-blog,.g-home) .ticker-pause{display:none}}
 :is(.g-blog,.g-home) .ticker-item{display:inline-flex;align-items:center;gap:6px;padding:0 24px;font-size:.85rem;text-decoration:none;color:inherit;border-right:1px solid rgba(128,140,170,.25)}
 :is(.g-blog,.g-home) .ticker-item .ticker-date{opacity:.6;font-size:.75rem}
 :is(.g-blog,.g-home) .ticker-item.lv-urgent{color:#ff5d5d;font-weight:700}
@@ -335,18 +337,13 @@ html[dir=rtl] svg[viewBox="0 0 640 160"]{transform:scaleX(-1)}
 body .agent-tab{top:auto;bottom:74px;right:18px;left:auto;writing-mode:horizontal-tb;width:46px;height:46px;padding:0;font-size:0;border-radius:50%;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 body .agent-tab::before{content:"✦";font-size:18px}
 html[dir=rtl] body .agent-tab{right:auto;left:18px}
-/* About: the five steps light up in order once, and lift in their own colour on hover. */
-#about .aflow li{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-#about .aflow i{transition:transform .25s ease}
-#about .aflow li:hover{transform:translateY(-8px);border-color:hsl(var(--h) 75% 60%);box-shadow:0 18px 34px hsl(var(--h) 80% 50% / .32)}
-#about .aflow li:hover i{transform:rotate(-8deg) scale(1.14)}
-@media(prefers-reduced-motion:no-preference){
-#about.visible .aflow li{animation:aflow-in .55s ease-out backwards;animation-delay:calc(var(--n,0) * .2s)}
-#about.visible .aflow i{animation:aflow-ring .9s ease-out backwards;animation-delay:calc(var(--n,0) * .2s + .4s)}
-}
+/* About: the five steps arrive in order once, and fill with their own colour on hover. */
+#about .aflow i{transition:box-shadow .2s ease}
+#about .aflow li:hover i{box-shadow:0 0 0 10px color-mix(in srgb,var(--c) 28%,transparent)}
+#about.visible .aflow li{animation:aflow-in .5s ease-out backwards;animation-delay:calc(var(--n,0) * .14s)}
 #about .aflow li:nth-child(2){--n:1}#about .aflow li:nth-child(3){--n:2}#about .aflow li:nth-child(4){--n:3}#about .aflow li:nth-child(5){--n:4}
-@keyframes aflow-in{from{opacity:0;transform:translateY(26px) scale(.96)}}
-@keyframes aflow-ring{0%{box-shadow:0 0 0 0 hsl(var(--h) 80% 60% / .7)}100%{box-shadow:0 0 0 16px hsl(var(--h) 80% 60% / 0)}}
+@keyframes aflow-in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){#about.visible .aflow li{animation:none}}
 /* Blog top bar: the brand and theme button look like the home page's. */
 .topnav a.home{gap:8px;padding:0;border:0;background:none;font-weight:800}
 .topnav button.themebtn{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;padding:0;border-radius:50%}
@@ -368,3 +365,16 @@ html main .hero .role{margin-bottom:6px}
 html main .hero .role~p{margin:10px 0;font-size:.98rem;line-height:1.55}
 html main .hero .proof{margin-bottom:0}
 html main .hero .btnrow{margin-top:10px}}
+/* Standalone text links are at least 24px high, so a finger can hit them. */
+.g-home .small-link,.legal :is(a,.consent-link){display:inline-block;min-height:24px;line-height:24px}
+.embed .embed-ask{display:grid;place-items:center;min-height:180px;margin:0}
+.embed .embed-ask button{cursor:pointer;min-height:40px}
+/* The three projects to open first, visible without choosing a tab. */
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 26px}
+.pick{--c:#22b8e6;display:grid;gap:8px;align-content:start;justify-items:start;padding:18px 20px;border-radius:var(--r-m);background:var(--g);border:1px solid var(--g-edge);border-top:3px solid var(--c);box-shadow:inset 0 1px 0 var(--g-top),var(--g-shadow)}
+.pick.p-code{--c:#9b79ff}.pick.p-oss{--c:#2fd0a5}
+:root[data-theme=light] .pick{--c:#006a92}:root[data-theme=light] .pick.p-code{--c:#5b3cc4}:root[data-theme=light] .pick.p-oss{--c:#0b6e55}
+.g-home .pick .tag{color:var(--c);letter-spacing:0;text-transform:none}
+.pick h3{margin:0;font-size:1.08rem;line-height:1.35}
+.pick h3 a{color:inherit;text-decoration:none}.pick h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:860px){.picks{grid-template-columns:1fr;gap:12px}}

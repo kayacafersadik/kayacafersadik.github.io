@@ -6,6 +6,13 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.11 — 2026-12-30
+
+- About redesigned, three featured projects above the tabs, and API integrations named.
+- Faster pages: translation files load only for visitors who need them.
+- Blog list works without JavaScript, tickers can be paused, the typing trainer loads only on click.
+- Fixed: test count, latest Kilim release and a script error on the Kilim page.
+
 ## 1.93.10 — 2026-12-30
 
 - Sharing and search: share descriptions on every page that lacked one, large preview card tag, article data on the blog posts.
