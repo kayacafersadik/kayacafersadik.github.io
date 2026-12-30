@@ -432,4 +432,4 @@ html main .hero .btnrow{margin-top:10px}}
 @media(max-width:650px){.nav .iconbtn,.nav .actions .iconbtn,.owl-play{position:relative}
 .nav .iconbtn::after,.nav .actions .iconbtn::after{content:"";position:absolute;inset:-4px}
 .owl-play::after{content:"";position:absolute;inset:-6px}
-.owl-dot{width:32px;height:44px}}
+.owl .owl-dot{width:32px;height:44px}}

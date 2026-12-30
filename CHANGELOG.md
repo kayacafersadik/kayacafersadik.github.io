@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.20 — 2026-12-30
+
+- Fix: carousel dots get their 32x44 touch area on phones
+
 ## 1.93.19 — 2026-12-30
 
 - Blog: proofread fixes to the post translations
