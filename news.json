@@ -34,6 +34,12 @@
   "site": [
     {
       "date": "2026-12-30",
+      "text": "v1.93.13 · Blog: the AIforce post has a new cover and our own drawing of the platform layers in place of Salesforce's image",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-30",
       "text": "v1.93.12 · Home: a new section shows the four platform layers I work in, each linking to work you can open",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -41,12 +47,6 @@
     {
       "date": "2026-12-30",
       "text": "v1.93.11 · About redesigned, three featured projects above the tabs, and API integrations named.",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-30",
-      "text": "v1.93.10 · Sharing and search: share descriptions on every page that lacked one, large preview card tag, article data on the blog posts.",
       "url": "CHANGELOG.md",
       "level": "update"
     }
