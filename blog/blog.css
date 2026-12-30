@@ -85,3 +85,13 @@ main.lists.folds h2 .fold[aria-expanded=true]{border-color:hsl(var(--h) 75% 55% 
 .filters .chips[hidden]{display:none}
 .filters .foldtools{justify-content:flex-end}
 main.lists.folds h2:not([data-recent])+*{margin-top:12px}
+/* Platform layers drawing in the AIforce post */
+.g-blog .pstack{margin:18px 0}.g-blog .pstack ol{list-style:none;margin:0;padding:14px;border-radius:24px;background:radial-gradient(60% 40% at 10% 0,rgba(94,231,255,.5),transparent 70%),radial-gradient(55% 45% at 100% 45%,rgba(190,140,255,.5),transparent 70%),linear-gradient(180deg,#d6edff,#eaf4ff)}
+.g-blog .pstack li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:center;margin:0 0 8px;padding:16px 22px;border-radius:18px;color:#fff;background:radial-gradient(40% 120% at 90% 10%,var(--g),transparent 70%),linear-gradient(112deg,var(--a) 35%,var(--b));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 18px rgba(10,20,60,.2)}
+.g-blog .pstack li b{font-size:1.15rem}.g-blog .pstack li small{display:block;opacity:.85}.g-blog .pstack li span{display:block;margin-top:6px;line-height:1.45}.g-blog .pstack svg{width:100%;height:auto}
+.g-blog .pstack .aif{--a:#2b0f86;--b:#7a3ff0;--g:rgba(255,105,200,.8)}.g-blog .pstack .agf{--a:#062a8f;--b:#1273e6;--g:rgba(70,225,255,.8)}.g-blog .pstack .c360{--a:#05455e;--b:#0a8f98;--g:rgba(255,196,70,.75)}.g-blog .pstack .d360{--a:#05472f;--b:#128a58;--g:rgba(170,245,90,.7)}
+.g-blog .pstack li.base{display:block;margin:0;padding:10px;box-shadow:none;background:#1b2550;border-radius:14px;text-align:center;font-weight:700;color:#fff;background:#1b2550}
+.g-blog .pstack figcaption{margin-top:8px}
+@media (max-width:560px){.g-blog .pstack li{grid-template-columns:1fr}.g-blog .pstack svg{max-width:170px;justify-self:center}}
+
+:root[data-theme=dark] .g-blog .pstack ol{background:radial-gradient(60% 40% at 10% 0,rgba(30,160,255,.32),transparent 70%),radial-gradient(55% 45% at 100% 45%,rgba(130,80,255,.3),transparent 70%),linear-gradient(180deg,#0b1638,#090f24)}

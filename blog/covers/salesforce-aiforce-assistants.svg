@@ -1,1 +1,125 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2c8f"/><stop offset="1" stop-color="#0b5cab"/></linearGradient></defs><rect width="1200" height="600" fill="url(#g)"/><path d="M600 280 L250 145" stroke="#ffffff66" stroke-width="6"/><path d="M600 280 L950 145" stroke="#ffffff66" stroke-width="6"/><path d="M600 280 L250 455" stroke="#ffffff66" stroke-width="6"/><path d="M600 280 L950 455" stroke="#ffffff66" stroke-width="6"/><path d="M600 280 L600 495" stroke="#ffffff66" stroke-width="6"/><path d="M600 280 L600 75" stroke="#ffffff66" stroke-width="6"/><circle cx="600" cy="280" r="135" fill="#00a1e0"/><text x="600" y="293" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-weight="800" text-anchor="middle" font-size="40" fill="#fff">Salesforce</text><rect x="120" y="100" width="260" height="90" rx="45" fill="#fff"/><text x="250" y="159" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-weight="800" text-anchor="middle" font-size="38" fill="#14213d">Claude</text><rect x="820" y="100" width="260" height="90" rx="45" fill="#fff"/><text x="950" y="159" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-weight="800" text-anchor="middle" font-size="38" fill="#14213d">ChatGPT</text><rect x="120" y="410" width="260" height="90" rx="45" fill="#fff"/><text x="250" y="469" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-weight="800" text-anchor="middle" font-size="38" fill="#14213d">Gemini</text><rect x="820" y="410" width="260" height="90" rx="45" fill="#fff"/><text x="950" y="469" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-weight="800" text-anchor="middle" font-size="38" fill="#14213d">Copilot</text><rect x="470" y="450" width="260" height="90" rx="45" fill="#fff"/><text x="600" y="509" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-weight="800" text-anchor="middle" font-size="38" fill="#14213d">Grok</text><rect x="470" y="30" width="260" height="90" rx="45" fill="#fff"/><text x="600" y="89" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-weight="800" text-anchor="middle" font-size="38" fill="#14213d">Slack</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" fill="none">
+  <title>One Salesforce, many assistants</title>
+  <desc>AIforce connects one shared Salesforce layer of data, workflows and permissions to Slack, Claude, Microsoft Copilot, ChatGPT, Gemini and Grok.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1200" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101524"/><stop offset=".55" stop-color="#17182F"/><stop offset="1" stop-color="#302148"/>
+    </linearGradient>
+    <radialGradient id="violet" cx="0" cy="0" r="1" gradientTransform="translate(794 379) rotate(90) scale(331 379)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8662FF" stop-opacity=".52"/><stop offset="1" stop-color="#8662FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warm" cx="0" cy="0" r="1" gradientTransform="translate(1135 44) rotate(125) scale(383 417)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF9674" stop-opacity=".33"/><stop offset="1" stop-color="#FF9674" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyan" cx="0" cy="0" r="1" gradientTransform="translate(641 291) rotate(90) scale(243 195)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#52DDDD" stop-opacity=".24"/><stop offset="1" stop-color="#52DDDD" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="590" y1="220" x2="835" y2="390" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#CAFFF0"/><stop offset=".45" stop-color="#8AE8D8"/><stop offset="1" stop-color="#9284FF"/>
+    </linearGradient>
+    <linearGradient id="core" x1="602" y1="226" x2="817" y2="382" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EFFFEF"/><stop offset=".52" stop-color="#BEF4DD"/><stop offset="1" stop-color="#9FD4E2"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="940" y1="70" x2="1150" y2="530" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#454054"/><stop offset="1" stop-color="#29263F"/>
+    </linearGradient>
+    <linearGradient id="wire" x1="823" y1="300" x2="947" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#BAF9D3"/><stop offset="1" stop-color="#C9ADFF"/>
+    </linearGradient>
+    <linearGradient id="rail" x1="624" y1="410" x2="819" y2="445" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6D8F96" stop-opacity=".38"/><stop offset="1" stop-color="#8F77CB" stop-opacity=".18"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-40%" width="160%" height="200%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="20" stdDeviation="19" flood-color="#040612" flood-opacity=".5"/>
+    </filter>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#background)"/>
+  <rect width="1200" height="600" fill="url(#violet)"/>
+  <rect width="1200" height="600" fill="url(#warm)"/>
+  <rect width="1200" height="600" fill="url(#cyan)"/>
+
+  <!-- Quiet architectural arcs frame the shared layer. -->
+  <g stroke="#C8BBFF" stroke-opacity=".08">
+    <ellipse cx="760" cy="305" rx="258" ry="243"/>
+    <ellipse cx="760" cy="305" rx="302" ry="286"/>
+    <path d="M563 535H1147M563 550H1147"/>
+  </g>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect x="64" y="72" width="32" height="4" rx="2" fill="#C6F4A5"/>
+    <text x="109" y="81" fill="#D6D8E3" font-size="15" font-weight="600" letter-spacing="2.5">THE CONNECTED WORKPLACE</text>
+
+    <text x="60" y="197" fill="#F8F7F2" font-size="57" font-weight="700" letter-spacing="-2.5">One Salesforce,</text>
+    <text x="60" y="264" fill="#C6F4A5" font-size="57" font-weight="700" letter-spacing="-2.5">many assistants.</text>
+    <text x="64" y="328" fill="#C6C9D7" font-size="24" letter-spacing="-.3">The same power.</text>
+    <text x="64" y="363" fill="#C6C9D7" font-size="24" letter-spacing="-.3">Wherever you work.</text>
+
+    <path d="M64 418H492" stroke="#CFD9EA" stroke-opacity=".18"/>
+    <text x="64" y="454" fill="#F0F2F6" font-size="17" font-weight="600">One shared layer</text>
+    <g fill="#AFB6CB" font-size="17">
+      <text x="64" y="487">Data</text>
+      <circle cx="119" cy="481" r="2" fill="#C6F4A5"/>
+      <text x="135" y="487">Workflows</text>
+      <circle cx="237" cy="481" r="2" fill="#C6F4A5"/>
+      <text x="253" y="487">Permissions</text>
+    </g>
+
+    <!-- A single luminous source fans out into six everyday assistants. -->
+    <g stroke="url(#wire)" stroke-width="2.5">
+      <path d="M824 270C878 270 873 108 940 108"/>
+      <path d="M824 282C884 282 885 184.8 940 184.8"/>
+      <path d="M824 294C884 294 885 261.6 940 261.6"/>
+      <path d="M824 306C884 306 885 338.4 940 338.4"/>
+      <path d="M824 318C884 318 885 415.2 940 415.2"/>
+      <path d="M824 330C878 330 873 492 940 492"/>
+    </g>
+    <g fill="#DEFFCB">
+      <circle cx="881.875" cy="233.4" r="4"/>
+      <circle cx="881.875" cy="277.8" r="4"/>
+      <circle cx="881.875" cy="366.6" r="4"/>
+    </g>
+
+    <!-- Offset translucent slabs give the platform a physical presence. -->
+    <rect x="619" y="261" width="220" height="166" rx="26" fill="url(#rail)" stroke="#C0B2FA" stroke-opacity=".2"/>
+    <rect x="605" y="242" width="228" height="166" rx="26" fill="#536C84" fill-opacity=".35" stroke="#B4E1E4" stroke-opacity=".35"/>
+    <rect x="589" y="222" width="239" height="166" rx="27" fill="#9BF8DC" fill-opacity=".35" filter="url(#glow)"/>
+    <g filter="url(#shadow)">
+      <rect x="589" y="218" width="239" height="166" rx="25" fill="url(#edge)"/>
+      <rect x="592" y="221" width="233" height="157" rx="23" fill="url(#core)"/>
+      <path d="M614 222H804" stroke="white" stroke-opacity=".8"/>
+    </g>
+    <text x="615" y="257" fill="#37636A" font-size="10" font-weight="700" letter-spacing="1.6">SHARED SALESFORCE LAYER</text>
+    <text x="613" y="315" fill="#163A45" font-size="49" font-weight="700" letter-spacing="-1.8">AIforce</text>
+    <path d="M616 335H800" stroke="#417C80" stroke-opacity=".25"/>
+    <text x="616" y="360" fill="#37636A" font-size="14" font-weight="500">One source. Every assistant.</text>
+
+    <g filter="url(#shadow)">
+      <rect x="940" y="75" width="212" height="66" rx="18" fill="url(#glass)" stroke="#D8C7EB" stroke-opacity=".32"/>
+      <rect x="940" y="151.8" width="212" height="66" rx="18" fill="url(#glass)" stroke="#D8C7EB" stroke-opacity=".32"/>
+      <rect x="940" y="228.6" width="212" height="66" rx="18" fill="url(#glass)" stroke="#D8C7EB" stroke-opacity=".32"/>
+      <rect x="940" y="305.4" width="212" height="66" rx="18" fill="url(#glass)" stroke="#D8C7EB" stroke-opacity=".32"/>
+      <rect x="940" y="382.2" width="212" height="66" rx="18" fill="url(#glass)" stroke="#D8C7EB" stroke-opacity=".32"/>
+      <rect x="940" y="459" width="212" height="66" rx="18" fill="url(#glass)" stroke="#D8C7EB" stroke-opacity=".32"/>
+    </g>
+    <g fill="#F6F2FA" font-size="23" font-weight="500" text-anchor="middle" letter-spacing="-.4">
+      <text x="1046" y="116">Slack</text>
+      <text x="1046" y="192.8">Claude</text>
+      <text x="1046" y="269.6" font-size="21">Microsoft Copilot</text>
+      <text x="1046" y="346.4">ChatGPT</text>
+      <text x="1046" y="423.2">Gemini</text>
+      <text x="1046" y="500">Grok</text>
+    </g>
+    <g fill="#D7C5FF">
+      <circle cx="940" cy="108" r="3"/>
+      <circle cx="940" cy="184.8" r="3"/>
+      <circle cx="940" cy="261.6" r="3"/>
+      <circle cx="940" cy="338.4" r="3"/>
+      <circle cx="940" cy="415.2" r="3"/>
+      <circle cx="940" cy="492" r="3"/>
+    </g>
+  </g>
+</svg>
