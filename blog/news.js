@@ -1,4 +1,4 @@
-// Two separate news tickers: Salesforce's own announcements, and a daily tech bulletin.
+// Two separate news tickers: Salesforce's announcements with community blogs, and a daily tech bulletin.
 // The items come from news.json at the site root, which a daily GitHub Action in the Pages repository writes.
 // Each item: { date: 'YYYY-MM-DD', text, url, level } — level picks the color:
 // 'info' (default), 'update' (good news), 'urgent' (breaking / time-sensitive).

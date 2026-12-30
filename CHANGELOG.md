@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.16 — 2026-12-30
+
+- Blog: what to check before Spring '27; home page: a one-sentence headline, latest posts and project facts
+
 ## 1.93.15 — 2026-12-30
 
 - Blog: a keyboard test guide for Lightning components, with a try-it demo, in ten languages
