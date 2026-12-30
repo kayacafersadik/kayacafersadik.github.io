@@ -1,6 +1,7 @@
 // One entry per post, newest first. A new post needs its HTML page and one line here, then: node scripts/feed.mjs
 const CATEGORIES={basics:'AI basics',agents:'AI & Agents',salesforce:'Salesforce',building:'Building'};
 const POSTS=[
+{url:'spring-27-release.html',img:'.jpg',date:'2026-12-30',cat:'salesforce',title:"Spring '27: the dates, and three things developers should check",text:"Refresh a sandbox by 7 January, check the sign-in flows that retire, and try relevant tests and elastic limits.",min:3},
 {url:'keyboard-test-lwc.html',date:'2026-12-30',cat:'salesforce',title:"Put the mouse away: a keyboard test for your Lightning components",text:"Four things to look for, a demo you can try, and a checklist for your next UAT.",min:3},
 {url:'soap-login-changes.html',date:'2026-12-28',cat:'salesforce',title:"SOAP API login(): the dates that can break your integrations",text:"A permission is already required, two more rules arrive on 31 January 2027, and login() is removed in Summer ’27.",min:2},
 {url:'agent-memory-types.html',date:'2026-12-28',cat:'agents',title:"Agent memory is not one thing: seven kinds",text:"Seven questions an agent has to answer, shown on one request: “tell me tomorrow if the sync fails again”.",min:3},
