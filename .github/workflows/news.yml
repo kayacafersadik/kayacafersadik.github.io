@@ -4,6 +4,7 @@ on:
   schedule:
     - cron: '30 4 * * *' # 07:30 in Türkiye
   push:
+    branches: [main] # not tags: the job commits back, which needs a branch
     paths: [CHANGELOG.md]
   workflow_dispatch: {}
 
