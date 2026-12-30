@@ -76,19 +76,19 @@
   "site": [
     {
       "date": "2026-12-30",
-      "text": "v1.93.16 · Blog: what to check before Spring '27; home page: a one-sentence headline, latest posts and project facts",
+      "text": "v1.93.17 · Blog: what to check before Spring '27; home page: a one-sentence headline, latest posts and project facts",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-30",
+      "text": "v1.93.16 · News: header comment of the ticker script (the post and home page changes named here at first shipped in 1.93.17)",
       "url": "CHANGELOG.md",
       "level": "update"
     },
     {
       "date": "2026-12-30",
       "text": "v1.93.15 · Blog: a keyboard test guide for Lightning components, with a try-it demo, in ten languages",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-30",
-      "text": "v1.93.14 · Chat: contact cards, a CV question and a new-chat button; on phones a CV button in the bar and a wider, larger CV page",
       "url": "CHANGELOG.md",
       "level": "update"
     }
