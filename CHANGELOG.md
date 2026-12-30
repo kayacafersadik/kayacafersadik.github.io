@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.14 — 2026-12-30
+
+- Chat: contact cards, a CV question and a new-chat button; on phones a CV button in the bar and a wider, larger CV page
+
 ## 1.93.13 — 2026-12-30
 
 - Blog: the AIforce post has a new cover and our own drawing of the platform layers in place of Salesforce's image

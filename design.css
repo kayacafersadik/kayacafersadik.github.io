@@ -409,3 +409,10 @@ html main .hero .btnrow{margin-top:10px}}
 [dir=rtl] .layers .layer{background:radial-gradient(55% 90% at 12% 18%,var(--glow),transparent 68%),linear-gradient(248deg,var(--a) 0%,var(--a) 30%,var(--b) 100%)}
 [dir=rtl] .layers .layer::before{right:auto;left:250px}
 [dir=rtl] .layers .layer::after{right:auto;left:-40px}
+/* The CV link is in the menu on small screens; keep one tap to it in the bar. */
+.nav .cv-quick{display:none}
+@media (max-width:1000px){.nav .cv-quick{display:grid;place-items:center;font-size:.78rem;font-weight:800;text-decoration:none;color:#fff;border-color:transparent;background:linear-gradient(115deg,#032d60,#0b5cab 55%,#0d9dda)}}
+@media (max-width:480px){.nav .actions a[href*="github.com"]{display:none}}
+/* Tighter bar on small phones, so the CV button fits without touching the edge. */
+@media (max-width:390px){.nav .actions{gap:5px}.nav .actions .iconbtn{width:36px;height:36px}.nav .brand{font-size:.8rem}.nav #lang{width:70px;padding-left:4px;padding-right:2px}}
+@media (max-width:370px){.nav .cv-quick{display:none}}
