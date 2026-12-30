@@ -1,4 +1,4 @@
-"""Writes news.json: Salesforce's newsroom, developer-focused AI headlines, a daily tech bulletin, new posts and videos from
+"""Writes news.json: Salesforce's newsroom with two community blogs, developer-focused AI headlines, a daily tech bulletin, new posts and videos from
 the People page and this site's CHANGELOG. Run from the repository root."""
 import datetime, email.utils, json, re, sys, unicodedata, urllib.request
 import xml.etree.ElementTree as ET
@@ -40,6 +40,11 @@ TECH_SOURCES = [
     ('TechCrunch', 'https://techcrunch.com/category/artificial-intelligence/feed/', 'https://techcrunch.com/'),
     ('MIT Technology Review', 'https://www.technologyreview.com/topic/artificial-intelligence/feed/', 'https://www.technologyreview.com/'),
     ('Ars Technica', 'https://arstechnica.com/gadgets/feed/', 'https://arstechnica.com/'),
+]
+# Community blogs that cover releases the newsroom does not: they share the Salesforce ticker, each title named.
+COMMUNITY_SOURCES = [
+    ('Salesforce Ben', 'https://www.salesforceben.com/feed/', 'https://www.salesforceben.com/'),
+    ('Salesforce Geek', 'https://salesforcegeek.in/feed/', 'https://salesforcegeek.in/'),
 ]
 NOT_NEWS = r'\b(deals?|coupons?|promo codes?|discount|sponsored|The Download)\b|% off'
 # New videos and posts from the channels and blogs on blog/people.html: (name, kind, feed, allowed link prefix).
@@ -118,6 +123,21 @@ def tech_news(previous, get=fetch, today=None):
             out += [e for e in previous if e.get('feed') == url]
     return sorted(out, key=lambda entry: entry['date'], reverse=True)
 
+def community_news(previous, get=fetch, today=None):
+    today = today or datetime.date.today()
+    out = []
+    for source, url, prefix in COMMUNITY_SOURCES:
+        try:
+            found = [e for e in headlines(get(url), 'sf', source, prefix, None, 12, today)
+                     if (today - datetime.date.fromisoformat(e['date'])).days <= 14
+                     and not re.search(NOT_NEWS, e['text'], re.I)]
+            out += [{'date': e['date'], 'text': f"{source}: {e['text']}", 'url': e['url'], 'level': 'info', 'feed': url}
+                    for e in found[:3]]
+        except Exception as error:  # one broken feed must not drop its earlier entries
+            print(f'warning: {url}: {error}', file=sys.stderr)
+            out += [e for e in previous if e.get('feed') == url]
+    return sorted(out, key=lambda entry: entry['date'], reverse=True)
+
 def readable(title):
     """The pages are in English: a title written mostly in another script is left out."""
     letters = [c for c in title if c.isalpha()]
@@ -151,7 +171,8 @@ def main():
     except (OSError, ValueError):
         saved = {}
     with open('CHANGELOG.md', encoding='utf-8') as f:
-        out = {'sf': news, 'site': site(f.read()), 'ai': ai_news(saved.get('ai', [])),
+        blogs = community_news(saved.get('sf', []))
+        out = {'sf': sorted(news + blogs, key=lambda entry: entry['date'], reverse=True), 'site': site(f.read()), 'ai': ai_news(saved.get('ai', [])),
                'tech': tech_news(saved.get('tech', [])),
                'people': people_news(saved.get('people', []))}
     with open('news.json', 'w', encoding='utf-8') as f:
