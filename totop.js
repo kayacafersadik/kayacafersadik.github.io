@@ -22,7 +22,7 @@ const tallest=Math.max(0,...[...box.querySelectorAll('.owl-links')].map(r=>{r.st
 const h=Math.ceil(Math.max(...[...box.children].map(c=>c.offsetHeight)));box.remove();return h};
 grids.forEach(grid=>{
 const originals=[...grid.children],total=originals.length;originals.forEach((c,i)=>c.dataset.i=i);
-const root=make('div','owl'),view=make('div','owl-view'),prev=make('button','owl-nav owl-prev','Previous','‹'),next=make('button','owl-nav owl-next','Next','›'),foot=make('div','owl-foot'),dots=make('div','owl-dots'),play=make('button','owl-play','Pause','❚❚');
+const root=make('div','owl'),view=make('div','owl-view'),prev=make('button','owl-nav owl-prev','Previous slide','‹'),next=make('button','owl-nav owl-next','Next slide','›'),foot=make('div','owl-foot'),dots=make('div','owl-dots'),play=make('button','owl-play','Pause','❚❚');
 let on=false,step=0,busy=false,held=false,paused=true,seen=false,x0=null,dx=0,dragged=false;
 const at=x=>grid.style.transform=`translate3d(${x}px,0,0)`,rest=()=>-step;
 const mark=()=>{const i=+grid.children[1].dataset.i;[...dots.children].forEach((d,k)=>d.setAttribute('aria-current',k===i))};

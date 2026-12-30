@@ -10,8 +10,8 @@ window.POST_TEXT={
 "t6": "Bir gün sonra (<a href=\"https://www.salesforce.com/news/stories/agent-identity-business-context/\" target=\"_blank\" rel=\"noopener noreferrer\">Salesforce, 3 Aralık 2026</a>) Salesforce, Agent Identity and Scoped Access’i duyurdu: agent’lar ayrı kimlikler alıyor ve her birinin neye erişebileceğini ve ne yapabileceğini admin’ler belirliyor. Duyuruda genel kullanıma açılış tarihi 8 Aralık olarak verildi ve Agent Memory ile Context Assembly’nin zaten kullanılabilir olduğu belirtildi.",
 "t7": "Org’unda neleri kontrol etmelisin",
 "t8": "“Agent action”, agent’ın gerçekten veri okuduğu, bir record değiştirdiği, bir Flow çalıştırdığı ya da Apex yürüttüğü andır. MCP tool çağrısıyla aynı şey değildir.",
-"t9": "Salesforce bugün agent kullanımını ölçmediğini ve ücretlendirmediğini, bunu yapmadan önce en az 30 gün önceden yazılı bildirim vereceğini söylüyor.",
-"t10": "Mevcut personal agent’lar 8 Mart 2027’ye kadar register edilebilir.",
+"t9": "Salesforce bugün agent kullanımını ölçmediğini ve ücretlendirmediğini, bunu yapmaya başlamadan en az 30 gün önce yazılı bildirimde bulunacağını söylüyor.",
+"t10": "Mevcut personal agent’lar 8 Mart 2027’ye kadar kaydedilebilir.",
 "t11": "Benim pratik kuralım: erişimi <em>olmaması</em> gereken bir kullanıcıyla test et ve agent’ın da erişemediğinden emin ol.",
 "t12": "Kaynaklar",
 "t13": "Bu yazıdan bağlantı verilenler. Bağlantılar 29 Aralık 2026’da kontrol edildi.",
@@ -51,7 +51,7 @@ window.POST_TEXT={
 "t11": "Ma règle pratique : testez avec un utilisateur qui ne devrait <em>pas</em> avoir accès, et assurez-vous que l’agent ne l’a pas non plus.",
 "t12": "Sources",
 "t13": "Liens cités dans cet article. Liens vérifiés le 29 décembre 2026.",
-"t14": "Rédigé avec l’aide de l’IA à partir d’une veille hebdomadaire ; les affirmations ont été vérifiées à partir des sources citées."
+"t14": "Rédigé avec l’aide de l’IA à partir d’une synthèse de veille hebdomadaire ; affirmations vérifiées dans les sources liées."
 }
 },
 "es": {
@@ -86,7 +86,7 @@ window.POST_TEXT={
 "t10": "मौजूदा personal agents को 8 मार्च 2027 तक register किया जा सकता है।",
 "t11": "मेरा काम का नियम: ऐसे user से test करें जिसके पास access <em>नहीं</em> होना चाहिए, और पक्का करें कि agent के पास भी न हो।",
 "t12": "स्रोत",
-"t13": "इस post में जिनके links दिए गए हैं। Links 29 दिसंबर 2026 को जाँचे गए।",
+"t13": "इस post में दिए गए links। Links 29 दिसंबर 2026 को जाँचे गए।",
 "t14": "साप्ताहिक research digest से AI की मदद से लिखा गया; दावों को दिए गए स्रोतों से मिलाकर जाँचा गया।"
 }
 },
@@ -100,11 +100,11 @@ window.POST_TEXT={
 "t6": "一天后（<a href=\"https://www.salesforce.com/news/stories/agent-identity-business-context/\" target=\"_blank\" rel=\"noopener noreferrer\">Salesforce，2026年12月3日</a>），Salesforce 发布了 Agent Identity and Scoped Access：agent 获得独立的身份，由管理员定义每个 agent 可以访问什么、可以做什么。公告给出的正式发布（GA）日期是12月8日，并称 Agent Memory 和 Context Assembly 已经可用。",
 "t7": "在你的 org 中要检查什么",
 "t8": "“agent action”是指 agent 实际读取数据、修改记录、运行 Flow 或执行 Apex。它和一次 MCP tool 调用不是一回事。",
-"t9": "Salesforce 表示，目前不对 agent 的使用进行计量或收费，并会在开始之前至少提前30天发出书面通知。",
+"t9": "Salesforce 表示，目前不对 agent 的使用进行计量或收费，并会在开始计量或收费前至少30天发出书面通知。",
 "t10": "现有的 personal agent 可以在2027年3月8日之前注册。",
 "t11": "我的经验法则：用一个<em>不应该</em>有访问权限的用户来测试，并确保 agent 也访问不到。",
-"t12": "参考来源",
-"t13": "本文链接到的内容。链接于2026年12月29日检查过。",
+"t12": "来源",
+"t13": "本文引用的链接。链接核对于 2026 年 12 月 29 日。",
 "t14": "本文在 AI 协助下根据每周研究摘要撰写；其中的说法已对照链接的来源核实。"
 }
 },
@@ -121,8 +121,8 @@ window.POST_TEXT={
 "t9": "Salesforce は、現時点では agent の利用を計量も課金もしておらず、そうする場合は少なくとも30日前に書面で通知するとしています。",
 "t10": "既存の personal agent は2027年3月8日まで登録できます。",
 "t11": "私の目安：アクセス権を持つべきで<em>ない</em>ユーザーでテストし、agent もアクセスできないことを確認します。",
-"t12": "参考資料",
-"t13": "この記事からリンクしているものです。リンクは2026年12月29日に確認しました。",
+"t12": "出典",
+"t13": "この記事からリンクしたページ。リンクは2026年12月29日に確認しました。",
 "t14": "週次のリサーチダイジェストをもとに、AI の支援を受けて書いています。記述はリンク先の情報源と照らして確認しました。"
 }
 },
@@ -133,7 +133,7 @@ window.POST_TEXT={
 "t3": "Dua jenis agent",
 "t4": "Tulisan Salesforce <a href=\"https://www.salesforce.com/news/stories/agents-pricing-packaging-update/\" target=\"_blank\" rel=\"noopener noreferrer\">How Agents Will Work with Salesforce, and What It Will Cost</a> (2 Desember 2026) membedakan <b>personal agent</b>, yang masuk dengan identitas satu orang dan hanya bisa melakukan apa yang bisa dilakukan orang itu, dari <b>enterprise agent</b>, yang bertindak atas nama seluruh organisasi dan diukur berdasarkan pekerjaan yang dilakukannya.",
 "t5": "Identitas sendiri",
-"t6": "Sehari kemudian (<a href=\"https://www.salesforce.com/news/stories/agent-identity-business-context/\" target=\"_blank\" rel=\"noopener noreferrer\">Salesforce, 3 Desember 2026</a>) Salesforce mengumumkan Agent Identity and Scoped Access: agent mendapat identitas tersendiri, dan admin menentukan apa yang boleh diakses dan dilakukan masing-masing. Pengumuman itu menyebut 8 Desember sebagai tanggal general availability, dan mengatakan Agent Memory serta Context Assembly sudah tersedia.",
+"t6": "Sehari kemudian (<a href=\"https://www.salesforce.com/news/stories/agent-identity-business-context/\" target=\"_blank\" rel=\"noopener noreferrer\">Salesforce, 3 Desember 2026</a>) Salesforce mengumumkan Agent Identity and Scoped Access: agent mendapat identitas tersendiri, dan admin menentukan apa yang boleh diakses dan dilakukan masing-masing. Pengumuman itu menyebut 8 Desember sebagai tanggal mulai tersedia secara umum, dan mengatakan Agent Memory serta Context Assembly sudah tersedia.",
 "t7": "Apa yang perlu diperiksa di org Anda",
 "t8": "“Agent action” adalah ketika agent benar-benar membaca data, mengubah record, menjalankan Flow, atau mengeksekusi Apex. Itu tidak sama dengan pemanggilan tool MCP.",
 "t9": "Salesforce mengatakan saat ini tidak mengukur atau menagih pemakaian agent, dan akan memberikan pemberitahuan tertulis setidaknya 30 hari sebelum melakukannya.",

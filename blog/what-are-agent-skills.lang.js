@@ -3,7 +3,7 @@ window.POST_TEXT={
 "tr": {
 "blocks": {
 "t1": "Agent skill nedir? Bir kez yazılan know-how",
-"t2": "28 Aralık 2026 · Cafer Sadık Kaya · AI temelleri, 5 bölümün 4.’sü",
+"t2": "28 Aralık 2026 · Cafer Sadık Kaya · AI temelleri, bölüm 4/5",
 "t3": "Bir asistana ekibinin release note’u nasıl yazdığını anlatabilirsin. Yarın yine anlatırsın. Bir <strong>skill</strong> bunu bir kez yazıya döker; agent da o iş çıktığında alıp kullanır.",
 "t4": "İçinde ne var",
 "t5": "Açık <a href=\"https://agentskills.io/specification\" target=\"_blank\" rel=\"noopener noreferrer\">Agent Skills formatında</a> skill, içinde <code>SKILL.md</code> dosyası olan bir klasördür: kısa bir ad, ne zaman kullanılacağını anlatan bir açıklama ve talimatlar. Script, şablon ve referans dosyaları da taşıyabilir.",
@@ -171,14 +171,14 @@ window.POST_TEXT={
 "t27": "Series का नक्शा",
 "t28": "इस क्रम में पढ़ें: <a href=\"what-is-an-llm.html\">LLM</a> · <a href=\"what-is-rag.html\">RAG</a> · <a href=\"what-is-mcp.html\">MCP</a> · <strong>Skills</strong> · <a href=\"what-is-an-ai-agent.html\">Agent</a>। नए शब्द <a href=\"ai-glossary.html\">AI शब्दावली</a> में हैं।",
 "t29": "स्रोत",
-"t30": "इस लेख से जुड़े लिंक। लिंक 29 दिसंबर 2026 को जाँचे गए।",
+"t30": "इस post में दिए गए links। Links 29 दिसंबर 2026 को जाँचे गए।",
 "t31": "AI की मदद से लिखा गया; विवरण के लिए लिंक किए गए स्रोत देखें।"
 }
 },
 "zh": {
 "blocks": {
-"t1": "什么是 agent skills？写一次的 know-how",
-"t2": "2026 年 12 月 28 日 · Cafer Sadık Kaya · AI 基础，第 4 部分（共 5 部分）",
+"t1": "什么是 agent skills？只需写一次的做事经验",
+"t2": "2026 年 12 月 28 日 · Cafer Sadık Kaya · AI 基础，第 4 篇（共 5 篇）",
 "t3": "你可以向助手解释你的团队如何写 release note。明天你又得解释一遍。<strong>Skill</strong> 把它一次写下来，这样当任务出现时，agent 就能拿来用。",
 "t4": "里面有什么",
 "t5": "在开放的 <a href=\"https://agentskills.io/specification\" target=\"_blank\" rel=\"noopener noreferrer\">Agent Skills 格式</a>中，一个 skill 就是一个带有 <code>SKILL.md</code> 文件的文件夹：一个简短的名称、一段说明何时使用它的描述，以及指令。它还可以附带脚本、模板和参考文件。",
@@ -203,7 +203,7 @@ window.POST_TEXT={
 "t24": "写清楚如何检查结果。",
 "t25": "安装别人的 skill 之前先读一遍：它是你的 agent 将要遵循的指令，有时还有代码。",
 "t26": "把模型、知识、tools 和 skills 放在一起，你就有了一个 <a href=\"what-is-an-ai-agent.html\">agent</a>。",
-"t27": "系列导图",
+"t27": "系列地图",
 "t28": "按这个顺序阅读：<a href=\"what-is-an-llm.html\">LLM</a> · <a href=\"what-is-rag.html\">RAG</a> · <a href=\"what-is-mcp.html\">MCP</a> · <strong>Skills</strong> · <a href=\"what-is-an-ai-agent.html\">Agent</a>。新词见 <a href=\"ai-glossary.html\">AI 术语表</a>。",
 "t29": "来源",
 "t30": "本文引用的链接。链接核对于 2026 年 12 月 29 日。",
@@ -304,14 +304,14 @@ window.POST_TEXT={
 "t20": "اطلب المهمة بكلمات مختلفة وانظر هل يُلتقط الـ skill. ثم أعطِ مهمة مشابهة لكنها مختلفة وتأكد أنه لا يتدخل.",
 "t21": "كتابة skill جيد",
 "t22": "اعتنِ بالوصف: فهو الذي يقرر هل يُلتقط الـ skill.",
-"t23": "اكتب الخطوات التي كنت ستعطيها لزميل جديد.",
+"t23": "اكتب الخطوات التي ستعطيها لزميل جديد.",
 "t24": "أضف طريقة التحقق من النتيجة.",
 "t25": "اقرأ skill كتبه غيرك قبل تثبيته: فهو تعليمات، وأحياناً شيفرة، سيتبعها الـ agent الخاص بك.",
 "t26": "اجمع نموذجاً ومعرفة وtools وskills تحصل على <a href=\"what-is-an-ai-agent.html\">agent</a>.",
 "t27": "خريطة السلسلة",
 "t28": "اقرأ بهذا الترتيب: <a href=\"what-is-an-llm.html\">LLM</a> · <a href=\"what-is-rag.html\">RAG</a> · <a href=\"what-is-mcp.html\">MCP</a> · <strong>Skills</strong> · <a href=\"what-is-an-ai-agent.html\">Agent</a>. الكلمات الجديدة في <a href=\"ai-glossary.html\">مسرد الذكاء الاصطناعي</a>.",
 "t29": "المصادر",
-"t30": "الروابط المذكورة في هذا المقال. تم التحقق منها في 29 ديسمبر 2026.",
+"t30": "روابط واردة في هذه المقالة. تم التحقق من الروابط في 29 ديسمبر 2026.",
 "t31": "كُتب بمساعدة الذكاء الاصطناعي؛ راجع المصادر المرتبطة للتفاصيل."
 }
 }

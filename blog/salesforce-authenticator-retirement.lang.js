@@ -20,7 +20,7 @@ window.POST_TEXT={
 "t16": "Sorguyu Ekim’den önce tekrar çalıştır ve geriye kim kaldıysa takip et.",
 "t17": "Hatırlatmayı ilk olarak <a href=\"https://www.apexhours.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Apex Hours</a>’ta gördüm. Tarihler değişebilir, o yüzden onlara göre plan yapmadan önce yardım makalesine bak.",
 "t18": "Kaynaklar",
-"t19": "Bu yazıda link verilenler. Linkler 29 Aralık 2026’da kontrol edildi."
+"t19": "Bu yazıdan bağlantı verilenler. Bağlantılar 29 Aralık 2026’da kontrol edildi."
 }
 },
 "de": {
@@ -54,16 +54,16 @@ window.POST_TEXT={
 "t4": "<strong>31 octobre 2027 :</strong> l’application est retirée. Les utilisateurs qui ne sont pas passés à une autre méthode prise en charge ne pourront plus se connecter tant qu’ils n’en auront pas enregistré une.",
 "t5": "Cela concerne à la fois l’authentification multifacteur et Lightning Login.",
 "t6": "Vers quoi migrer",
-"t7": "Salesforce recommande vivement les passkeys. Pour les utilisateurs qui ne peuvent pas enregistrer de passkey, il renvoie vers les applications de mot de passe à usage unique basé sur le temps (TOTP) dans votre org principale. Vérifiez que votre org autorise la méthode choisie avant de demander aux gens de changer.",
+"t7": "Salesforce recommande vivement les passkeys. Pour les utilisateurs qui ne peuvent pas enregistrer de passkey, il renvoie vers les applications de mot de passe à usage unique basé sur le temps (TOTP) dans votre core org. Vérifiez que votre org autorise la méthode choisie avant de demander aux gens de changer.",
 "t8": "Trouver les utilisateurs concernés",
-"t9": "L’article d’aide donne cette requête pour votre org principale :",
+"t9": "L’article d’aide donne cette requête pour votre core org :",
 "t10": "Les lignes où <code>HasSalesforceAuthenticator</code> vaut true correspondent aux personnes à contacter.",
 "t11": "Un plan rapide",
-"t12": "Listez les utilisateurs qui ont l’application enregistrée.",
+"t12": "Listez les utilisateurs qui ont enregistré l’application.",
 "t13": "Autorisez les passkeys, et TOTP comme solution de repli.",
 "t14": "Demandez aux utilisateurs d’enregistrer la nouvelle méthode, en commençant par les admins.",
 "t15": "Mettez à jour vos notes d’onboarding pour qu’on ne demande plus aux nouveaux utilisateurs d’installer Salesforce Authenticator.",
-"t16": "Relancez la requête avant octobre et relancez ceux qui restent.",
+"t16": "Réexécutez la requête avant octobre et relancez ceux qui restent.",
 "t17": "J’ai d’abord vu le rappel chez <a href=\"https://www.apexhours.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Apex Hours</a>. Les dates peuvent changer, consultez donc l’article d’aide avant de planifier en fonction d’elles.",
 "t18": "Sources",
 "t19": "Liens cités dans cet article. Vérifiés le 29 décembre 2026."
@@ -112,7 +112,7 @@ window.POST_TEXT={
 "t16": "अक्टूबर से पहले query फिर चलाएँ और जो बचे हों उनसे follow up करें।",
 "t17": "यह reminder मैंने पहले <a href=\"https://www.apexhours.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Apex Hours</a> पर देखा था। तारीखें बदल सकती हैं, इसलिए उनके हिसाब से योजना बनाने से पहले help article देख लें।",
 "t18": "स्रोत",
-"t19": "इस post से linked। Links 29 दिसंबर 2026 को जाँचे गए।"
+"t19": "इस post में दिए गए links। Links 29 दिसंबर 2026 को जाँचे गए।"
 }
 },
 "zh": {
@@ -123,7 +123,7 @@ window.POST_TEXT={
 "t4": "<strong>2027 年 10 月 31 日：</strong>应用停用。尚未改用其他受支持方式的用户，在注册一种方式之前将无法登录。",
 "t5": "这同时涉及多重身份验证（MFA）和 Lightning Login。",
 "t6": "改用什么",
-"t7": "Salesforce 强烈建议使用 passkey。对于无法注册 passkey 的用户，它指向在你的 core org 中使用基于时间的一次性密码（TOTP）应用。让大家切换之前，先确认你的 org 允许所选的方式。",
+"t7": "Salesforce 强烈建议使用 passkey。对于无法注册 passkey 的用户，它给出的办法是在你的 core org 中使用基于时间的一次性密码（TOTP）应用。让大家切换之前，先确认你的 org 允许所选的方式。",
 "t8": "找出受影响的用户",
 "t9": "帮助文章给出了用于 core org 的这条查询：",
 "t10": "<code>HasSalesforceAuthenticator</code> 为 true 的行，就是需要联系的人。",
@@ -135,7 +135,7 @@ window.POST_TEXT={
 "t16": "在 10 月之前再运行一次查询，跟进剩下的人。",
 "t17": "这个提醒我最早是在 <a href=\"https://www.apexhours.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Apex Hours</a> 看到的。日期可能会变，按它们做计划之前请先查看帮助文章。",
 "t18": "来源",
-"t19": "本文中的链接。链接核查日期：2026 年 12 月 29 日。"
+"t19": "本文引用的链接。链接核对于 2026 年 12 月 29 日。"
 }
 },
 "ja": {
@@ -158,7 +158,7 @@ window.POST_TEXT={
 "t16": "10 月より前にもう一度クエリを実行し、残っている人をフォローします。",
 "t17": "このリマインダーは、最初に <a href=\"https://www.apexhours.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Apex Hours</a> で見ました。日付は変わることがあるので、それを前提に計画する前にヘルプ記事を確認してください。",
 "t18": "出典",
-"t19": "この記事からリンクしているもの。リンクは 2026 年 12 月 29 日に確認しました。"
+"t19": "この記事からリンクしたページ。リンクは 2026 年 12 月 29 日 に確認しました。"
 }
 },
 "id": {
@@ -166,7 +166,7 @@ window.POST_TEXT={
 "t1": "Salesforce Authenticator dihentikan pada 2027",
 "t2": "Salesforce akan menghentikan aplikasi Authenticator-nya. Ada dua tanggal penting, keduanya dari <a href=\"https://help.salesforce.com/s/articleView?id=005467485&type=1\" target=\"_blank\" rel=\"noopener noreferrer\">artikel bantuan resmi</a> yang terbit pada 23 November 2026.",
 "t3": "<strong>1 Maret 2027:</strong> pengguna tidak bisa lagi mendaftarkan akun baru di Salesforce Authenticator.",
-"t4": "<strong>31 Oktober 2027:</strong> aplikasi dihentikan. Pengguna yang belum pindah ke metode lain yang didukung tidak akan bisa login sampai mereka mendaftarkan satu.",
+"t4": "<strong>31 Oktober 2027:</strong> aplikasi dihentikan. Pengguna yang belum pindah ke metode lain yang didukung tidak akan bisa login sampai mereka mendaftarkan salah satunya.",
 "t5": "Ini mencakup multi-factor authentication maupun Lightning Login.",
 "t6": "Pindah ke apa",
 "t7": "Salesforce sangat menganjurkan passkey. Untuk pengguna yang tidak bisa mendaftarkan passkey, Salesforce menunjuk ke aplikasi time-based one-time password (TOTP) di core org Anda. Pastikan org Anda mengizinkan metode yang dipilih sebelum meminta orang beralih.",
@@ -192,7 +192,7 @@ window.POST_TEXT={
 "t4": "<strong>31 أكتوبر 2027:</strong> يُوقف التطبيق. المستخدمون الذين لم ينتقلوا إلى طريقة أخرى مدعومة لن يستطيعوا تسجيل الدخول حتى يسجّلوا واحدة.",
 "t5": "ويشمل هذا كلًا من المصادقة متعددة العوامل وLightning Login.",
 "t6": "إلى ماذا تنتقل",
-"t7": "تشجع Salesforce بقوة على استخدام passkeys. وللمستخدمين الذين لا يستطيعون تسجيل passkey، تشير إلى تطبيقات كلمة المرور لمرة واحدة المعتمدة على الوقت (TOTP) في core org لديك. تأكد من أن org لديك يسمح بالطريقة التي تختارها قبل أن تطلب من الناس التحويل.",
+"t7": "تشجع Salesforce بقوة على استخدام passkeys. وللمستخدمين الذين لا يستطيعون تسجيل passkey، تشير إلى تطبيقات كلمة المرور لمرة واحدة المعتمدة على الوقت (TOTP) في core org لديك. تأكد من أن org لديك تسمح بالطريقة التي تختارها قبل أن تطلب من الناس التحويل.",
 "t8": "اعثر على المستخدمين المتأثرين",
 "t9": "تقدم مقالة المساعدة هذا الاستعلام لـ core org:",
 "t10": "الصفوف التي تكون فيها قيمة <code>HasSalesforceAuthenticator</code> هي true تمثل الأشخاص الذين ينبغي التواصل معهم.",
@@ -204,7 +204,7 @@ window.POST_TEXT={
 "t16": "شغّل الاستعلام مرة أخرى قبل أكتوبر وتابع مع من تبقّى.",
 "t17": "رأيت التذكير أول مرة لدى <a href=\"https://www.apexhours.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Apex Hours</a>. قد تتغير التواريخ، لذا راجع مقالة المساعدة قبل أن تخطط على أساسها.",
 "t18": "المصادر",
-"t19": "روابط واردة في هذا المنشور. تم التحقق من الروابط في 29 ديسمبر 2026."
+"t19": "روابط واردة في هذه المقالة. تم التحقق من الروابط في 29 ديسمبر 2026."
 }
 }
 };

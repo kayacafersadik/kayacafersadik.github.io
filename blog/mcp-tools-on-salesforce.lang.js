@@ -51,7 +51,7 @@ window.POST_TEXT={
 "t11": "N’ajoutez le tool suivant que lorsqu’une tâche en a besoin.",
 "t12": "Sources",
 "t13": "Liens cités dans cet article. Liens vérifiés le 29 décembre 2026.",
-"t14": "Rédigé avec l’aide de l’IA à partir d’une veille hebdomadaire ; les affirmations ont été vérifiées à partir des sources citées."
+"t14": "Rédigé avec l’aide de l’IA à partir d’une synthèse de veille hebdomadaire ; affirmations vérifiées dans les sources liées."
 }
 },
 "es": {
@@ -86,7 +86,7 @@ window.POST_TEXT={
 "t10": "उसे अलग-अलग access वाले दो users के रूप में चलाएँ और नतीजों की तुलना करें।",
 "t11": "अगला tool तभी जोड़ें जब किसी काम को उसकी ज़रूरत हो।",
 "t12": "स्रोत",
-"t13": "इस post में जिनके links दिए गए हैं। Links 29 दिसंबर 2026 को जाँचे गए।",
+"t13": "इस post में दिए गए links। Links 29 दिसंबर 2026 को जाँचे गए।",
 "t14": "साप्ताहिक research digest से AI की मदद से लिखा गया; दावों को दिए गए स्रोतों से मिलाकर जाँचा गया।"
 }
 },
@@ -103,8 +103,8 @@ window.POST_TEXT={
 "t9": "从一个能回答一个真实问题的只读 tool 开始。",
 "t10": "用两个访问权限不同的用户分别运行它，并比较结果。",
 "t11": "只有当某个任务需要时，才添加下一个 tool。",
-"t12": "参考来源",
-"t13": "本文链接到的内容。链接于2026年12月29日检查过。",
+"t12": "来源",
+"t13": "本文引用的链接。链接核对于 2026 年 12 月 29 日。",
 "t14": "本文在 AI 协助下根据每周研究摘要撰写；其中的说法已对照链接的来源核实。"
 }
 },
@@ -121,8 +121,8 @@ window.POST_TEXT={
 "t9": "実際の質問一つに答える、読み取り専用の tool 一つから始めます。",
 "t10": "アクセス権の異なる2人のユーザーとして実行し、結果を比べます。",
 "t11": "次の tool は、作業で必要になったときにだけ追加します。",
-"t12": "参考資料",
-"t13": "この記事からリンクしているものです。リンクは2026年12月29日に確認しました。",
+"t12": "出典",
+"t13": "この記事からリンクしたページ。リンクは2026年12月29日に確認しました。",
 "t14": "週次のリサーチダイジェストをもとに、AI の支援を受けて書いています。記述はリンク先の情報源と照らして確認しました。"
 }
 },
@@ -133,7 +133,7 @@ window.POST_TEXT={
 "t3": "Mengekspos agent Agentforce",
 "t4": "<a href=\"https://developer.salesforce.com/blogs/2026/10/developers-guide-to-the-winter-27-release\" target=\"_blank\" rel=\"noopener noreferrer\">Developer’s Guide to the Winter ’27 Release</a> dari Salesforce menjelaskan cara menambahkan ke MCP server Salesforce kustom sebuah tool dengan agent Agentforce di belakangnya. Input wajib dari agent menjadi parameter tool tersebut. Ini mendorong dibuatnya tool yang sempit dengan input yang jelas, alih-alih satu tool generik yang “bisa apa saja”.",
 "t5": "Tetapi perhatikan jumlah tool",
-"t6": "<a href=\"https://arxiv.org/abs/2612.19621\" target=\"_blank\" rel=\"noopener noreferrer\">MCP-Web (arXiv 2612.19621)</a>, sebuah preprint karya Fritz Lekschas dan Emily Reif, mempelajari tool yang dibuat untuk tiga grammar visualisasi, dengan schema berukuran 42k hingga 385k token. Banyak tool kecil rata-rata memakai token 9–19 kali lebih banyak daripada satu program yang memanggilnya, sementara dengan dokumentasi lengkap, satu tool JSON atau code mencapai kualitas yang serupa.",
+"t6": "<a href=\"https://arxiv.org/abs/2612.19621\" target=\"_blank\" rel=\"noopener noreferrer\">MCP-Web (arXiv 2612.19621)</a>, sebuah preprint karya Fritz Lekschas dan Emily Reif, mempelajari tool yang dibuat untuk tiga grammar visualisasi, dengan schema berukuran 42k hingga 385k token. Banyak tool kecil rata-rata memakai token 9–19 kali lebih banyak daripada satu program yang memanggilnya, sementara dengan dokumentasi lengkap, satu tool JSON atau tool kode mencapai kualitas yang serupa.",
 "t7": "Eksperimen itu bukan tentang Salesforce. Saya membacanya sebagai alasan untuk mengukur pemakaian token sebelum memecah satu operasi menjadi banyak tool.",
 "t8": "Titik awal yang praktis",
 "t9": "Mulailah dengan satu tool read-only yang menjawab satu pertanyaan nyata.",

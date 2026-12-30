@@ -16,7 +16,7 @@ window.POST_TEXT={
 "t12": "İyi bir ilk vaka, tekrarlanan bir webhook: aynı event’i iki kez gönder ve hâlâ tek bir güncelleme olduğunu assert et.",
 "t13": "Kaynaklar",
 "t14": "Bu yazıdan bağlantı verilenler. Bağlantılar 29 Aralık 2026’da kontrol edildi.",
-"t15": "Haftalık bir araştırma özetinden AI yardımıyla yazıldı; iddialar bağlantıdaki kaynaklardan kontrol edildi."
+"t15": "Haftalık bir araştırma özetinden AI yardımıyla yazıldı; iddialar bağlantıdaki kaynaklarla karşılaştırılarak kontrol edildi."
 }
 },
 "de": {
@@ -35,7 +35,7 @@ window.POST_TEXT={
 "t12": "Ein guter erster Fall ist ein wiederholter Webhook: Sende dasselbe Event zweimal und stelle per Assert sicher, dass es weiterhin nur eine Aktualisierung gibt.",
 "t13": "Quellen",
 "t14": "Aus diesem Beitrag verlinkt. Links geprüft am 29. Dezember 2026.",
-"t15": "Mit KI-Unterstützung aus einer wöchentlichen Recherche-Übersicht geschrieben; die Aussagen wurden mit den verlinkten Quellen abgeglichen."
+"t15": "Mit KI-Unterstützung aus einem wöchentlichen Research-Digest geschrieben; die Aussagen wurden mit den verlinkten Quellen abgeglichen."
 }
 },
 "fr": {
@@ -91,7 +91,7 @@ window.POST_TEXT={
 "t11": "<b>Response:</b> क्या उसने वही बताया जो सच में हुआ, विफलता समेत?",
 "t12": "पहला अच्छा case दोहराया गया webhook है: वही event दो बार भेजें और assert करें कि update अब भी एक ही है।",
 "t13": "स्रोत",
-"t14": "इस लेख से जुड़े लिंक। लिंक 29 दिसंबर 2026 को जाँचे गए।",
+"t14": "इस post में दिए गए links। Links 29 दिसंबर 2026 को जाँचे गए।",
 "t15": "साप्ताहिक research digest से AI की मदद से लिखा गया; दावों को लिंक किए गए स्रोतों से जाँचा गया।"
 }
 },
@@ -141,7 +141,7 @@ window.POST_TEXT={
 "t4": "<a href=\"https://arxiv.org/abs/2610.32004\" target=\"_blank\" rel=\"noopener noreferrer\">CRM-Agent-Bench (arXiv 2610.32004)</a> adalah preprint dengan 555 tugas CRM multi-turn di sembilan domain bisnis. Setiap tugas punya pemeriksaan sendiri yang bisa dijalankan: action yang dilakukan, argumen dan urutannya, respons, kondisi record sasaran, dan kondisi yang harus tetap tidak tersentuh. Sebuah tugas dihitung berhasil hanya jika semua pemeriksaannya lolos. Pada enam belas sistem yang dievaluasi, tingkat keberhasilan ketat itu berkisar dari 64,32% hingga 83,60%.",
 "t5": "Ini benchmark atas tugas-tugasnya sendiri, bukan prediksi untuk org Anda. Bagian yang berguna adalah bentuk pengujiannya.",
 "t6": "Bentuk yang sama untuk agent Salesforce",
-"t7": "<b>Action:</b> apakah ia memanggil tool yang benar?",
+"t7": "<b>Tindakan:</b> apakah ia memanggil tool yang benar?",
 "t8": "<b>Argumen:</b> dengan ID record dan nilai yang benar?",
 "t9": "<b>Kondisi sasaran:</b> apakah record yang dimaksud berubah tepat satu kali?",
 "t10": "<b>Kondisi terlindungi:</b> apakah semua record lain tetap seperti semula?",
@@ -167,7 +167,7 @@ window.POST_TEXT={
 "t11": "<b>الرد:</b> هل أبلغ بما حدث فعلاً، بما في ذلك أي إخفاق؟",
 "t12": "من الحالات الأولى الجيدة webhook متكرر: أرسل الحدث نفسه مرتين وتأكد بـ assert أنه لا يزال هناك تحديث واحد.",
 "t13": "المصادر",
-"t14": "الروابط المذكورة في هذا المقال. تم التحقق منها في 29 ديسمبر 2026.",
+"t14": "روابط واردة في هذه المقالة. تم التحقق من الروابط في 29 ديسمبر 2026.",
 "t15": "كُتب بمساعدة الذكاء الاصطناعي انطلاقاً من ملخص بحثي أسبوعي؛ وجرى التحقق من الادعاءات بمقارنتها بالمصادر المرتبطة."
 }
 }

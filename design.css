@@ -191,10 +191,10 @@ a[href^="https://github.com/"]::before{content:"";display:inline-block;width:1em
 /* Home: Salesforce news edge to edge above the menu, this site's news at the end */
 .g-home .news-top{position:fixed;inset:0 0 auto;z-index:1001;background:var(--bg)}
 .g-home .news-top .ticker{border-radius:0;border-width:0 0 1px}
-.g-home .nav{top:46px}
-html:has(.g-home){scroll-padding-top:140px}
+.g-home .nav{top:10px}
+html:has(.g-home){scroll-padding-top:104px}
 .g-home .news-bottom{margin:24px 0}
-@media(max-width:650px){.g-home .nav{top:44px}}
+@media(max-width:650px){.g-home .nav{top:8px}}
 /* Profile photo that turns like a medallion */
 .coin{flex:none;display:block;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;perspective:700px;-webkit-tap-highlight-color:transparent}
 .coin-inner{display:block;position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
@@ -239,9 +239,9 @@ html:has(.g-home){scroll-padding-top:140px}
 .alert button{flex:none;cursor:pointer;border:0;background:none;color:#fff;font:400 1.3rem/1 inherit;padding:2px 6px}
 body{padding-top:var(--alert-h,0px)}
 .g-home .news-top{top:var(--alert-h,0px)}
-.g-home .nav{top:calc(46px + var(--alert-h,0px))}
+.g-home .nav{top:calc(10px + var(--alert-h,0px))}
 .topnav{top:calc(10px + var(--alert-h,0px))}
-@media(max-width:650px){.g-home .nav{top:calc(44px + var(--alert-h,0px))}}
+@media(max-width:650px){.g-home .nav{top:calc(8px + var(--alert-h,0px))}}
 
 /* top bar GitHub button: the shared link mark is its only icon */
 .nav a.iconbtn[href^="https://github.com/"]::before{margin:0;width:18px;height:18px}
@@ -419,3 +419,17 @@ html main .hero .btnrow{margin-top:10px}}
 @media (max-width:390px){.nav .actions{gap:5px}.nav .actions .iconbtn{width:36px;height:36px}.nav .brand{font-size:.8rem}.nav #lang{width:70px;padding-left:4px;padding-right:2px}}
 @media (max-width:370px){.nav .cv-quick{display:none}}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:18px 0;padding:0;background:var(--line);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden}.facts div{padding:13px 16px;background:var(--bg)}.facts dt{font-size:.78rem;color:var(--muted)}.facts dd{margin:4px 0 0;font-weight:700;line-height:1.45}@media(max-width:800px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Light theme: darker accents so small labels reach 4.5:1 */
+[data-theme=light] .g-blog .tag.basics{color:#076b64}
+[data-theme=light] .g-blog .tag.agents{color:#5b3cc4}
+[data-theme=light] .g-blog .tag.building{color:#0f6b45}
+[data-theme=light] :is(.g-blog,.g-home) .ticker.site .ticker-label{background:#047857}
+[data-theme=light] .g-blog .stock-chg.up{color:#047857}
+[data-theme=light] .g-blog .stock-chg.down{color:#c52b2b}
+/* Shorter lines in post text */
+.g-blog main>:is(p,ul,ol),.g-blog .col>:is(p,ul,ol){max-width:66ch}
+/* 44px touch targets on phones */
+@media(max-width:650px){.nav .iconbtn,.nav .actions .iconbtn,.owl-play{position:relative}
+.nav .iconbtn::after,.nav .actions .iconbtn::after{content:"";position:absolute;inset:-4px}
+.owl-play::after{content:"";position:absolute;inset:-6px}
+.owl-dot{width:32px;height:44px}}

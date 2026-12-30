@@ -26,6 +26,8 @@ const buttons=['theme','menu-toggle'].map(id=>document.getElementById(id)).filte
 const source=new Map();
 function label(e){const now=e.getAttribute('aria-label');if(D[now])source.set(e,now);const k=source.get(e);if(k&&now!==t(k))e.setAttribute('aria-label',t(k))}
 buttons.forEach(e=>new MutationObserver(()=>label(e)).observe(e,{attributeFilter:['aria-label']}));
+// The carousel is built by a deferred script, so its buttons are picked up once those have run.
+addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.owl-nav,.owl-play').forEach(e=>{buttons.push(e);new MutationObserver(()=>label(e)).observe(e,{attributeFilter:['aria-label']});label(e)}));
 function apply(l){lang=LANGS.includes(l)?l:'en';document.documentElement.lang=lang;document.title=t(title);
 texts.forEach(([n,raw,k])=>n.nodeValue=raw.replace(k,()=>t(k)));attrs.forEach(([e,a,k])=>e.setAttribute(a,t(k)));buttons.forEach(label);sel.value=lang}
 let saved=null;try{saved=localStorage.getItem('lang')}catch{}

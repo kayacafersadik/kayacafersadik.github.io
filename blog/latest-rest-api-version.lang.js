@@ -11,7 +11,7 @@ window.POST_TEXT={
 "t7": "Keşif işlerine, sandbox’lara ve küçük iç script’lere uygun. Production entegrasyonunda ise Rohit’in de önerdiği gibi versiyonu sabit tutardım: <code>latest</code> ile davranış, kodunda hiçbir değişiklik olmadan bir release’te değişebilir. Yükseltmeyi test ettikten sonra, bilerek yap.",
 "t8": "Rohit’in bir de <a href=\"https://youtu.be/bwZZ0s-GnGE\" target=\"_blank\" rel=\"noopener noreferrer\">uygulamalı demo videosu</a> var. Takip edilecek daha fazla kişi <a href=\"people.html\">People</a> sayfasında.",
 "t9": "Kaynaklar",
-"t10": "Bu yazıda link verilenler. Linkler 29 Aralık 2026’da kontrol edildi."
+"t10": "Bu yazıdan bağlantı verilenler. Bağlantılar 29 Aralık 2026’da kontrol edildi."
 }
 },
 "de": {
@@ -48,9 +48,9 @@ window.POST_TEXT={
 "t2": "Los scripts que llaman a la REST API de Salesforce suelen llevar un número de versión en la dirección, y alguien tiene que acordarse de subirlo. <a href=\"https://www.linkedin.com/posts/cloudyrohit_salesforce-salesforcedevelopers-winter27-share-7542469558733873152-rsKh/\" target=\"_blank\" rel=\"noopener noreferrer\">Rohit Kumar señaló</a> que con Winter ’27 puedes escribir <code>latest</code> en su lugar.",
 "t3": "La <a href=\"https://developer.salesforce.com/docs/platform/api-rest/guide/dome-versions.html\" target=\"_blank\" rel=\"noopener noreferrer\">guía de la REST API</a> de Salesforce describe el alias en su lista de versiones.",
 "t4": "Qué comprobé",
-"t5": "En mi org Developer Edition, <code>/services/data/</code> muestra una entrada “Latest Release” con la dirección <code>/services/data/latest</code>, actualmente la versión 68.0. No comprobé una org de production, así que confírmalo en la tuya antes de fiarte.",
+"t5": "En mi org Developer Edition, <code>/services/data/</code> muestra una entrada “Latest Release” con la dirección <code>/services/data/latest</code>, actualmente la versión 68.0. No comprobé una org de producción, así que confírmalo en la tuya antes de fiarte.",
 "t6": "Cuándo lo usaría",
-"t7": "Va bien para explorar, para sandboxes y para pequeños scripts internos. En una integración en production haría lo que Rohit también aconseja y mantendría la versión fijada: con <code>latest</code>, el comportamiento puede cambiar en una release sin ningún cambio en tu código. Actualiza a propósito, después de probar.",
+"t7": "Va bien para explorar, para sandboxes y para pequeños scripts internos. En una integración en producción haría lo que Rohit también aconseja y mantendría la versión fijada: con <code>latest</code>, el comportamiento puede cambiar en una release sin ningún cambio en tu código. Actualiza a propósito, después de probar.",
 "t8": "Rohit también tiene una <a href=\"https://youtu.be/bwZZ0s-GnGE\" target=\"_blank\" rel=\"noopener noreferrer\">demo práctica en vídeo</a>. Hay más gente a la que seguir en la página <a href=\"people.html\">People</a>.",
 "t9": "Fuentes",
 "t10": "Enlazadas en esta entrada. Enlaces revisados el 29 de diciembre de 2026."
@@ -67,7 +67,7 @@ window.POST_TEXT={
 "t7": "यह exploration, sandboxes और छोटे internal scripts के लिए ठीक है। Production integration के लिए मैं वही करूँगा जो Rohit भी सलाह देते हैं और version pin रखूँगा: <code>latest</code> के साथ आपके code में कोई बदलाव किए बिना किसी release पर behaviour बदल सकता है। Testing के बाद, सोच-समझकर upgrade करें।",
 "t8": "Rohit का एक <a href=\"https://youtu.be/bwZZ0s-GnGE\" target=\"_blank\" rel=\"noopener noreferrer\">hands-on video demo</a> भी है। Follow करने लायक और लोग <a href=\"people.html\">People</a> page पर हैं।",
 "t9": "स्रोत",
-"t10": "इस post से linked। Links 29 दिसंबर 2026 को जाँचे गए।"
+"t10": "इस post में दिए गए links। Links 29 दिसंबर 2026 को जाँचे गए।"
 }
 },
 "zh": {
@@ -81,7 +81,7 @@ window.POST_TEXT={
 "t7": "它适合探索、sandbox 和小型内部脚本。对于 production 集成，我会照 Rohit 的建议做，继续固定版本：用 <code>latest</code> 的话，即使代码一行没改，行为也可能在某次 release 时发生变化。测试之后再有意识地升级。",
 "t8": "Rohit 还做了一个<a href=\"https://youtu.be/bwZZ0s-GnGE\" target=\"_blank\" rel=\"noopener noreferrer\">动手演示视频</a>。更多值得关注的人见 <a href=\"people.html\">People</a> 页面。",
 "t9": "来源",
-"t10": "本文中的链接。链接核查日期：2026 年 12 月 29 日。"
+"t10": "本文引用的链接。链接核对于 2026 年 12 月 29 日。"
 }
 },
 "ja": {
@@ -95,7 +95,7 @@ window.POST_TEXT={
 "t7": "調査、sandbox、小さな社内スクリプトには向いています。production の連携では、Rohit さんも勧めているとおり、バージョンは固定したままにします。<code>latest</code> だと、コードを何も変えなくても release のタイミングで挙動が変わる可能性があります。テストしたうえで、意図してアップグレードしてください。",
 "t8": "Rohit さんは<a href=\"https://youtu.be/bwZZ0s-GnGE\" target=\"_blank\" rel=\"noopener noreferrer\">実際に手を動かすデモ動画</a>も公開しています。ほかにフォローしたい人は <a href=\"people.html\">People</a> ページにまとめています。",
 "t9": "出典",
-"t10": "この記事からリンクしているもの。リンクは 2026 年 12 月 29 日に確認しました。"
+"t10": "この記事からリンクしたページ。リンクは 2026 年 12 月 29 日 に確認しました。"
 }
 },
 "id": {
@@ -118,12 +118,12 @@ window.POST_TEXT={
 "t2": "السكربتات التي تستدعي Salesforce REST API تحمل عادةً رقم إصدار في العنوان، وعلى أحدهم أن يتذكر رفعه. وقد <a href=\"https://www.linkedin.com/posts/cloudyrohit_salesforce-salesforcedevelopers-winter27-share-7542469558733873152-rsKh/\" target=\"_blank\" rel=\"noopener noreferrer\">أشار Rohit Kumar</a> إلى أنه بدءًا من Winter ’27 يمكنك كتابة <code>latest</code> بدلًا منه.",
 "t3": "يشرح <a href=\"https://developer.salesforce.com/docs/platform/api-rest/guide/dome-versions.html\" target=\"_blank\" rel=\"noopener noreferrer\">دليل REST API</a> من Salesforce هذا الاسم البديل (alias) ضمن قائمة الإصدارات.",
 "t4": "ما الذي تحققت منه",
-"t5": "في org الخاص بي من نوع Developer Edition، يعرض <code>/services/data/</code> مُدخلًا باسم “Latest Release” عنوانه <code>/services/data/latest</code>، وهو حاليًا الإصدار 68.0. لم أتحقق من org في production، فتأكد من ذلك في org لديك قبل أن تعتمد عليه.",
-"t6": "متى كنت سأستخدمه",
-"t7": "يناسب الاستكشاف وبيئات sandbox والسكربتات الداخلية الصغيرة. أما في ربط production فكنت سأفعل ما ينصح به Rohit أيضًا وأبقي الإصدار مثبتًا: مع <code>latest</code> قد يتغير السلوك عند أي release دون أي تغيير في code لديك. قم بالترقية عن قصد، وبعد الاختبار.",
+"t5": "في الـ org الخاصة بي من نوع Developer Edition، يعرض <code>/services/data/</code> مُدخلًا باسم “Latest Release” عنوانه <code>/services/data/latest</code>، وهو حاليًا الإصدار 68.0. لم أتحقق من org في production، فتأكد من ذلك في org لديك قبل أن تعتمد عليه.",
+"t6": "متى سأستخدمه",
+"t7": "يناسب الاستكشاف وبيئات sandbox والسكربتات الداخلية الصغيرة. أما في ربط production فسأفعل ما ينصح به Rohit أيضًا وأبقي الإصدار مثبتًا: مع <code>latest</code> قد يتغير السلوك عند أي release دون أي تغيير في code لديك. قم بالترقية عن قصد، وبعد الاختبار.",
 "t8": "ولدى Rohit أيضًا <a href=\"https://youtu.be/bwZZ0s-GnGE\" target=\"_blank\" rel=\"noopener noreferrer\">فيديو عملي توضيحي</a>. وتجد أشخاصًا آخرين يستحقون المتابعة في صفحة <a href=\"people.html\">People</a>.",
 "t9": "المصادر",
-"t10": "روابط واردة في هذا المنشور. تم التحقق من الروابط في 29 ديسمبر 2026."
+"t10": "روابط واردة في هذه المقالة. تم التحقق من الروابط في 29 ديسمبر 2026."
 }
 }
 };

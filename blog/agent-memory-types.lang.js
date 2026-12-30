@@ -10,8 +10,8 @@ window.POST_TEXT={
 "t6": "<strong>Anlamsal ve olaysal:</strong> agent’ın yazıp okuduğu bir hafıza deposu. Olayların işe yaraması için tarihi ve sonucu olması gerekir.",
 "t7": "<strong>İşlemsel:</strong> talimatlar ve kod, örneğin <a href=\"what-are-agent-skills.html\">skill’ler</a>.",
 "t8": "<strong>Retrieval:</strong> dokümanlar üzerinde bir arama index’i (<a href=\"what-is-rag.html\">RAG</a>).",
-"t9": "<strong>Parametrik:</strong> model’in içinde. Bir sohbet onu değiştirmez.",
-"t10": "<strong>İleriye dönük:</strong> model’in dışında bir zamanlayıcı ya da trigger. “Bana hatırlat” yazan bir not kendi başına hiçbir şey yapmaz.",
+"t9": "<strong>Parametrik:</strong> modelin içinde. Bir sohbet onu değiştirmez.",
+"t10": "<strong>İleriye dönük:</strong> modelin dışında bir zamanlayıcı ya da trigger. “Bana hatırlat” yazan bir not kendi başına hiçbir şey yapmaz.",
 "t11": "Hafıza eklemeden önce",
 "t12": "Neyin saklanmaya değer olduğuna karar ver; her şeyi saklamak retrieval’ı kötüleştirir.",
 "t13": "Şifreleri, token’ları ve kişisel verileri dışarıda tut.",
@@ -26,7 +26,7 @@ window.POST_TEXT={
 },
 "de": {
 "blocks": {
-"t1": "Agent-Gedächtnis ist nicht nur eine Sache: sieben Arten",
+"t1": "Das eine Agent-Gedächtnis gibt es nicht: sieben Arten",
 "t2": "„Mein Agent hat ein Gedächtnis“ kann sehr Verschiedenes bedeuten. Deine Vorlieben zu kennen, sich zu erinnern, was letzte Woche passiert ist, und daran zu denken, morgen nachzuhaken, sind getrennte Fähigkeiten, die unterschiedlich gebaut werden.",
 "t3": "<img src=\"agent-memory-types-map.svg\" width=\"800\" height=\"1516\" style=\"display:block;width:100%;height:auto;max-width:660px;margin:auto;border-radius:18px\" alt=\"Sieben Arten von Agent-Gedächtnis, angewendet auf eine Bitte zu einem fehlschlagenden Sync.\">",
 "t4": "Wo jede Art meistens liegt",
@@ -50,7 +50,7 @@ window.POST_TEXT={
 },
 "fr": {
 "blocks": {
-"t1": "La mémoire d’un agent n’est pas une seule chose : sept types",
+"t1": "La mémoire d’un agent n’est pas un bloc unique : sept types",
 "t2": "« Mon agent a de la mémoire » peut vouloir dire des choses très différentes. Connaître vos préférences, se rappeler ce qui s’est passé la semaine dernière et penser à faire un suivi demain sont des capacités distinctes, construites de façons différentes.",
 "t3": "<img src=\"agent-memory-types-map.svg\" width=\"800\" height=\"1516\" style=\"display:block;width:100%;height:auto;max-width:660px;margin:auto;border-radius:18px\" alt=\"Sept types de mémoire d’agent appliqués à une demande concernant une synchronisation qui échoue.\">",
 "t4": "Où chacune se trouve généralement",
@@ -116,7 +116,7 @@ window.POST_TEXT={
 "t16": "जाँचें कि agent सही समय पर memory पढ़ता है, सिर्फ़ यह नहीं कि वह save हुई थी।",
 "t17": "कार्यशील, अर्थगत, घटनात्मक और प्रक्रियात्मक memory वाला विभाजन <a href=\"https://arxiv.org/abs/2309.02427\" target=\"_blank\" rel=\"noopener noreferrer\">Cognitive Architectures for Language Agents</a> में इस्तेमाल हुआ है। Retrieval, parametric और भावी memory यहाँ इसलिए जोड़ी गई हैं क्योंकि ये design के व्यावहारिक सवालों का जवाब देती हैं।",
 "t18": "स्रोत",
-"t19": "इस post में जिनके links दिए गए हैं। Links 29 दिसंबर 2026 को जाँचे गए।",
+"t19": "इस post में दिए गए links। Links 29 दिसंबर 2026 को जाँचे गए।",
 "t20": "AI की मदद से लिखा गया। असली systems में ये श्रेणियाँ एक-दूसरे से overlap करती हैं।"
 }
 },
@@ -139,8 +139,8 @@ window.POST_TEXT={
 "t15": "给旧条目留下更正或删除的途径。",
 "t16": "检查 agent 是否在正确的时机读取记忆，而不只是记忆有没有保存下来。",
 "t17": "工作记忆、语义记忆、情景记忆和程序性记忆的划分，出自 <a href=\"https://arxiv.org/abs/2309.02427\" target=\"_blank\" rel=\"noopener noreferrer\">Cognitive Architectures for Language Agents</a>。这里补充了检索记忆、参数记忆和前瞻记忆，因为它们能回答实际的设计问题。",
-"t18": "参考来源",
-"t19": "本文链接到的内容。链接于2026年12月29日检查过。",
+"t18": "来源",
+"t19": "本文引用的链接。链接核对于 2026 年 12 月 29 日。",
 "t20": "本文在 AI 协助下撰写。在实际系统中，这些类别会有重叠。"
 }
 },
@@ -163,8 +163,8 @@ window.POST_TEXT={
 "t15": "古い項目を訂正したり削除したりできるようにします。",
 "t16": "保存されたことだけでなく、agent が適切なタイミングで記憶を読むことを確認します。",
 "t17": "作業記憶、意味記憶、エピソード記憶、手続き記憶という分け方は、<a href=\"https://arxiv.org/abs/2309.02427\" target=\"_blank\" rel=\"noopener noreferrer\">Cognitive Architectures for Language Agents</a> で使われているものです。検索による記憶、パラメトリック記憶、展望記憶は、実際の設計上の問いに答えるため、ここで追加しています。",
-"t18": "参考資料",
-"t19": "この記事からリンクしているものです。リンクは2026年12月29日に確認しました。",
+"t18": "出典",
+"t19": "この記事からリンクしたページ。リンクは2026年12月29日に確認しました。",
 "t20": "AI の支援を受けて書いています。実際のシステムでは、これらの分類は重なり合います。"
 }
 },
@@ -178,7 +178,7 @@ window.POST_TEXT={
 "t6": "<strong>Semantik dan episodik:</strong> penyimpanan memori tempat agent menulis dan membaca. Episode perlu tanggal dan hasil agar berguna.",
 "t7": "<strong>Prosedural:</strong> instruksi dan kode, seperti <a href=\"what-are-agent-skills.html\">skills</a>.",
 "t8": "<strong>Retrieval:</strong> indeks pencarian atas dokumen (<a href=\"what-is-rag.html\">RAG</a>).",
-"t9": "<strong>Parametrik:</strong> di dalam model. Sebuah chat tidak mengubahnya.",
+"t9": "<strong>Parametrik:</strong> di dalam model. Obrolan tidak mengubahnya.",
 "t10": "<strong>Prospektif:</strong> penjadwal atau trigger di luar model. Catatan bertuliskan “ingatkan saya” tidak melakukan apa-apa dengan sendirinya.",
 "t11": "Sebelum Anda menambahkan memori",
 "t12": "Putuskan apa yang layak disimpan; menyimpan semuanya membuat retrieval lebih buruk.",

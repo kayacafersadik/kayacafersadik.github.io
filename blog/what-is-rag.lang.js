@@ -21,7 +21,7 @@ window.POST_TEXT={
 "t17": "Chunking",
 "t18": "Fazla küçük parçalar context’lerini kaybeder; fazla büyükleri gürültü getirir. Mümkün olduğu yerde başlıklardan böl, biraz örtüşme bırak ve her chunk ile birlikte başlığı ve tarihi sakla.",
 "t19": "Anlam ve anahtar kelimeler",
-"t20": "Embedding araması, sayfada “iade” yazarken “para geri” ifadesini bulur. Tam bir hata kodunu ya da ürün numarasını kaçırabilir; onu anahtar kelime araması yakalar. İkisini birleştirmeye <strong>hybrid search</strong> denir. Vector database yaygındır ama RAG’in tanımı değildir.",
+"t20": "Embedding araması, sayfada “iade” yazsa bile “paramı geri almak istiyorum” diye yapılan aramada o sayfayı bulur. Tam bir hata kodunu ya da ürün numarasını kaçırabilir; onu anahtar kelime araması yakalar. İkisini birleştirmeye <strong>hybrid search</strong> denir. Vector database yaygındır ama RAG’in tanımı değildir.",
 "t21": "Permission’lar ve güncellik",
 "t22": "Okuyanın erişim haklarına göre filtrelemeyi parça modele ulaşmadan önce yap, sonra değil. Belgeler değiştiğinde onları kaldır ya da yeniden indeksle; yoksa cevap geçen yılın kuralını kendinden emin biçimde aktarır.",
 "t23": "Üç kontrol",
@@ -36,7 +36,7 @@ window.POST_TEXT={
 "t32": "Cevaplarını zaten bildiğin gerçek sorularla test et.",
 "t33": "RAG modele bilgi getirir. Harekete geçebilmesi için araçlara ihtiyacı vardır: <a href=\"what-is-mcp.html\">MCP</a> yazısına bak.",
 "t34": "Serinin haritası",
-"t35": "Şu sırayla oku: <a href=\"what-is-an-llm.html\">LLM</a> · <strong>RAG</strong> · <a href=\"what-is-mcp.html\">MCP</a> · <a href=\"what-are-agent-skills.html\">Skills</a> · <a href=\"what-is-an-ai-agent.html\">Agent</a>. Yeni kelimeler <a href=\"ai-glossary.html\">AI sözlüğü</a> içinde.",
+"t35": "Şu sırayla oku: <a href=\"what-is-an-llm.html\">LLM</a> · <strong>RAG</strong> · <a href=\"what-is-mcp.html\">MCP</a> · <a href=\"what-are-agent-skills.html\">Skills</a> · <a href=\"what-is-an-ai-agent.html\">Agent</a>. Yeni kelimeler <a href=\"ai-glossary.html\">AI sözlüğünde</a>.",
 "t36": "Kaynaklar",
 "t37": "Bu yazıdan bağlantı verilenler. Bağlantılar 29 Aralık 2026’da kontrol edildi.",
 "t38": "AI yardımıyla yazıldı; ayrıntılar için bağlantı verilen kaynaklara bak."
@@ -63,7 +63,7 @@ window.POST_TEXT={
 "t17": "Chunking",
 "t18": "Zu kleine Passagen verlieren ihren Kontext, zu große bringen Rauschen mit. Teile möglichst entlang von Überschriften, lass etwas Überlappung und speichere zu jedem Chunk Titel und Datum.",
 "t19": "Bedeutung und Stichwörter",
-"t20": "Die Embedding-Suche findet „Geld zurück“, wenn auf der Seite „Rückerstattung“ steht. Sie kann aber einen exakten Fehlercode oder eine Produktnummer verfehlen, die die Stichwortsuche findet. Beides zu kombinieren heißt <strong>hybrid search</strong>. Eine Vektordatenbank ist üblich, aber nicht die Definition von RAG.",
+"t20": "Die Embedding-Suche findet „Geld zurück“, wenn auf der Seite „Rückerstattung“ steht. Sie kann aber einen exakten Fehlercode oder eine Produktnummer verfehlen, die die Stichwortsuche findet. Beides zu kombinieren heißt <strong>Hybrid Search</strong>. Eine Vektordatenbank ist üblich, aber nicht die Definition von RAG.",
 "t21": "Berechtigungen und Aktualität",
 "t22": "Filtere nach den Zugriffsrechten der lesenden Person, bevor die Passage das Modell erreicht, nicht danach. Entferne oder reindexiere Dokumente, wenn sie sich ändern, sonst zitiert die Antwort selbstsicher die Regel vom letzten Jahr.",
 "t23": "Drei Prüfungen",
@@ -77,8 +77,8 @@ window.POST_TEXT={
 "t31": "Wende die Zugriffsrechte der lesenden Person schon bei der Suche an.",
 "t32": "Teste mit echten Fragen, deren Antworten du schon kennst.",
 "t33": "RAG bringt Wissen zum Modell. Damit es handeln kann, braucht es Tools: siehe <a href=\"what-is-mcp.html\">MCP</a>.",
-"t34": "Die Karte der Serie",
-"t35": "Lies in dieser Reihenfolge: <a href=\"what-is-an-llm.html\">LLM</a> · <strong>RAG</strong> · <a href=\"what-is-mcp.html\">MCP</a> · <a href=\"what-are-agent-skills.html\">Skills</a> · <a href=\"what-is-an-ai-agent.html\">Agent</a>. Neue Wörter stehen im <a href=\"ai-glossary.html\">KI-Glossar</a>.",
+"t34": "Die Serie im Überblick",
+"t35": "Lies in dieser Reihenfolge: <a href=\"what-is-an-llm.html\">LLM</a> · <strong>RAG</strong> · <a href=\"what-is-mcp.html\">MCP</a> · <a href=\"what-are-agent-skills.html\">Skills</a> · <a href=\"what-is-an-ai-agent.html\">Agent</a>. Neue Begriffe stehen im <a href=\"ai-glossary.html\">KI-Glossar</a>.",
 "t36": "Quellen",
 "t37": "Aus diesem Beitrag verlinkt. Links geprüft am 29. Dezember 2026.",
 "t38": "Mit KI-Unterstützung geschrieben; Details findest du in den verlinkten Quellen."
@@ -139,7 +139,7 @@ window.POST_TEXT={
 "t9": "El alumno es el mismo; la diferencia es que está abierta la página correcta. Si está abierta la equivocada, la respuesta aún puede ser errónea y sonar igual de segura.",
 "t10": "Dónde falla",
 "t11": "La búsqueda no encuentra el fragmento que importa.",
-"t12": "Documentos antiguos o contradictorios están ambos en el índice.",
+"t12": "En el índice conviven documentos antiguos o contradictorios.",
 "t13": "Una tabla o un argumento largo queda cortado por la mitad.",
 "t14": "El índice ignora los permisos y muestra a alguien un texto que no debería ver.",
 "t15": "<img src=\"what-is-rag-flow.svg\" width=\"800\" height=\"1694\" style=\"display:block;width:100%;height:auto;max-width:660px;margin:auto;border-radius:18px\" alt=\"RAG en tres partes: preparar los documentos, responder cada pregunta con sus fuentes y comprobar los resultados.\">",
@@ -162,9 +162,9 @@ window.POST_TEXT={
 "t32": "Prueba con preguntas reales cuyas respuestas ya conozcas.",
 "t33": "RAG lleva conocimiento al modelo. Para que actúe, necesita tools: mira <a href=\"what-is-mcp.html\">MCP</a>.",
 "t34": "El mapa de la serie",
-"t35": "Léelo en este orden: <a href=\"what-is-an-llm.html\">LLM</a> · <strong>RAG</strong> · <a href=\"what-is-mcp.html\">MCP</a> · <a href=\"what-are-agent-skills.html\">Skills</a> · <a href=\"what-is-an-ai-agent.html\">Agent</a>. Las palabras nuevas están en el <a href=\"ai-glossary.html\">glosario de IA</a>.",
+"t35": "Léelas en este orden: <a href=\"what-is-an-llm.html\">LLM</a> · <strong>RAG</strong> · <a href=\"what-is-mcp.html\">MCP</a> · <a href=\"what-are-agent-skills.html\">Skills</a> · <a href=\"what-is-an-ai-agent.html\">Agent</a>. Las palabras nuevas están en el <a href=\"ai-glossary.html\">glosario de IA</a>.",
 "t36": "Fuentes",
-"t37": "Enlaces citados en este artículo. Enlaces comprobados el 29 de diciembre de 2026.",
+"t37": "Enlazadas desde esta entrada. Enlaces comprobados el 29 de diciembre de 2026.",
 "t38": "Escrito con ayuda de IA; consulta las fuentes enlazadas para los detalles."
 }
 },
@@ -204,9 +204,9 @@ window.POST_TEXT={
 "t32": "ऐसे असली सवालों से test कीजिए जिनके जवाब आप पहले से जानते हैं।",
 "t33": "RAG ज्ञान को model तक लाता है। उससे काम करवाने के लिए उसे tools चाहिए: <a href=\"what-is-mcp.html\">MCP</a> देखिए।",
 "t34": "Series का नक्शा",
-"t35": "इस क्रम में पढ़िए: <a href=\"what-is-an-llm.html\">LLM</a> · <strong>RAG</strong> · <a href=\"what-is-mcp.html\">MCP</a> · <a href=\"what-are-agent-skills.html\">Skills</a> · <a href=\"what-is-an-ai-agent.html\">Agent</a>. नए शब्द <a href=\"ai-glossary.html\">AI शब्दावली</a> में हैं।",
+"t35": "इस क्रम में पढ़िए: <a href=\"what-is-an-llm.html\">LLM</a> · <strong>RAG</strong> · <a href=\"what-is-mcp.html\">MCP</a> · <a href=\"what-are-agent-skills.html\">Skills</a> · <a href=\"what-is-an-ai-agent.html\">Agent</a>। नए शब्द <a href=\"ai-glossary.html\">AI शब्दावली</a> में हैं।",
 "t36": "स्रोत",
-"t37": "इस post से link किए गए। Links 29 दिसंबर 2026 को जाँचे गए।",
+"t37": "इस post में दिए गए links। Links 29 दिसंबर 2026 को जाँचे गए।",
 "t38": "AI की मदद से लिखा गया; विवरण के लिए link किए गए स्रोत देखिए।"
 }
 },
@@ -231,7 +231,7 @@ window.POST_TEXT={
 "t17": "Chunking",
 "t18": "段落太小会丢失上下文；太大会带进噪音。能按标题切分就按标题切分，保留少量重叠，并把标题和日期与每个 chunk 一起存下来。",
 "t19": "语义和关键词",
-"t20": "页面写的是“退款”时，embedding 搜索能找到“把钱拿回来”。它可能漏掉精确的错误代码或产品编号，而关键词搜索能抓住。两者结合叫作 <strong>hybrid search</strong>。向量数据库很常见，但它并不是 RAG 的定义。",
+"t20": "页面上写的是“退款”时，用“把钱拿回来”去搜，embedding 搜索也能找到。它可能漏掉精确的错误代码或产品编号，而关键词搜索能抓住。两者结合叫作 <strong>hybrid search</strong>。向量数据库很常见，但它并不是 RAG 的定义。",
 "t21": "权限与时效",
 "t22": "要在段落到达模型之前按读者的访问权限过滤，而不是之后。文档有变化时就删除或重新索引，否则答案会自信地引用去年的规定。",
 "t23": "三项检查",
@@ -248,7 +248,7 @@ window.POST_TEXT={
 "t34": "系列地图",
 "t35": "按这个顺序阅读：<a href=\"what-is-an-llm.html\">LLM</a> · <strong>RAG</strong> · <a href=\"what-is-mcp.html\">MCP</a> · <a href=\"what-are-agent-skills.html\">Skills</a> · <a href=\"what-is-an-ai-agent.html\">Agent</a>。新词见<a href=\"ai-glossary.html\">AI 术语表</a>。",
 "t36": "来源",
-"t37": "本文链接的内容。链接检查于 2026 年 12 月 29 日。",
+"t37": "本文引用的链接。链接核对于 2026 年 12 月 29 日。",
 "t38": "本文在 AI 协助下撰写；细节请查看链接的来源。"
 }
 },
@@ -290,7 +290,7 @@ window.POST_TEXT={
 "t34": "シリーズの地図",
 "t35": "この順で読んでください：<a href=\"what-is-an-llm.html\">LLM</a> · <strong>RAG</strong> · <a href=\"what-is-mcp.html\">MCP</a> · <a href=\"what-are-agent-skills.html\">Skills</a> · <a href=\"what-is-an-ai-agent.html\">Agent</a>。新しい言葉は<a href=\"ai-glossary.html\">AI 用語集</a>にあります。",
 "t36": "出典",
-"t37": "この記事からのリンクです。リンクは2026年12月29日に確認しました。",
+"t37": "この記事からリンクしたページ。リンクは2026年12月29日に確認しました。",
 "t38": "AI の支援を受けて書きました。詳しくはリンク先の出典を確認してください。"
 }
 },
@@ -309,14 +309,14 @@ window.POST_TEXT={
 "t11": "Pencarian melewatkan bagian yang penting.",
 "t12": "Dokumen lama atau yang saling bertentangan sama-sama ada di indeks.",
 "t13": "Tabel atau argumen panjang terpotong di tengah.",
-"t14": "Indeks mengabaikan permission dan menampilkan teks yang seharusnya tidak dilihat seseorang.",
+"t14": "Indeks mengabaikan izin dan menampilkan teks yang seharusnya tidak dilihat seseorang.",
 "t15": "<img src=\"what-is-rag-flow.svg\" width=\"800\" height=\"1694\" style=\"display:block;width:100%;height:auto;max-width:660px;margin:auto;border-radius:18px\" alt=\"RAG dalam tiga bagian: siapkan dokumen, jawab setiap pertanyaan beserta sumbernya, dan periksa hasilnya.\">",
 "t16": "Pilihan yang menentukan kualitas",
 "t17": "Chunking",
 "t18": "Bagian yang terlalu kecil kehilangan konteksnya; yang terlalu besar membawa gangguan. Pecah mengikuti judul bila bisa, sisakan sedikit tumpang tindih, dan simpan judul serta tanggal bersama setiap chunk.",
 "t19": "Makna dan kata kunci",
 "t20": "Pencarian embedding menemukan “uang kembali” saat halamannya menulis “refund”. Ia bisa melewatkan kode galat atau nomor produk yang persis, yang tertangkap oleh pencarian kata kunci. Menggabungkan keduanya disebut <strong>hybrid search</strong>. Vector database umum dipakai, tetapi bukan definisi RAG.",
-"t21": "Permission dan kesegaran",
+"t21": "Izin dan kemutakhiran",
 "t22": "Saring berdasarkan hak akses pembaca sebelum bagian itu sampai ke model, bukan sesudahnya. Hapus atau indeks ulang dokumen saat berubah, atau jawabannya akan mengutip aturan tahun lalu dengan yakin.",
 "t23": "Tiga pemeriksaan",
 "t24": "<strong>Context relevance:</strong> apakah pencarian membawa bagian yang sesuai dengan pertanyaan? Jika tidak, perbaiki chunking atau pencarian.",
@@ -330,9 +330,9 @@ window.POST_TEXT={
 "t32": "Uji dengan pertanyaan nyata yang jawabannya sudah Anda ketahui.",
 "t33": "RAG membawa pengetahuan ke model. Agar bisa bertindak, ia memerlukan tools: lihat <a href=\"what-is-mcp.html\">MCP</a>.",
 "t34": "Peta seri",
-"t35": "Baca dengan urutan ini: <a href=\"what-is-an-llm.html\">LLM</a> · <strong>RAG</strong> · <a href=\"what-is-mcp.html\">MCP</a> · <a href=\"what-are-agent-skills.html\">Skills</a> · <a href=\"what-is-an-ai-agent.html\">Agent</a>. Kata-kata baru ada di <a href=\"ai-glossary.html\">glosarium AI</a>.",
+"t35": "Baca dengan urutan ini: <a href=\"what-is-an-llm.html\">LLM</a> · <strong>RAG</strong> · <a href=\"what-is-mcp.html\">MCP</a> · <a href=\"what-are-agent-skills.html\">Skills</a> · <a href=\"what-is-an-ai-agent.html\">Agent</a>. Istilah baru ada di <a href=\"ai-glossary.html\">glosarium AI</a>.",
 "t36": "Sumber",
-"t37": "Ditautkan dari artikel ini. Tautan diperiksa pada 29 Desember 2026.",
+"t37": "Ditautkan dari tulisan ini. Tautan diperiksa pada 29 Desember 2026.",
 "t38": "Ditulis dengan bantuan AI; periksa sumber yang ditautkan untuk detailnya."
 }
 },
@@ -374,7 +374,7 @@ window.POST_TEXT={
 "t34": "خريطة السلسلة",
 "t35": "اقرأ بهذا الترتيب: <a href=\"what-is-an-llm.html\">LLM</a> · <strong>RAG</strong> · <a href=\"what-is-mcp.html\">MCP</a> · <a href=\"what-are-agent-skills.html\">Skills</a> · <a href=\"what-is-an-ai-agent.html\">Agent</a>. الكلمات الجديدة في <a href=\"ai-glossary.html\">مسرد الذكاء الاصطناعي</a>.",
 "t36": "المصادر",
-"t37": "روابط وردت في هذا المقال. تم التحقق من الروابط في 29 ديسمبر 2026.",
+"t37": "روابط واردة في هذه المقالة. تم التحقق من الروابط في 29 ديسمبر 2026.",
 "t38": "كُتب بمساعدة الذكاء الاصطناعي؛ راجع المصادر المرتبطة للتفاصيل."
 }
 }
