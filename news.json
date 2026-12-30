@@ -1,10 +1,52 @@
 {
   "sf": [
     {
+      "date": "2026-12-23",
+      "text": "Salesforce Ben: Top 10 Salesforce Spring ’27 Features for Developers",
+      "url": "https://www.salesforceben.com/top-10-salesforce-spring-27-features-for-developers/",
+      "level": "info",
+      "feed": "https://www.salesforceben.com/feed/"
+    },
+    {
+      "date": "2026-12-22",
+      "text": "Salesforce Ben: Top 15 Salesforce Spring ’27 Features for Admins",
+      "url": "https://www.salesforceben.com/top-15-salesforce-spring-27-features-for-admins/",
+      "level": "info",
+      "feed": "https://www.salesforceben.com/feed/"
+    },
+    {
+      "date": "2026-12-22",
+      "text": "Salesforce Ben: Top Salesforce Spring ’27 Features for Sales",
+      "url": "https://www.salesforceben.com/top-salesforce-spring-27-features-for-sales/",
+      "level": "info",
+      "feed": "https://www.salesforceben.com/feed/"
+    },
+    {
+      "date": "2026-12-21",
+      "text": "Salesforce Geek: Top Flow Features in Salesforce Spring’27 Release",
+      "url": "https://salesforcegeek.in/top-flow-features-in-salesforce-spring27-release/",
+      "level": "info",
+      "feed": "https://salesforcegeek.in/feed/"
+    },
+    {
+      "date": "2026-12-20",
+      "text": "Salesforce Geek: Is SaaS Dead? Build vs Buy in the AI Era for Salesforce",
+      "url": "https://salesforcegeek.in/build-vs-buy-ai-era-salesforce/",
+      "level": "info",
+      "feed": "https://salesforcegeek.in/feed/"
+    },
+    {
       "date": "2026-12-19",
       "text": "The Three Shifts That Will Define Enterprise AI Next Year",
       "url": "https://www.salesforce.com/news/linked-content/the-three-shifts-that-will-define-enterprise-ai-next-year/",
       "level": "info"
+    },
+    {
+      "date": "2026-12-19",
+      "text": "Salesforce Geek: Salesforce in Claude Is GA: The Admin Setup Checklist",
+      "url": "https://salesforcegeek.in/salesforce-in-claude-admin-setup/",
+      "level": "info",
+      "feed": "https://salesforcegeek.in/feed/"
     },
     {
       "date": "2026-12-18",
