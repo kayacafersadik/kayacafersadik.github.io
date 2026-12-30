@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.12 — 2026-12-30
+
+- Home: a new section shows the four platform layers I work in, each linking to work you can open
+
 ## 1.93.11 — 2026-12-30
 
 - About redesigned, three featured projects above the tabs, and API integrations named.
