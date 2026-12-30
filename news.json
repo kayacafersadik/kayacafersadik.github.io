@@ -76,6 +76,12 @@
   "site": [
     {
       "date": "2026-12-30",
+      "text": "v1.93.18 · Blog: every post's text, title and summary in all ten site languages",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2026-12-30",
       "text": "v1.93.17 · Blog: what to check before Spring '27; home page: a one-sentence headline, latest posts and project facts",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -85,15 +91,17 @@
       "text": "v1.93.16 · News: header comment of the ticker script (the post and home page changes named here at first shipped in 1.93.17)",
       "url": "CHANGELOG.md",
       "level": "update"
-    },
-    {
-      "date": "2026-12-30",
-      "text": "v1.93.15 · Blog: a keyboard test guide for Lightning components, with a try-it demo, in ten languages",
-      "url": "CHANGELOG.md",
-      "level": "update"
     }
   ],
   "ai": [
+    {
+      "date": "2026-12-30",
+      "text": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+      "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+      "topic": "tools",
+      "source": "GitHub",
+      "feed": "https://github.blog/ai-and-ml/feed/"
+    },
     {
       "date": "2026-12-29",
       "text": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
@@ -149,14 +157,6 @@
       "topic": "tools",
       "source": "Claude Code",
       "feed": "https://github.com/anthropics/claude-code/releases.atom"
-    },
-    {
-      "date": "2026-12-22",
-      "text": "What if your data analytics agent can learn in between requests?",
-      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
-      "topic": "tools",
-      "source": "GitHub",
-      "feed": "https://github.blog/ai-and-ml/feed/"
     },
     {
       "date": "2026-12-22",
