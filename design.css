@@ -292,6 +292,8 @@ html:lang(ar) :is(h1,h2,h3,.eyebrow,.tag,.links a,.btn){letter-spacing:0;text-tr
 html:lang(ar) :is(em,i,cite){font-style:normal}
 html[dir=rtl] :is(.terminal,pre,code,.ticker,[lang="en"]){direction:ltr}
 html[dir=rtl] [lang="en"]{text-align:left}
+/* Without isolation the () of an inline login() jumps to the front in right-to-left text. */
+html[dir=rtl] :is(code,kbd){unicode-bidi:isolate}
 html[dir=rtl] .topnav>a:first-child{margin-right:0;margin-left:auto}
 html[dir=rtl] .topnav .more a{margin:0;text-align:start}
 html[dir=rtl] .g-blog .topnav #lang{margin-left:0;margin-right:auto}

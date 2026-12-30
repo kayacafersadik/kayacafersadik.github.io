@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.18 — 2026-12-30
+
+- Blog: every post's text, title and summary in all ten site languages
+
 ## 1.93.17 — 2026-12-30
 
 - Blog: what to check before Spring '27; home page: a one-sentence headline, latest posts and project facts

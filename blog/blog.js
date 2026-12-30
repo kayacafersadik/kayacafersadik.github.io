@@ -33,7 +33,7 @@ side.append(about,topics,road,events,stock,feed);
 const chips=document.getElementById('chips'),search=document.getElementById('search'),empty=document.getElementById('empty');
 const asked=new URLSearchParams(location.search).get('cat');let cat=CATEGORIES[asked]?asked:'';
 const draw=()=>{const q=search.value.trim().toLowerCase();
-const found=POSTS.filter(p=>(!cat||p.cat===cat)&&(!q||(p.title+' '+p.text+' '+CATEGORIES[p.cat]).toLowerCase().includes(q)));
+const found=POSTS.filter(p=>(!cat||p.cat===cat)&&(!q||(p.title+' '+p.text+' '+CATEGORIES[p.cat]+' '+Object.values((typeof POST_NAMES!=='undefined'&&POST_NAMES[p.url])||{}).join(' ')).toLowerCase().includes(q)));
 list.replaceChildren();let month='';
 for(const p of found){const m=new Date(p.date+'T12:00:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'});if(m!==month){month=m;list.append(el('h2','month',m))}list.append(row(p))}
 empty.hidden=found.length>0;

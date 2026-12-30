@@ -3,18 +3,18 @@
 <title>What are agent skills? Know-how written once | Cafer Sadık Kaya</title><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What are agent skills? Know-how written once", "datePublished": "2026-12-28", "author": {"@type": "Person", "name": "Cafer Sadık Kaya", "url": "https://kayacafersadik.github.io/"}, "mainEntityOfPage": "https://kayacafersadik.github.io/blog/what-are-agent-skills.html", "description": "A skill is a folder of instructions an agent loads when a task needs it.", "image": "https://kayacafersadik.github.io/blog/covers/what-are-agent-skills.png"}</script><meta name="description" content="A skill is a folder of instructions an agent loads when a task needs it."/>
 <meta property="og:title" content="What are agent skills? Know-how written once"/><meta property="og:description" content="A skill is a folder of instructions an agent loads when a task needs it."/><meta property="og:image" content="https://kayacafersadik.github.io/blog/covers/what-are-agent-skills.png"/>
 <link rel="alternate" type="application/rss+xml" title="Cafer Sadık Kaya – Blog" href="feed.xml"/><link rel="stylesheet" href="blog.css"/><link rel="stylesheet" href="../design.css"><script src="../lang-data.js"></script><script src="../theme.js"></script></head><body class="g-blog"><main>
-<nav class="topnav"><a class="home" href="../" title="Cafer Sadık Kaya">← Portfolio</a><a href="../cv.html">📄 CV</a><a href="./">📝 Blog</a><a href="../learn/">🗺️ Roadmap</a></nav><h1>What are agent skills? Know-how written once</h1><p class="meta">28 December 2026 · Cafer Sadık Kaya · AI basics, part 4 of 5</p>
+<nav class="topnav"><a class="home" href="../" title="Cafer Sadık Kaya">← Portfolio</a><a href="../cv.html">📄 CV</a><a href="./">📝 Blog</a><a href="../learn/">🗺️ Roadmap</a></nav><h1 data-t="t1">What are agent skills? Know-how written once</h1><p class="meta" data-t="t2">28 December 2026 · Cafer Sadık Kaya · AI basics, part 4 of 5</p>
 <img class="post-cover" src="covers/what-are-agent-skills.svg" alt="" width="1200" height="600">
-<p>You can explain to an assistant how your team writes a release note. Tomorrow you explain it again. A <strong>skill</strong> writes it down once, so the agent can pick it up when the task appears.</p>
-<h2>What is inside</h2>
-<p>In the open <a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">Agent Skills format</a>, a skill is a folder with a <code>SKILL.md</code> file: a short name, a description of when to use it, and the instructions. It can carry scripts, templates and reference files too.</p>
-<h2>Loaded only when needed</h2>
-<p>The agent first sees just the names and descriptions. It opens the full instructions when a task matches, and the extra files only if the work calls for them. This keeps the context window free for the task itself.</p>
-<h2>Skill or tool?</h2>
-<ul><li>A <strong>tool</strong> (for example through <a href="what-is-mcp.html">MCP</a>) lets the agent do something: read a record, run a query.</li><li>A <strong>skill</strong> tells it how your work is done: which steps, in which order, what to check.</li></ul>
-<h2>What happens when a skill is used</h2>
-<p><img src="what-are-agent-skills-flow.svg" width="800" height="1294" style="display:block;width:100%;height:auto;max-width:660px;margin:auto;border-radius:18px" alt="A skill is loaded in stages: labels, matching task, instructions, extra files and result."></p>
-<h3>The smallest skill</h3>
+<p data-t="t3">You can explain to an assistant how your team writes a release note. Tomorrow you explain it again. A <strong>skill</strong> writes it down once, so the agent can pick it up when the task appears.</p>
+<h2 data-t="t4">What is inside</h2>
+<p data-t="t5">In the open <a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">Agent Skills format</a>, a skill is a folder with a <code>SKILL.md</code> file: a short name, a description of when to use it, and the instructions. It can carry scripts, templates and reference files too.</p>
+<h2 data-t="t6">Loaded only when needed</h2>
+<p data-t="t7">The agent first sees just the names and descriptions. It opens the full instructions when a task matches, and the extra files only if the work calls for them. This keeps the context window free for the task itself.</p>
+<h2 data-t="t8">Skill or tool?</h2>
+<ul><li data-t="t9">A <strong>tool</strong> (for example through <a href="what-is-mcp.html">MCP</a>) lets the agent do something: read a record, run a query.</li><li data-t="t10">A <strong>skill</strong> tells it how your work is done: which steps, in which order, what to check.</li></ul>
+<h2 data-t="t11">What happens when a skill is used</h2>
+<p data-t="t12"><img src="what-are-agent-skills-flow.svg" width="800" height="1294" style="display:block;width:100%;height:auto;max-width:660px;margin:auto;border-radius:18px" alt="A skill is loaded in stages: labels, matching task, instructions, extra files and result."></p>
+<h3 data-t="t13">The smallest skill</h3>
 <pre><code>---
 name: release-note
 description: Use when writing a release note for our product.
@@ -22,22 +22,22 @@ description: Use when writing a release note for our product.
 1. Read the merged work since the last release.
 2. Group changes by what the user will notice.
 3. Check every link before you hand it over.</code></pre>
-<p>In the format, <code>name</code> is lowercase with hyphens and at most 64 characters, and <code>description</code> at most 1024. Keep the main file short and move long reference material into separate files.</p>
-<h3>Skill, project instructions or prompt?</h3>
-<ul><li><strong>Project instructions</strong> are read every time: use them for rules that always apply.</li><li><strong>A skill</strong> is read when its task appears: use it for a procedure.</li><li><strong>A prompt</strong> is for this one request.</li></ul>
-<h3>Testing it</h3>
-<p>Ask for the task in different words and see whether the skill is picked up. Then give a similar but different task and check that it stays out of the way.</p>
-<h2>Writing a good one</h2>
-<ul><li>Spend care on the description: it decides whether the skill is picked up.</li><li>Write the steps you would give a new colleague.</li><li>Include how to check the result.</li><li>Read a skill from someone else before you install it: it is instructions, and sometimes code, that your agent will follow.</li></ul>
-<p>Put a model, knowledge, tools and skills together and you have an <a href="what-is-an-ai-agent.html">agent</a>.</p>
-<h2>The series map</h2>
-<p>Read in this order: <a href="what-is-an-llm.html">LLM</a> · <a href="what-is-rag.html">RAG</a> · <a href="what-is-mcp.html">MCP</a> · <strong>Skills</strong> · <a href="what-is-an-ai-agent.html">Agent</a>. New words are in the <a href="ai-glossary.html">AI glossary</a>.</p>
+<p data-t="t14">In the format, <code>name</code> is lowercase with hyphens and at most 64 characters, and <code>description</code> at most 1024. Keep the main file short and move long reference material into separate files.</p>
+<h3 data-t="t15">Skill, project instructions or prompt?</h3>
+<ul><li data-t="t16"><strong>Project instructions</strong> are read every time: use them for rules that always apply.</li><li data-t="t17"><strong>A skill</strong> is read when its task appears: use it for a procedure.</li><li data-t="t18"><strong>A prompt</strong> is for this one request.</li></ul>
+<h3 data-t="t19">Testing it</h3>
+<p data-t="t20">Ask for the task in different words and see whether the skill is picked up. Then give a similar but different task and check that it stays out of the way.</p>
+<h2 data-t="t21">Writing a good one</h2>
+<ul><li data-t="t22">Spend care on the description: it decides whether the skill is picked up.</li><li data-t="t23">Write the steps you would give a new colleague.</li><li data-t="t24">Include how to check the result.</li><li data-t="t25">Read a skill from someone else before you install it: it is instructions, and sometimes code, that your agent will follow.</li></ul>
+<p data-t="t26">Put a model, knowledge, tools and skills together and you have an <a href="what-is-an-ai-agent.html">agent</a>.</p>
+<h2 data-t="t27">The series map</h2>
+<p data-t="t28">Read in this order: <a href="what-is-an-llm.html">LLM</a> · <a href="what-is-rag.html">RAG</a> · <a href="what-is-mcp.html">MCP</a> · <strong>Skills</strong> · <a href="what-is-an-ai-agent.html">Agent</a>. New words are in the <a href="ai-glossary.html">AI glossary</a>.</p>
 <div class="series-map" data-current="Skills"></div>
 
-<h2>Sources</h2>
-<p>Linked from this post. Links checked on 29 December 2026.</p>
+<h2 data-t="t29">Sources</h2>
+<p data-t="t30">Linked from this post. Links checked on 29 December 2026.</p>
 <ol><li>Agent Skills: <a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">Specification</a></li></ol>
-<p class="meta">Written with AI assistance; check the linked sources for details.</p>
+<p class="meta" data-t="t31">Written with AI assistance; check the linked sources for details.</p>
 <div id="more"></div>
 <a class="sub" id="subscribe" hidden target="_blank" rel="noopener noreferrer">Subscribe on LinkedIn ↗</a>
 </main><script src="../alert.js" defer></script><script src="series.js"></script><script src="posts.js"></script><script src="blog.js"></script><script>
@@ -45,4 +45,4 @@ description: Use when writing a release note for our product.
 const NEWSLETTER_URL='';if(NEWSLETTER_URL){const a=document.getElementById('subscribe');a.href=NEWSLETTER_URL;a.hidden=false}
 </script><script data-goatcounter="https://kayacafersadik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../cloud.js"></script>
-<p class="legal">© 2026 Cafer Sadık Kaya · <a href="../privacy.html">Gizlilik · Privacy</a> · <a href="../license.html">License</a> · <button type="button" class="consent-link" onclick="window.openConsentChoices&&window.openConsentChoices()">Cookie choices</button></p><script src="../consent.js"></script><script src="i18n.js"></script></body></html>
+<p class="legal">© 2026 Cafer Sadık Kaya · <a href="../privacy.html">Gizlilik · Privacy</a> · <a href="../license.html">License</a> · <button type="button" class="consent-link" onclick="window.openConsentChoices&&window.openConsentChoices()">Cookie choices</button></p><script src="../consent.js"></script><script src="what-are-agent-skills.lang.js"></script><script src="post-lang.js"></script><script src="i18n.js"></script></body></html>

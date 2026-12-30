@@ -3,37 +3,37 @@
 <title>What is RAG? An open-book exam for a model | Cafer Sadık Kaya</title><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What is RAG? An open-book exam for a model", "datePublished": "2026-12-28", "author": {"@type": "Person", "name": "Cafer Sadık Kaya", "url": "https://kayacafersadik.github.io/"}, "mainEntityOfPage": "https://kayacafersadik.github.io/blog/what-is-rag.html", "description": "Retrieval-augmented generation: find the right pages first, then answer from them.", "image": "https://kayacafersadik.github.io/blog/covers/what-is-rag.png"}</script><meta name="description" content="Retrieval-augmented generation: find the right pages first, then answer from them."/>
 <meta property="og:title" content="What is RAG? An open-book exam for a model"/><meta property="og:description" content="Retrieval-augmented generation: find the right pages first, then answer from them."/><meta property="og:image" content="https://kayacafersadik.github.io/blog/covers/what-is-rag.png"/>
 <link rel="alternate" type="application/rss+xml" title="Cafer Sadık Kaya – Blog" href="feed.xml"/><link rel="stylesheet" href="blog.css"/><link rel="stylesheet" href="../design.css"><script src="../lang-data.js"></script><script src="../theme.js"></script></head><body class="g-blog"><main>
-<nav class="topnav"><a class="home" href="../" title="Cafer Sadık Kaya">← Portfolio</a><a href="../cv.html">📄 CV</a><a href="./">📝 Blog</a><a href="../learn/">🗺️ Roadmap</a></nav><h1>What is RAG? An open-book exam for a model</h1><p class="meta">28 December 2026 · Cafer Sadık Kaya · AI basics, part 2 of 5</p>
+<nav class="topnav"><a class="home" href="../" title="Cafer Sadık Kaya">← Portfolio</a><a href="../cv.html">📄 CV</a><a href="./">📝 Blog</a><a href="../learn/">🗺️ Roadmap</a></nav><h1 data-t="t1">What is RAG? An open-book exam for a model</h1><p class="meta" data-t="t2">28 December 2026 · Cafer Sadık Kaya · AI basics, part 2 of 5</p>
 <img class="post-cover" src="covers/what-is-rag.svg" alt="" width="1200" height="600">
-<p>A model cannot know documents it has never seen. <strong>Retrieval-augmented generation (RAG)</strong> adds one step: before answering, the system searches your documents, puts the best matches next to the question, and the model answers from them. The name comes from a <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">2020 research paper</a>.</p>
-<h2>How it works</h2>
-<ol><li><strong>Prepare.</strong> Documents are cut into passages and indexed. Often each passage gets an <strong>embedding</strong>: a list of numbers that places similar meanings close together.</li><li><strong>Retrieve.</strong> The question is used to search that index. Keyword search, meaning-based search or both.</li><li><strong>Answer.</strong> The passages go into the context window with the question, and the model writes the answer.</li></ol>
-<h2>An open-book exam</h2>
-<p>The student is the same; the difference is that the right page is open. If the wrong page is open, the answer can still be wrong, and sound just as sure.</p>
-<h2>Where it fails</h2>
-<ul><li>The search misses the passage that matters.</li><li>Old or conflicting documents are both in the index.</li><li>A table or a long argument is cut in the middle.</li><li>The index ignores permissions and shows someone text they should not see.</li></ul>
-<p><img src="what-is-rag-flow.svg" width="800" height="1694" style="display:block;width:100%;height:auto;max-width:660px;margin:auto;border-radius:18px" alt="RAG in three parts: prepare the documents, answer each question with sources, and check the results."></p>
-<h2>The choices that decide the quality</h2>
-<h3>Chunking</h3>
-<p>Passages that are too small lose their context; too large ones bring noise. Split along headings where you can, keep a little overlap, and store the title and date with each chunk.</p>
-<h3>Meaning and keywords</h3>
-<p>Embedding search finds “money back” when the page says “refund”. It can miss an exact error code or a product number, which keyword search catches. Combining both is called <strong>hybrid search</strong>. A vector database is common, but not the definition of RAG.</p>
-<h3>Permissions and freshness</h3>
-<p>Filter by the reader’s access rights before the passage reaches the model, not after. Remove or re-index documents when they change, or the answer will quote last year’s rule with confidence.</p>
-<h3>Three checks</h3>
-<ul><li><strong>Context relevance:</strong> did the search bring passages that fit the question? If not, fix chunking or search.</li><li><strong>Groundedness:</strong> is the answer supported by those passages? If not, tighten the instructions and ask for citations.</li><li><strong>Answer relevance:</strong> does it answer what was asked? If not, look at the prompt and the question.</li></ul>
-<p>Measure them separately, because the fix differs. This set is often called the <a href="https://www.trulens.org/getting_started/core_concepts/rag_triad/" target="_blank" rel="noopener noreferrer">RAG triad</a>. A citation shows where an answer claims to come from; it is still worth opening.</p>
-<h2>Good habits</h2>
-<ul><li>Show the sources next to the answer.</li><li>Let the system say that it found nothing.</li><li>Apply the reader’s access rights at search time.</li><li>Test with real questions whose answers you already know.</li></ul>
-<p>RAG brings knowledge to the model. To let it act, it needs tools: see <a href="what-is-mcp.html">MCP</a>.</p>
-<h2>The series map</h2>
-<p>Read in this order: <a href="what-is-an-llm.html">LLM</a> · <strong>RAG</strong> · <a href="what-is-mcp.html">MCP</a> · <a href="what-are-agent-skills.html">Skills</a> · <a href="what-is-an-ai-agent.html">Agent</a>. New words are in the <a href="ai-glossary.html">AI glossary</a>.</p>
+<p data-t="t3">A model cannot know documents it has never seen. <strong>Retrieval-augmented generation (RAG)</strong> adds one step: before answering, the system searches your documents, puts the best matches next to the question, and the model answers from them. The name comes from a <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">2020 research paper</a>.</p>
+<h2 data-t="t4">How it works</h2>
+<ol><li data-t="t5"><strong>Prepare.</strong> Documents are cut into passages and indexed. Often each passage gets an <strong>embedding</strong>: a list of numbers that places similar meanings close together.</li><li data-t="t6"><strong>Retrieve.</strong> The question is used to search that index. Keyword search, meaning-based search or both.</li><li data-t="t7"><strong>Answer.</strong> The passages go into the context window with the question, and the model writes the answer.</li></ol>
+<h2 data-t="t8">An open-book exam</h2>
+<p data-t="t9">The student is the same; the difference is that the right page is open. If the wrong page is open, the answer can still be wrong, and sound just as sure.</p>
+<h2 data-t="t10">Where it fails</h2>
+<ul><li data-t="t11">The search misses the passage that matters.</li><li data-t="t12">Old or conflicting documents are both in the index.</li><li data-t="t13">A table or a long argument is cut in the middle.</li><li data-t="t14">The index ignores permissions and shows someone text they should not see.</li></ul>
+<p data-t="t15"><img src="what-is-rag-flow.svg" width="800" height="1694" style="display:block;width:100%;height:auto;max-width:660px;margin:auto;border-radius:18px" alt="RAG in three parts: prepare the documents, answer each question with sources, and check the results."></p>
+<h2 data-t="t16">The choices that decide the quality</h2>
+<h3 data-t="t17">Chunking</h3>
+<p data-t="t18">Passages that are too small lose their context; too large ones bring noise. Split along headings where you can, keep a little overlap, and store the title and date with each chunk.</p>
+<h3 data-t="t19">Meaning and keywords</h3>
+<p data-t="t20">Embedding search finds “money back” when the page says “refund”. It can miss an exact error code or a product number, which keyword search catches. Combining both is called <strong>hybrid search</strong>. A vector database is common, but not the definition of RAG.</p>
+<h3 data-t="t21">Permissions and freshness</h3>
+<p data-t="t22">Filter by the reader’s access rights before the passage reaches the model, not after. Remove or re-index documents when they change, or the answer will quote last year’s rule with confidence.</p>
+<h3 data-t="t23">Three checks</h3>
+<ul><li data-t="t24"><strong>Context relevance:</strong> did the search bring passages that fit the question? If not, fix chunking or search.</li><li data-t="t25"><strong>Groundedness:</strong> is the answer supported by those passages? If not, tighten the instructions and ask for citations.</li><li data-t="t26"><strong>Answer relevance:</strong> does it answer what was asked? If not, look at the prompt and the question.</li></ul>
+<p data-t="t27">Measure them separately, because the fix differs. This set is often called the <a href="https://www.trulens.org/getting_started/core_concepts/rag_triad/" target="_blank" rel="noopener noreferrer">RAG triad</a>. A citation shows where an answer claims to come from; it is still worth opening.</p>
+<h2 data-t="t28">Good habits</h2>
+<ul><li data-t="t29">Show the sources next to the answer.</li><li data-t="t30">Let the system say that it found nothing.</li><li data-t="t31">Apply the reader’s access rights at search time.</li><li data-t="t32">Test with real questions whose answers you already know.</li></ul>
+<p data-t="t33">RAG brings knowledge to the model. To let it act, it needs tools: see <a href="what-is-mcp.html">MCP</a>.</p>
+<h2 data-t="t34">The series map</h2>
+<p data-t="t35">Read in this order: <a href="what-is-an-llm.html">LLM</a> · <strong>RAG</strong> · <a href="what-is-mcp.html">MCP</a> · <a href="what-are-agent-skills.html">Skills</a> · <a href="what-is-an-ai-agent.html">Agent</a>. New words are in the <a href="ai-glossary.html">AI glossary</a>.</p>
 <div class="series-map" data-current="RAG"></div>
 
-<h2>Sources</h2>
-<p>Linked from this post. Links checked on 29 December 2026.</p>
+<h2 data-t="t36">Sources</h2>
+<p data-t="t37">Linked from this post. Links checked on 29 December 2026.</p>
 <ol><li>arXiv: <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a></li><li>TruLens: <a href="https://www.trulens.org/getting_started/core_concepts/rag_triad/" target="_blank" rel="noopener noreferrer">RAG Triad</a></li></ol>
-<p class="meta">Written with AI assistance; check the linked sources for details.</p>
+<p class="meta" data-t="t38">Written with AI assistance; check the linked sources for details.</p>
 <div id="more"></div>
 <a class="sub" id="subscribe" hidden target="_blank" rel="noopener noreferrer">Subscribe on LinkedIn ↗</a>
 </main><script src="../alert.js" defer></script><script src="series.js"></script><script src="posts.js"></script><script src="blog.js"></script><script>
@@ -41,4 +41,4 @@
 const NEWSLETTER_URL='';if(NEWSLETTER_URL){const a=document.getElementById('subscribe');a.href=NEWSLETTER_URL;a.hidden=false}
 </script><script data-goatcounter="https://kayacafersadik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../cloud.js"></script>
-<p class="legal">© 2026 Cafer Sadık Kaya · <a href="../privacy.html">Gizlilik · Privacy</a> · <a href="../license.html">License</a> · <button type="button" class="consent-link" onclick="window.openConsentChoices&&window.openConsentChoices()">Cookie choices</button></p><script src="../consent.js"></script><script src="i18n.js"></script></body></html>
+<p class="legal">© 2026 Cafer Sadık Kaya · <a href="../privacy.html">Gizlilik · Privacy</a> · <a href="../license.html">License</a> · <button type="button" class="consent-link" onclick="window.openConsentChoices&&window.openConsentChoices()">Cookie choices</button></p><script src="../consent.js"></script><script src="what-is-rag.lang.js"></script><script src="post-lang.js"></script><script src="i18n.js"></script></body></html>

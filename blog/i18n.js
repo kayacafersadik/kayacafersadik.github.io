@@ -1,4 +1,5 @@
-// Blog pages: menu, headings and filter controls in the home page's languages. Post and page text stays English.
+// Blog pages: menu, headings and filter controls in the home page's languages. Post and page text stays English,
+// except translated posts: their body comes from post-lang.js and their title and summary from posts.js.
 (()=>{'use strict';
 const LANGS=['en','tr','de','fr','es','hi','zh','ja','id','ar'];
 const D=new Map([
@@ -137,6 +138,8 @@ const D=new Map([
 ["Tech bulletin", "Teknoloji bülteni", "Tech-Bulletin", "Bulletin tech", "Boletín tecnológico"],
 ["Featured","Öne çıkanlar","Im Fokus","À la une","Destacado"]
 ].map(r=>[r[0],[...r,...LANG_MORE.row(r[0])]]));
+// Titles and summaries of translated posts (posts.js) join the same table.
+if(typeof POST_NAMES!=='undefined')for(const p of POSTS){const own=POST_NAMES[p.url];if(own)[p.title,p.text].forEach((en,i)=>D.set(en,LANGS.map(l=>own[l]?own[l][i]:en)))}
 const main=document.querySelector('main'),nav=document.querySelector('.topnav');
 if(!main||!nav)return;
 let lang='en';
@@ -145,6 +148,8 @@ const seen=new WeakMap(),title=document.title;
 // "28 December 2026 · 2 min read" on the post rows: the date in the chosen language, then the reading time.
 const tr=s=>{const d=s.match(/^(\s*)(\d{1,2} [A-Z][a-z]+ \d{4}) · (\d+) min read$/);
   if(d)return lang==='en'?s:d[1]+new Date(d[2]).toLocaleDateString(lang,{day:'numeric',month:'long',year:'numeric'})+' · '+d[3]+' '+D.get('min read')[LANGS.indexOf(lang)];
+  // A whole title may end in a year, so look it up before splitting off counts.
+  const full=D.get(s.trim());if(full)return s.replace(s.trim(),()=>full[LANGS.indexOf(lang)]??s.trim());
   const [,pre,key,post]=s.match(/^([^\p{L}]*)(.*?)(\s*[\d↗]*\s*)$/su)||[],row=D.get(key);return row?pre+(row[LANGS.indexOf(lang)]??key)+post:s};
 function put(node,name,owner){
   const kept=seen.get(node)||{},now=node[name];
@@ -155,7 +160,7 @@ function put(node,name,owner){
   if(next!==source)owner.lang=lang;else if(owner.lang===lang&&lang!=='en')owner.removeAttribute('lang');
 }
 function draw(){
-  document.querySelectorAll('.topnav a,.more summary,h1,h2,h3,p.meta,#empty,.side p,.side a,.step .meta,.filters button,.ft,.areahead,.chip,.topic>span:first-child,.toc-small summary,.ticker-label,.consent-link,.feature strong,.feature span,.meta .tag').forEach(e=>{
+  document.querySelectorAll('.topnav a,.more summary,h1,h2,h3,p.meta,#empty,.side p,.side a,.step .meta,.filters button,.ft,.areahead,.chip,.topic>span:first-child,.toc-small summary,.ticker-label,.consent-link,.feature strong,.feature span,.meta .tag,.post p:not(.meta),.step strong').forEach(e=>{
     e.removeAttribute('lang');e.childNodes.forEach(n=>{if(n.nodeType===3&&n.nodeValue.trim())put(n,'nodeValue',e)})});
   document.querySelectorAll('input[type=search]').forEach(e=>{e.removeAttribute('lang');put(e,'placeholder',e);put(e,'ariaLabel',e)});
   // Month headings on the post list ("December 2026").

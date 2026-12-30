@@ -3,20 +3,20 @@
 <title>Giving agents tools: more is not always better | Cafer Sadık Kaya</title><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Giving agents tools: more is not always better", "datePublished": "2026-12-24", "author": {"@type": "Person", "name": "Cafer Sadık Kaya", "url": "https://kayacafersadik.github.io/"}, "mainEntityOfPage": "https://kayacafersadik.github.io/blog/mcp-tools-on-salesforce.html", "description": "What tool design costs, and where Salesforce fits.", "image": "https://kayacafersadik.github.io/blog/covers/mcp-tools-on-salesforce.png"}</script><meta name="description" content="What tool design costs, and where Salesforce fits."/>
 <meta property="og:title" content="Giving agents tools: more is not always better"/><meta property="og:description" content="What tool design costs, and where Salesforce fits."/><meta property="og:image" content="https://kayacafersadik.github.io/blog/covers/mcp-tools-on-salesforce.png"/>
 <link rel="alternate" type="application/rss+xml" title="Cafer Sadık Kaya – Blog" href="feed.xml"/><link rel="stylesheet" href="blog.css"/><link rel="stylesheet" href="../design.css"><script src="../lang-data.js"></script><script src="../theme.js"></script></head><body class="g-blog"><main>
-<nav class="topnav"><a class="home" href="../" title="Cafer Sadık Kaya">← Portfolio</a><a href="../cv.html">📄 CV</a><a href="./">📝 Blog</a><a href="../learn/">🗺️ Roadmap</a></nav><h1>Giving agents tools: more is not always better</h1><p class="meta">24 December 2026 · Cafer Sadık Kaya</p>
+<nav class="topnav"><a class="home" href="../" title="Cafer Sadık Kaya">← Portfolio</a><a href="../cv.html">📄 CV</a><a href="./">📝 Blog</a><a href="../learn/">🗺️ Roadmap</a></nav><h1 data-t="t1">Giving agents tools: more is not always better</h1><p class="meta">24 December 2026 · Cafer Sadık Kaya</p>
 <img class="post-cover" src="covers/mcp-tools-on-salesforce.svg" alt="" width="1200" height="600">
-<p>The Model Context Protocol (MCP) lets an agent call tools. Designing those tools is now part of the developer’s job.</p>
-<h2>Exposing an Agentforce agent</h2>
-<p>Salesforce’s <a href="https://developer.salesforce.com/blogs/2026/10/developers-guide-to-the-winter-27-release" target="_blank" rel="noopener noreferrer">Developer’s Guide to the Winter ’27 Release</a> describes adding a tool to a custom Salesforce MCP server with an Agentforce agent behind it. The agent’s required inputs become the tool’s parameters. That invites narrow tools with clear inputs instead of one generic “do anything” tool.</p>
-<h2>But watch the number of tools</h2>
-<p><a href="https://arxiv.org/abs/2612.19621" target="_blank" rel="noopener noreferrer">MCP-Web (arXiv 2612.19621)</a>, a preprint by Fritz Lekschas and Emily Reif, studied tools generated for three visualization grammars, with schemas of 42k to 385k tokens. Many small tools used on average 9–19 times more tokens than one program calling them, while with full documentation a single JSON or code tool reached similar quality.</p>
-<p>That experiment is not about Salesforce. I read it as a reason to measure token use before splitting one operation into many tools.</p>
-<h2>A practical starting point</h2>
-<ul><li>Start with one read-only tool that answers one real question.</li><li>Run it as two users with different access and compare the results.</li><li>Add the next tool only when a task needs it.</li></ul>
-<h2>Sources</h2>
-<p>Linked from this post. Links checked on 29 December 2026.</p>
+<p data-t="t2">The Model Context Protocol (MCP) lets an agent call tools. Designing those tools is now part of the developer’s job.</p>
+<h2 data-t="t3">Exposing an Agentforce agent</h2>
+<p data-t="t4">Salesforce’s <a href="https://developer.salesforce.com/blogs/2026/10/developers-guide-to-the-winter-27-release" target="_blank" rel="noopener noreferrer">Developer’s Guide to the Winter ’27 Release</a> describes adding a tool to a custom Salesforce MCP server with an Agentforce agent behind it. The agent’s required inputs become the tool’s parameters. That invites narrow tools with clear inputs instead of one generic “do anything” tool.</p>
+<h2 data-t="t5">But watch the number of tools</h2>
+<p data-t="t6"><a href="https://arxiv.org/abs/2612.19621" target="_blank" rel="noopener noreferrer">MCP-Web (arXiv 2612.19621)</a>, a preprint by Fritz Lekschas and Emily Reif, studied tools generated for three visualization grammars, with schemas of 42k to 385k tokens. Many small tools used on average 9–19 times more tokens than one program calling them, while with full documentation a single JSON or code tool reached similar quality.</p>
+<p data-t="t7">That experiment is not about Salesforce. I read it as a reason to measure token use before splitting one operation into many tools.</p>
+<h2 data-t="t8">A practical starting point</h2>
+<ul><li data-t="t9">Start with one read-only tool that answers one real question.</li><li data-t="t10">Run it as two users with different access and compare the results.</li><li data-t="t11">Add the next tool only when a task needs it.</li></ul>
+<h2 data-t="t12">Sources</h2>
+<p data-t="t13">Linked from this post. Links checked on 29 December 2026.</p>
 <ol><li>Salesforce Developers Blog: <a href="https://developer.salesforce.com/blogs/2026/10/developers-guide-to-the-winter-27-release" target="_blank" rel="noopener noreferrer">The Salesforce Developer’s Guide to the Winter ’27 Release</a></li><li>arXiv: <a href="https://arxiv.org/abs/2612.19621" target="_blank" rel="noopener noreferrer">MCP-Web: Effortlessly Exposing Frontend State, Actions, and UIs as Tools to AI Agents at Scale</a></li></ol>
-<p class="meta">Written with AI assistance from a weekly research digest; claims checked against the linked sources.</p>
+<p class="meta" data-t="t14">Written with AI assistance from a weekly research digest; claims checked against the linked sources.</p>
 <div id="more"></div>
 <a class="sub" id="subscribe" hidden target="_blank" rel="noopener noreferrer">Subscribe on LinkedIn ↗</a>
 </main><script src="../alert.js" defer></script><script src="posts.js"></script><script src="blog.js"></script><script>
@@ -24,4 +24,4 @@
 const NEWSLETTER_URL='';if(NEWSLETTER_URL){const a=document.getElementById('subscribe');a.href=NEWSLETTER_URL;a.hidden=false}
 </script><script data-goatcounter="https://kayacafersadik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../cloud.js"></script>
-<p class="legal">© 2026 Cafer Sadık Kaya · <a href="../privacy.html">Gizlilik · Privacy</a> · <a href="../license.html">License</a> · <button type="button" class="consent-link" onclick="window.openConsentChoices&&window.openConsentChoices()">Cookie choices</button></p><script src="../consent.js"></script><script src="i18n.js"></script></body></html>
+<p class="legal">© 2026 Cafer Sadık Kaya · <a href="../privacy.html">Gizlilik · Privacy</a> · <a href="../license.html">License</a> · <button type="button" class="consent-link" onclick="window.openConsentChoices&&window.openConsentChoices()">Cookie choices</button></p><script src="../consent.js"></script><script src="mcp-tools-on-salesforce.lang.js"></script><script src="post-lang.js"></script><script src="i18n.js"></script></body></html>
