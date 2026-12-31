@@ -95,6 +95,14 @@
   ],
   "ai": [
     {
+      "date": "2026-12-31",
+      "text": "TestMu AI Introduces Embody, Giving AI Agents Access to Real Devices and Desktops",
+      "url": "https://www.infoq.com/news/2026/12/testmu-ai-embody/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "topic": "industry",
+      "source": "InfoQ",
+      "feed": "https://feed.infoq.com/ai-ml-data-eng/"
+    },
+    {
       "date": "2026-12-30",
       "text": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
       "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
@@ -133,14 +141,6 @@
       "topic": "tools",
       "source": "GitHub",
       "feed": "https://github.blog/ai-and-ml/feed/"
-    },
-    {
-      "date": "2026-12-26",
-      "text": "Netflix at QCon AI NY 2026: One Infrastructure, Every Model",
-      "url": "https://www.infoq.com/news/2026/12/netflix-ml-inference-platform/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "topic": "industry",
-      "source": "InfoQ",
-      "feed": "https://feed.infoq.com/ai-ml-data-eng/"
     },
     {
       "date": "2026-12-24",
@@ -375,30 +375,17 @@
       "url": "https://arstechnica.com/gadgets/2026/12/what-2026-taught-me-about-doing-more-with-less/",
       "level": "info",
       "feed": "https://arstechnica.com/gadgets/feed/"
-    },
-    {
-      "date": "2026-12-23",
-      "text": "MIT Technology Review: See the data behind our investigation of deaths at the border",
-      "url": "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/",
-      "level": "info",
-      "feed": "https://www.technologyreview.com/topic/artificial-intelligence/feed/"
-    },
-    {
-      "date": "2026-12-23",
-      "text": "MIT Technology Review: Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it.",
-      "url": "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/",
-      "level": "info",
-      "feed": "https://www.technologyreview.com/topic/artificial-intelligence/feed/"
-    },
-    {
-      "date": "2026-12-23",
-      "text": "Ars Technica: Roku's home screen is recommending Fox apps following acquisition",
-      "url": "https://arstechnica.com/gadgets/2026/12/rokus-home-screen-is-recommending-fox-apps-following-acquisition/",
-      "level": "info",
-      "feed": "https://arstechnica.com/gadgets/feed/"
     }
   ],
   "people": [
+    {
+      "date": "2026-12-31",
+      "text": "Did Our 2026 AI Predictions for Salesforce Admins Hold Up?",
+      "url": "https://www.youtube.com/watch?v=vo4YumKqb9w",
+      "source": "Salesforce Admins",
+      "kind": "video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJZ40ShB_oLStzaYT4m9WWQ"
+    },
     {
       "date": "2026-12-30",
       "text": "Salesforce Spring ’27 | Top New Features for Admins & Developers 🚀 | Live Demo & Examples",
@@ -486,14 +473,6 @@
       "source": "Salesforce Admins",
       "kind": "video",
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJZ40ShB_oLStzaYT4m9WWQ"
-    },
-    {
-      "date": "2026-12-19",
-      "text": "Salesforce Hosted MCP Servers - Salesforce + Claude",
-      "url": "https://www.youtube.com/watch?v=cYMHT-jQ7sM",
-      "source": "Apex Hours",
-      "kind": "video",
-      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UChTdRj6YfwqhR_WEFepkcJw"
     }
   ]
 }
