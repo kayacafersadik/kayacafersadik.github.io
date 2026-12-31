@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.23 — 2027-01-01
+
+- Blog: corrected the agent registration dates in the permissions post, added its source and a new Turkish title
+
 ## 1.93.22 — 2026-12-30
 
 - CV: new experience text and a downloadable PDF; SOAP removed from skills
