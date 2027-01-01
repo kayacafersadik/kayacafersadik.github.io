@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.28 — 2027-01-01
+
+- Sample projects: Newhand card and project page with a short introduction video
+
 ## 1.93.27 — 2027-01-01
 
 - Sample projects: Org Tour link on the Quote to Approval card
