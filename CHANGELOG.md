@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.26 — 2027-01-01
+
+- Blog: corrected a post date in the plain post list
+
 ## 1.93.25 — 2027-01-01
 
 - Footer version and changelog are published correctly again
