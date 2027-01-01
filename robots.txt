@@ -1,4 +1,12 @@
-# AI model training crawlers are asked not to use this site. Search crawlers stay allowed.
+# Copyright (c) 2026 Cafer Sadık Kaya. All rights reserved.
+# You may find, index and link to this site and the projects on it.
+# Do not copy the site or the products: no part of the text, design, graphics or
+# code may be reproduced or used to build another site, product or portfolio
+# without prior written permission.
+# License: https://kayacafersadik.github.io/license.html
+
+# AI model training and dataset crawlers are asked not to use this site.
+# Search crawlers stay allowed.
 User-agent: GPTBot
 User-agent: ClaudeBot
 User-agent: anthropic-ai
@@ -8,9 +16,15 @@ User-agent: CCBot
 User-agent: Meta-ExternalAgent
 User-agent: Bytespider
 User-agent: cohere-ai
+User-agent: AI2Bot
+User-agent: PanguBot
+User-agent: omgili
+User-agent: omgilibot
+User-agent: ImagesiftBot
 Disallow: /
 
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://kayacafersadik.github.io/sitemap.xml
