@@ -76,6 +76,12 @@
   "site": [
     {
       "date": "2027-01-01",
+      "text": "v1.93.29 · New Year decorations with snow, shown until 4 January",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2027-01-01",
       "text": "v1.93.28 · Sample projects: Newhand card and project page with a short introduction video",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -83,12 +89,6 @@
     {
       "date": "2027-01-01",
       "text": "v1.93.27 · Sample projects: Org Tour link on the Quote to Approval card",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2027-01-01",
-      "text": "v1.93.26 · Blog: corrected a post date in the plain post list",
       "url": "CHANGELOG.md",
       "level": "update"
     }
@@ -381,6 +381,14 @@
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-M-Kfh2ugvpF5ZuEtrqCbw"
     },
     {
+      "date": "2027-01-01",
+      "text": "Agentforce Answers in Plain Text? See the Same Data as a Card",
+      "url": "https://www.youtube.com/shorts/IZbqjgcHt1c",
+      "source": "Code With Sally",
+      "kind": "video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmywptYXafX9aeck94wMj5w"
+    },
+    {
       "date": "2026-12-31",
       "text": "Did Our 2026 AI Predictions for Salesforce Admins Hold Up? | December Monthly Retro",
       "url": "https://www.youtube.com/watch?v=diiHhRXE0Lg",
@@ -400,14 +408,6 @@
       "date": "2026-12-31",
       "text": "MeshMesh AI Agent Builds a Salesforce Component, Then Tests It Itself",
       "url": "https://www.youtube.com/shorts/3EpKHlVVqT4",
-      "source": "Code With Sally",
-      "kind": "video",
-      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmywptYXafX9aeck94wMj5w"
-    },
-    {
-      "date": "2026-12-30",
-      "text": "AI Coding Agents and Salesforce Developers: 2 Jobs That Stay Yours",
-      "url": "https://www.youtube.com/shorts/LHZlglGCCfw",
       "source": "Code With Sally",
       "kind": "video",
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmywptYXafX9aeck94wMj5w"
