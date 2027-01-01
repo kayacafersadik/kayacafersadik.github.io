@@ -6,6 +6,14 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.25 — 2027-01-01
+
+- Footer version and changelog are published correctly again
+
+## 1.93.24 — 2027-01-01
+
+- robots.txt: do-not-copy notice and content signals; more AI training and dataset crawlers blocked
+
 ## 1.93.23 — 2027-01-01
 
 - Blog: corrected the agent registration dates in the permissions post, added its source and a new Turkish title
