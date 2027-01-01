@@ -76,19 +76,19 @@
   "site": [
     {
       "date": "2027-01-01",
+      "text": "v1.93.25 · Footer version and changelog are published correctly again",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2027-01-01",
+      "text": "v1.93.24 · robots.txt: do-not-copy notice and content signals; more AI training and dataset crawlers blocked",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2027-01-01",
       "text": "v1.93.23 · Blog: corrected the agent registration dates in the permissions post, added its source and a new Turkish title",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-30",
-      "text": "v1.93.22 · CV: new experience text and a downloadable PDF; SOAP removed from skills",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2026-12-30",
-      "text": "v1.93.21 · Kilim page: 0.7.1, keyboard fixes in the related list",
       "url": "CHANGELOG.md",
       "level": "update"
     }
