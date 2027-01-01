@@ -361,35 +361,21 @@
       "url": "https://arstechnica.com/gadgets/2026/12/my-smoke-alarm-expired-like-a-carton-of-milk-your-holiday-gadgets-dont-have-to/",
       "level": "info",
       "feed": "https://arstechnica.com/gadgets/feed/"
-    },
-    {
-      "date": "2026-12-24",
-      "text": "MIT Technology Review: AI is giving people an extreme case of future shock",
-      "url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
-      "level": "info",
-      "feed": "https://www.technologyreview.com/topic/artificial-intelligence/feed/"
-    },
-    {
-      "date": "2026-12-24",
-      "text": "Ars Technica: The best tech of 2026 wasn't the stuff companies wanted me to buy",
-      "url": "https://arstechnica.com/gadgets/2026/12/what-2026-taught-me-about-doing-more-with-less/",
-      "level": "info",
-      "feed": "https://arstechnica.com/gadgets/feed/"
     }
   ],
   "people": [
     {
-      "date": "2026-12-31",
-      "text": "SOAP login() Is Retiring in Summer '27: Fix Your Integration",
-      "url": "https://www.youtube.com/watch?v=z9irlwo5WVA",
+      "date": "2027-01-01",
+      "text": "Spring 27 Salesforce Flow 🚀 | Find a Record in a Collection Without a Loop | Step-by-Step Demo",
+      "url": "https://www.youtube.com/watch?v=Ipn6lrB_V6M",
       "source": "Salesforce Hunt",
       "kind": "video",
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-M-Kfh2ugvpF5ZuEtrqCbw"
     },
     {
-      "date": "2026-12-31",
-      "text": "Salesforce Developers: Apex Comparable vs Comparator",
-      "url": "https://www.youtube.com/shorts/zWdPDdXkMPY",
+      "date": "2027-01-01",
+      "text": "Salesforce Admins 🚀 | Flow Orchestration Is Now Free! | Step-by-Step Tutorial",
+      "url": "https://www.youtube.com/watch?v=tjin-dX37ck",
       "source": "Salesforce Hunt",
       "kind": "video",
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-M-Kfh2ugvpF5ZuEtrqCbw"
