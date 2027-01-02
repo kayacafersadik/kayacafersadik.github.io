@@ -96,7 +96,7 @@ a[href^="https://github.com/"]::before{content:"";display:inline-block;width:1em
 /* Long project titles on the detail pages */
 .story h1{line-height:1.15}
 /* Repository, community, site and book lists in the blog: tiles side by side */
-.g-blog main.lists{width:min(1080px,100% - 32px)}.g-blog .topnav{flex-wrap:wrap}
+.g-blog main.lists{width:min(1040px,100% - 32px)}.g-blog .topnav{flex-wrap:wrap}
 @media(min-width:651px){.g-blog .topnav{flex-wrap:nowrap;gap:clamp(6px,1.1vw,20px);overflow-x:auto;scrollbar-width:none}.g-blog .topnav>*{flex:none}}
 .g-blog .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .g-blog a.card.link{display:flex;flex-direction:column;margin:0;padding:16px}.g-blog a.card.link::before{display:none}
@@ -428,6 +428,8 @@ html main .hero .btnrow{margin-top:10px}}
 [data-theme=light] .g-blog .stock-chg.down{color:#c52b2b}
 /* Shorter lines in post text */
 .g-blog main>:is(p,ul,ol),.g-blog .col>:is(p,ul,ol){max-width:66ch}
+/* The whole post column ends where the text does, so covers, tables and boxes line up with it. */
+.g-blog .blog-grid>.col{max-width:66ch}
 /* 44px touch targets on phones */
 @media(max-width:650px){.nav .iconbtn,.nav .actions .iconbtn,.owl-play{position:relative}
 .nav .iconbtn::after,.nav .actions .iconbtn::after{content:"";position:absolute;inset:-4px}

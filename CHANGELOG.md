@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.34 — 2027-01-02
+
+- Blog and project pages: missing translations for Kilim, Extensions and the menu buttons; post covers, tables and boxes line up with the text; list pages are as wide as posts
+
 ## 1.93.33 — 2027-01-02
 
 - Blog: CV in the series menu, localized figures, clearer Turkish, addresses that wrap cleanly and a sidebar that scrolls
