@@ -76,6 +76,12 @@
   "site": [
     {
       "date": "2027-01-02",
+      "text": "v1.93.31 · Blog: older posts link to the longer part of the AI series",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
+      "date": "2027-01-02",
       "text": "v1.93.30 · Blog: a five part series, AI on Salesforce, in ten languages with drawings",
       "url": "CHANGELOG.md",
       "level": "update"
@@ -83,12 +89,6 @@
     {
       "date": "2027-01-01",
       "text": "v1.93.29 · New Year decorations with snow, shown until 4 January",
-      "url": "CHANGELOG.md",
-      "level": "update"
-    },
-    {
-      "date": "2027-01-01",
-      "text": "v1.93.28 · Sample projects: Newhand card and project page with a short introduction video",
       "url": "CHANGELOG.md",
       "level": "update"
     }
