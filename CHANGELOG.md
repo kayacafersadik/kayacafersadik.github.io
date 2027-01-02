@@ -6,6 +6,11 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.33 — 2027-01-02
+
+- Blog: CV in the series menu, localized figures, clearer Turkish, addresses that wrap cleanly and a sidebar that scrolls
+- Cookie notice in ten languages, roomier event cards
+
 ## 1.93.32 — 2027-01-02
 
 - Blog: fix the narrow column on series posts, wrap the part buttons on phones and name them the same everywhere

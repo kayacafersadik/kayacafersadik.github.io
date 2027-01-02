@@ -54,3 +54,4 @@ html[data-theme=dark] .tldr dt:nth-of-type(2){color:#e59a2b}
 html[data-theme=dark] .tldr dt:nth-of-type(3){color:#35c48a}
 main .col picture img,main .col>p>img{max-width:100%!important}
 .ai-note{margin:6px auto 0;font-size:12px;text-align:center;opacity:.7}
+main code{word-break:normal!important;overflow-wrap:anywhere}
