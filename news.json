@@ -75,6 +75,12 @@
   ],
   "site": [
     {
+      "date": "2027-01-02",
+      "text": "v1.93.30 · Blog: a five part series, AI on Salesforce, in ten languages with drawings",
+      "url": "CHANGELOG.md",
+      "level": "update"
+    },
+    {
       "date": "2027-01-01",
       "text": "v1.93.29 · New Year decorations with snow, shown until 4 January",
       "url": "CHANGELOG.md",
@@ -85,15 +91,25 @@
       "text": "v1.93.28 · Sample projects: Newhand card and project page with a short introduction video",
       "url": "CHANGELOG.md",
       "level": "update"
-    },
-    {
-      "date": "2027-01-01",
-      "text": "v1.93.27 · Sample projects: Org Tour link on the Quote to Approval card",
-      "url": "CHANGELOG.md",
-      "level": "update"
     }
   ],
   "ai": [
+    {
+      "date": "2027-01-01",
+      "text": "2026 in LLMs: The year of tools in a loop",
+      "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+      "topic": "industry",
+      "source": "Simon Willison",
+      "feed": "https://simonwillison.net/atom/everything/"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "topic": "models",
+      "source": "Hugging Face",
+      "feed": "https://huggingface.co/blog/feed.xml"
+    },
     {
       "date": "2026-12-31",
       "text": "Google and Harbor Converge on ATIF v2.0 to Record AI Agent Trajectories across Harnesses",
@@ -117,14 +133,6 @@
       "topic": "tools",
       "source": "GitHub",
       "feed": "https://github.blog/ai-and-ml/feed/"
-    },
-    {
-      "date": "2026-12-30",
-      "text": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
-      "url": "https://huggingface.co/blog/agentic-resource-discovery",
-      "topic": "models",
-      "source": "Hugging Face",
-      "feed": "https://huggingface.co/blog/feed.xml"
     },
     {
       "date": "2026-12-29",
@@ -321,6 +329,13 @@
   ],
   "tech": [
     {
+      "date": "2027-01-01",
+      "text": "TechCrunch: How to regain control of your feed if you’re sticking with social media",
+      "url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
+      "level": "info",
+      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
+    },
+    {
       "date": "2026-12-31",
       "text": "TechCrunch: AI is coming up with math that even experts find strange",
       "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
@@ -343,39 +358,25 @@
     },
     {
       "date": "2026-12-30",
-      "text": "TechCrunch: Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
-      "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
-      "level": "info",
-      "feed": "https://techcrunch.com/category/artificial-intelligence/feed/"
-    },
-    {
-      "date": "2026-12-30",
       "text": "Ars Technica: Customers paid the price for smart gadget companies’ growing pains in 2026",
       "url": "https://arstechnica.com/gadgets/2026/12/smart-gadget-vendors-made-dumb-devices-feel-smart-in-2026/",
-      "level": "info",
-      "feed": "https://arstechnica.com/gadgets/feed/"
-    },
-    {
-      "date": "2026-12-25",
-      "text": "Ars Technica: My smoke alarm expired like a carton of milk—your holiday gadgets don’t have to",
-      "url": "https://arstechnica.com/gadgets/2026/12/my-smoke-alarm-expired-like-a-carton-of-milk-your-holiday-gadgets-dont-have-to/",
       "level": "info",
       "feed": "https://arstechnica.com/gadgets/feed/"
     }
   ],
   "people": [
     {
-      "date": "2027-01-01",
-      "text": "Salesforce Spring ’27 | Top New Features for LWC 🚀 | Real Examples in Web Console",
-      "url": "https://www.youtube.com/watch?v=wasfZiBQpbg",
+      "date": "2027-01-02",
+      "text": "Salesforce Spring ’27 | LWC Module Access Checks ⚠️ Will Your Components Break? | Release Update",
+      "url": "https://www.youtube.com/watch?v=4mplVSnBAk4",
       "source": "Salesforce Hunt",
       "kind": "video",
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-M-Kfh2ugvpF5ZuEtrqCbw"
     },
     {
-      "date": "2027-01-01",
-      "text": "Salesforce Developers: Batch Apex Gets Elastic Limits (Beta)",
-      "url": "https://www.youtube.com/shorts/9o1SKa5j4GY",
+      "date": "2027-01-02",
+      "text": "Salesforce Spring ’27 | Track Public Group & Queue Changes with Setup Audit Trail 🚀",
+      "url": "https://www.youtube.com/watch?v=VcA0YoqCxos",
       "source": "Salesforce Hunt",
       "kind": "video",
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-M-Kfh2ugvpF5ZuEtrqCbw"
