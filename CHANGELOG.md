@@ -6,6 +6,11 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.30 — 2027-01-02
+
+- Blog: a five part series, AI on Salesforce, in ten languages with drawings
+- Cookie notice follows the chosen language
+
 ## 1.93.29 — 2027-01-01
 
 - New Year decorations with snow, shown until 4 January
