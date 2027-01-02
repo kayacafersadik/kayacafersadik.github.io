@@ -6,6 +6,10 @@ Version shown in the site footer. On every published change, update the footer, 
 - **Minor** (1.1.0): new section, project or feature
 - **Patch** (1.0.1): text, style or bug fix
 
+## 1.93.32 — 2027-01-02
+
+- Blog: fix the narrow column on series posts, wrap the part buttons on phones and name them the same everywhere
+
 ## 1.93.31 — 2027-01-02
 
 - Blog: older posts link to the longer part of the AI series

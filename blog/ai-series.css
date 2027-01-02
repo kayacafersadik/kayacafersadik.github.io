@@ -28,8 +28,8 @@ html[dir=rtl] .tldr dt::after{left:auto;right:8px}
 .ai-next small{display:block;margin-bottom:4px;font-weight:500;opacity:.7}
 .ai-next .n{grid-column:2;text-align:right}
 @media(max-width:560px){
-.ai-parts{flex-wrap:nowrap;gap:6px;overflow-x:auto;padding:3px 2px;scrollbar-width:none}
-.ai-parts a{flex:none;min-height:44px}
+.ai-parts{gap:6px}
+.ai-parts a{min-height:44px}
 .ai-next{grid-template-columns:1fr}
 .ai-next .n{grid-column:1;text-align:left}
 }
@@ -52,5 +52,5 @@ html[dir=rtl] .ai-stop::before{left:auto;right:16px}
 html[data-theme=dark] .tldr dt:nth-of-type(1){color:#5aa9f0}
 html[data-theme=dark] .tldr dt:nth-of-type(2){color:#e59a2b}
 html[data-theme=dark] .tldr dt:nth-of-type(3){color:#35c48a}
-main>*{max-width:660px;margin-inline:auto}
+main .col picture img,main .col>p>img{max-width:100%!important}
 .ai-note{margin:6px auto 0;font-size:12px;text-align:center;opacity:.7}
